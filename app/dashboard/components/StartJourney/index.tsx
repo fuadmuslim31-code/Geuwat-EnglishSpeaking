@@ -17,6 +17,8 @@ interface JourneyPlan {
 const STORAGE_KEY = 'dashboard-mission-goal'
 const READY_PHASES_STORAGE_KEY = 'dashboard-ready-phases'
 const DASHBOARD_VIEW_EVENT = 'geuwat:dashboard-view'
+const DASHBOARD_CALENDAR_PROMPT_KEY = 'dashboard-calendar-prompt'
+const DASHBOARD_CALENDAR_PROMPT_EVENT = 'geuwat:dashboard-calendar-prompt'
 const DEPLOYED_APP_URL = 'https://learningenglishgeuwat-ten.vercel.app'
 const DAY_OPTIONS = [
   { value: 1, label: 'Senin' },
@@ -162,10 +164,11 @@ const StartJourney: React.FC = () => {
   const [isPhaseTwoPopupOpen, setIsPhaseTwoPopupOpen] = useState(false)
   const [isReferencePopupOpen, setIsReferencePopupOpen] = useState(false)
   const [isCalendarPromptOpen, setIsCalendarPromptOpen] = useState(false)
+  const [hasGeneratedCalendarPrompt, setHasGeneratedCalendarPrompt] = useState(false)
   const [calendarStartDate, setCalendarStartDate] = useState(() => formatDateInput(new Date()))
-  const [selectedCalendarDays, setSelectedCalendarDays] = useState<number[]>(() => [new Date().getDay()])
-  const [calendarStartTime, setCalendarStartTime] = useState('18:52')
-  const [calendarEndTime, setCalendarEndTime] = useState('19:30')
+  const [selectedCalendarDays, setSelectedCalendarDays] = useState<number[]>(() => [1, 2, 3, 4, 5])
+  const [calendarStartTime, setCalendarStartTime] = useState('19:30')
+  const [calendarEndTime, setCalendarEndTime] = useState('20:00')
   const [calendarNotificationMinutes, setCalendarNotificationMinutes] = useState('5')
   const [hasCopiedCalendarPrompt, setHasCopiedCalendarPrompt] = useState(false)
   const { triggerHaptic } = useHaptic()
@@ -304,6 +307,44 @@ const StartJourney: React.FC = () => {
     window.dispatchEvent(
       new CustomEvent(DASHBOARD_VIEW_EVENT, {
         detail: { viewId: 'progress' },
+      }),
+    )
+  }
+
+  const openCalendarPromptPopup = () => {
+    closePhaseTwoPopups()
+    setIsCalendarPromptOpen(true)
+  }
+
+  const saveCalendarPromptPayload = (payload: {
+    startDate: string
+    selectedDays: number[]
+    startTime: string
+    endTime: string
+    notificationMinutes: string
+  }) => {
+    try {
+      window.localStorage.setItem(DASHBOARD_CALENDAR_PROMPT_KEY, JSON.stringify(payload))
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  const dispatchCalendarPromptToProgress = () => {
+    const payload = {
+      startDate: calendarStartDate,
+      selectedDays: selectedCalendarDays,
+      startTime: calendarStartTime,
+      endTime: calendarEndTime,
+      notificationMinutes: calendarNotificationMinutes,
+    }
+
+    saveCalendarPromptPayload(payload)
+    setHasGeneratedCalendarPrompt(true)
+
+    window.dispatchEvent(
+      new CustomEvent(DASHBOARD_CALENDAR_PROMPT_EVENT, {
+        detail: payload,
       }),
     )
   }
@@ -461,10 +502,7 @@ const StartJourney: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => {
-                  setIsCalendarPromptOpen(true)
-                  setIsReferencePopupOpen(false)
-                }}
+                onClick={openCalendarPromptPopup}
                 data-tour="dashboard-phase-2-sinkronisasi-jadwal"
                 className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-left transition hover:border-amber-300/60 hover:bg-amber-500/15"
               >
@@ -625,15 +663,25 @@ const StartJourney: React.FC = () => {
               <div className="space-y-3">
                 <textarea
                   readOnly
-                  value={calendarPrompt}
-                  className="min-h-[360px] w-full resize-y rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-[10px] leading-snug text-slate-100 outline-none"
+                  value={hasGeneratedCalendarPrompt ? calendarPrompt : ''}
+                  placeholder="Tekan tombol 'Buat Prompt' untuk menghasilkan prompt Google Calendar."
+                  className="min-h-[360px] w-full resize-y rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-[10px] leading-snug text-slate-100 outline-none placeholder:text-slate-500"
                   aria-label="Prompt Google Calendar"
                 />
-                <div className="flex justify-end">
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={dispatchCalendarPromptToProgress}
+                    className="inline-flex items-center gap-2 rounded-lg bg-slate-800 px-3 py-2 text-[10px] font-bold text-white hover:bg-slate-700"
+                  >
+                    <Zap className="h-4 w-4" />
+                    Buat Prompt
+                  </button>
                   <button
                     type="button"
                     onClick={handleCopyCalendarPrompt}
-                    className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-3 py-2 text-[10px] font-bold text-slate-950 hover:bg-amber-200"
+                    disabled={!hasGeneratedCalendarPrompt}
+                    className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-3 py-2 text-[10px] font-bold text-slate-950 hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Copy className="h-4 w-4" />
                     {hasCopiedCalendarPrompt ? 'Tersalin' : 'Salin Prompt'}

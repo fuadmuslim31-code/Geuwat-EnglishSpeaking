@@ -109,6 +109,7 @@ describe('StartJourney Phase 2', () => {
     fireEvent.change(screen.getByLabelText(/tanggal mulai/i), {
       target: { value: '2026-05-26' },
     })
+    fireEvent.click(screen.getByRole('button', { name: /buat prompt/i }))
 
     await waitFor(() => {
       const prompt = screen.getByLabelText(/prompt google calendar/i) as HTMLTextAreaElement
@@ -117,6 +118,47 @@ describe('StartJourney Phase 2', () => {
       expect(prompt.value).toContain('/skill/pronunciation/alphabet')
       expect(prompt.value).toContain('Notifikasi: 5 menit sebelum acara')
     })
+  })
+
+  it('saves calendar prompt payload to localStorage on Buat Prompt', async () => {
+    await renderGeneratedPlan()
+
+    fireEvent.click(screen.getByRole('button', { name: /latihan terarah/i }))
+    fireEvent.click(screen.getByRole('button', { name: /sinkronisasi jadwal/i }))
+    fireEvent.change(screen.getByLabelText(/tanggal mulai/i), {
+      target: { value: '2026-05-26' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /buat prompt/i }))
+
+    await waitFor(() => {
+      const saved = window.localStorage.getItem('dashboard-calendar-prompt')
+      expect(saved).not.toBeNull()
+      const payload = JSON.parse(saved as string)
+      expect(payload).toMatchObject({
+        startDate: '2026-05-26',
+        selectedDays: [1, 2, 3, 4, 5],
+        startTime: '19:30',
+        endTime: '20:00',
+        notificationMinutes: '5',
+      })
+    })
+  })
+
+  it('preserves generated prompt after reopening Sinkronisasi Jadwal', async () => {
+    await renderGeneratedPlan()
+
+    fireEvent.click(screen.getByRole('button', { name: /latihan terarah/i }))
+    fireEvent.click(screen.getByRole('button', { name: /sinkronisasi jadwal/i }))
+    fireEvent.click(screen.getByRole('button', { name: /buat prompt/i }))
+
+    const promptTextarea = await waitFor(() => screen.getByLabelText(/prompt google calendar/i)) as HTMLTextAreaElement
+    expect(promptTextarea.value).toContain('GEUWAT PRONUNCIATION')
+
+    fireEvent.click(screen.getByLabelText(/close prompt calendar/i))
+    fireEvent.click(screen.getByRole('button', { name: /sinkronisasi jadwal/i }))
+
+    const reopenedPromptTextarea = screen.getByLabelText(/prompt google calendar/i) as HTMLTextAreaElement
+    expect(reopenedPromptTextarea.value).toContain('GEUWAT PRONUNCIATION')
   })
 
   it('builds deterministic pronunciation calendar prompts', () => {

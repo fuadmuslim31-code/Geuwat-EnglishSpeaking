@@ -57,6 +57,9 @@ const VOCABULARY_PROGRESS_KEY = 'vocabularyProgress';
 const VOCABULARY_ROADMAP_CHECKLIST_KEY = 'dashboard-vocabulary-roadmap-checklist-v1';
 const SAVED_ASSESSMENTS_KEY = 'savedAssessments';
 const ROADMAP_LESSON_DETAIL_PREFIX = 'lesson:';
+const DASHBOARD_CALENDAR_PROMPT_KEY = 'dashboard-calendar-prompt'
+const DASHBOARD_CALENDAR_PROMPT_EVENT = 'geuwat:dashboard-calendar-prompt'
+
 const TRANSFER_MEMORY_KEYS = [
   'pronunciationProgress',
   'dashboardProgress',
@@ -254,6 +257,16 @@ const ProgressContent: React.FC = () => {
   >(null);
   const [calendarMonth, setCalendarMonth] = useState(() => new Date().getMonth());
   const [calendarYear, setCalendarYear] = useState(() => new Date().getFullYear());
+  const [calendarPromptPayload, setCalendarPromptPayload] = useState<
+    | {
+        startDate: string;
+        selectedDays: number[];
+        startTime: string;
+        endTime: string;
+        notificationMinutes: string;
+      }
+    | null
+  >(null);
 
   const goToPreviousMonth = useCallback(() => {
     setCalendarMonth((currentMonth) => {
@@ -273,6 +286,21 @@ const ProgressContent: React.FC = () => {
       }
       return currentMonth + 1
     })
+  }, [])
+
+  const applyCalendarPromptPayload = useCallback((payload: {
+    startDate: string
+    selectedDays: number[]
+    startTime: string
+    endTime: string
+    notificationMinutes: string
+  }) => {
+    const parsedDate = new Date(payload.startDate)
+    if (!Number.isNaN(parsedDate.getTime())) {
+      setCalendarMonth(parsedDate.getMonth())
+      setCalendarYear(parsedDate.getFullYear())
+    }
+    setCalendarPromptPayload(payload)
   }, [])
 
   const readLocalStorageObject = <T,>(key: string, fallback: T): T => {
@@ -356,6 +384,48 @@ const ProgressContent: React.FC = () => {
       window.removeEventListener('app:gesture:navigate-prev', handleGesturePrev as EventListener);
     };
   }, [practicePopup, goToNextMonth, goToPreviousMonth, navigatePracticePopup]);
+
+  useEffect(() => {
+    const loadSavedCalendarPrompt = () => {
+      if (typeof window === 'undefined') return;
+      try {
+        const saved = window.localStorage.getItem(DASHBOARD_CALENDAR_PROMPT_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (
+          parsed &&
+          typeof parsed.startDate === 'string' &&
+          Array.isArray(parsed.selectedDays)
+        ) {
+          applyCalendarPromptPayload(parsed);
+        }
+      } catch {
+        // Ignore parse errors.
+      }
+    };
+
+    const onCalendarPromptEvent = (event: Event) => {
+      const customEvent = event as CustomEvent<{
+        startDate: string
+        selectedDays: number[]
+        startTime: string
+        endTime: string
+        notificationMinutes: string
+      }>;
+      const payload = customEvent.detail;
+      if (
+        payload &&
+        typeof payload.startDate === 'string' &&
+        Array.isArray(payload.selectedDays)
+      ) {
+        applyCalendarPromptPayload(payload);
+      }
+    };
+
+    loadSavedCalendarPrompt();
+    window.addEventListener(DASHBOARD_CALENDAR_PROMPT_EVENT, onCalendarPromptEvent as EventListener);
+    return () => window.removeEventListener(DASHBOARD_CALENDAR_PROMPT_EVENT, onCalendarPromptEvent as EventListener);
+  }, [applyCalendarPromptPayload]);
 
   const exportTransferMemory = () => {
     try {
@@ -1090,6 +1160,18 @@ const ProgressContent: React.FC = () => {
   
   const getDaysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate();
   const getFirstDayOfMonth = (year: number, month: number) => new Date(year, month, 1).getDay();
+
+  const isCalendarPromptDay = (year: number, month: number, date: number) => {
+    if (!calendarPromptPayload) return false;
+    const payloadStart = new Date(calendarPromptPayload.startDate);
+    if (Number.isNaN(payloadStart.getTime())) return false;
+
+    const currentDate = new Date(year, month, date);
+    if (currentDate < payloadStart) return false;
+
+    const weekday = currentDate.getDay() === 0 ? 7 : currentDate.getDay();
+    return calendarPromptPayload.selectedDays.includes(weekday);
+  };
   
   const generateCalendarDays = () => {
     const daysInMonth = getDaysInMonth(calendarYear, calendarMonth);
@@ -1118,7 +1200,7 @@ const ProgressContent: React.FC = () => {
         date: i,
         isCurrentMonth: true,
         isToday: isCurrentMonth && i === todayDate,
-        hasActivity: false, // Could be enhanced to track actual activity
+        hasActivity: isCalendarPromptDay(calendarYear, calendarMonth, i),
       });
     }
     
@@ -1592,15 +1674,21 @@ const ProgressContent: React.FC = () => {
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
+        <div className="grid grid-cols-7 gap-2 text-[10px] uppercase tracking-[0.16em] text-slate-400 sm:text-[11px]">
+          {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((weekday) => (
+            <div key={weekday} className="flex h-8 items-center justify-center rounded-lg bg-slate-900/70 font-semibold text-slate-400 sm:text-[11px]">
+              {weekday}
+            </div>
+          ))}
+        </div>
         <div className="grid grid-cols-7 gap-2 text-[11px] sm:text-[13px]">
           {calendarDays.map((day, index) => (
             <div
               key={index}
               className={`
                 aspect-square flex items-center justify-center rounded-2xl border border-slate-700
-                ${day.isCurrentMonth ? 'bg-slate-800 text-slate-100' : 'bg-slate-900/50 text-slate-500'}
-                ${day.isToday ? 'border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.35)]' : ''}
-                ${day.hasActivity ? 'bg-cyan-500/15 text-cyan-200' : ''}
+                ${day.isToday ? 'border-cyan-400 bg-cyan-500/10 text-cyan-200 shadow-[0_0_15px_rgba(34,211,238,0.35)]' : ''}
+                ${!day.isToday ? (day.hasActivity ? 'bg-amber-500/15 text-amber-200 border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)]' : day.isCurrentMonth ? 'bg-slate-800 text-slate-100' : 'bg-slate-900/50 text-slate-500') : ''}
               `}
             >
               <span className="font-semibold leading-none">{day.date}</span>
