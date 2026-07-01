@@ -201,15 +201,6 @@ const dashboardViewEntries: GuideQaEntry[] = [
     sourceSections: [{ label: 'Buka Settings', route: '/dashboard' }],
   },
   {
-    topicId: 'dashboard-view-device-approve',
-    title: 'Dashboard Approve Device',
-    route: '/dashboard',
-    keywords: ['approve device', 'device approve', 'verifikasi perangkat'],
-    shortAnswer:
-      'Approve Device dipakai untuk memverifikasi perangkat yang dipakai login agar akses akun lebih aman.',
-    sourceSections: [{ label: 'Buka Approve Device', route: '/dashboard' }],
-  },
-  {
     topicId: 'dashboard-view-help-support',
     title: 'Dashboard Help and Support',
     route: '/dashboard',
@@ -245,7 +236,6 @@ const DASHBOARD_TOPIC_TO_VIEW_ID: Record<string, GuideDashboardViewId> = {
   'dashboard-view-achievements': 'achievements',
   'dashboard-view-tutorial': 'tutorial',
   'dashboard-view-settings': 'settings',
-  'dashboard-view-device-approve': 'device-approve',
   'dashboard-view-help-support': 'help-support',
 };
 
@@ -502,10 +492,6 @@ const QA_DIRECT_TOPIC_OVERRIDES: Array<{ phrases: string[]; topicId: string }> =
   {
     phrases: ['achievements dashboard', 'fungsi achievements', 'pencapaian dashboard'],
     topicId: 'dashboard-view-achievements',
-  },
-  {
-    phrases: ['approve device', 'fungsi approve device', 'verifikasi perangkat'],
-    topicId: 'dashboard-view-device-approve',
   },
   {
     phrases: ['help support', 'fungsi help support', 'pusat bantuan'],

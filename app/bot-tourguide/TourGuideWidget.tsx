@@ -393,7 +393,7 @@ export default function TourGuideWidget({ currentPath }: TourGuideWidgetProps) {
       }
 
       if (normalizePathname(currentPath) !== '/dashboard') {
-        router.push('/dashboard');
+        router.push(`/dashboard?view=${encodeURIComponent(viewId)}`);
       }
 
       setActiveSimulation(null);

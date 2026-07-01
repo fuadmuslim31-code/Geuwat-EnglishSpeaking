@@ -307,7 +307,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
     { id: 'progress', label: 'Progress', icon: BarChart2, locked: false },
     { id: 'achievements', label: 'Achievements', icon: Trophy, locked: false },
     { id: 'settings', label: 'Settings', icon: Settings, locked: false },
-    { id: 'device-approve', label: 'Approve Device', icon: CheckCircle, locked: false },
     { id: 'help-support', label: 'Help & Support', icon: HelpCircle, locked: false },
   ]
 

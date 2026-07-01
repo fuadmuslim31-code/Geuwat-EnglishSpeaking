@@ -7,7 +7,6 @@ export const VIEW_IDS = [
   'notifications',
   'tutorial',
   'settings',
-  'device-approve',
   'help-support',
 ] as const
 
@@ -37,6 +36,27 @@ export function resolveDashboardView(
   if (canAccessDashboardView(viewId, canAccessStartJourney)) return viewId
   if (viewId === START_JOURNEY_VIEW_ID) return NOTIFICATIONS_VIEW_ID
   return null
+}
+
+export function resolveDashboardViewPreference(
+  requestedView: string | null | undefined,
+  storedView: string | null | undefined,
+  canAccessStartJourney: boolean,
+) {
+  const requestedResolved = resolveDashboardView(requestedView, canAccessStartJourney)
+  if (requestedResolved) return requestedResolved
+
+  const storedResolved = resolveDashboardView(storedView, canAccessStartJourney)
+  if (storedResolved) return storedResolved
+
+  return resolveDashboardView(NOTIFICATIONS_VIEW_ID, canAccessStartJourney)
+}
+
+export function getDashboardViewFromLocation(search: string | null | undefined) {
+  if (typeof window === 'undefined') return null
+  const params = new URLSearchParams(search ?? window.location.search)
+  const viewId = params.get('view')
+  return viewId && isDashboardViewId(viewId) ? viewId : null
 }
 
 export function saveDashboardView(viewId: ViewId) {

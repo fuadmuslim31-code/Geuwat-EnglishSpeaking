@@ -73,7 +73,6 @@ export type GuideDashboardViewId =
   | 'achievements'
   | 'tutorial'
   | 'settings'
-  | 'device-approve'
   | 'help-support';
 
 export type GuideQaSourceSection = {

@@ -3,6 +3,7 @@ import {
   NOTIFICATIONS_VIEW_ID,
   START_JOURNEY_VIEW_ID,
   resolveDashboardView,
+  resolveDashboardViewPreference,
   saveDashboardView,
 } from '../dashboardView'
 
@@ -29,8 +30,12 @@ describe('dashboard view helpers', () => {
     expect(resolveDashboardView(START_JOURNEY_VIEW_ID, false)).toBe(NOTIFICATIONS_VIEW_ID)
   })
 
-  it('does not restore locked or unknown views', () => {
-    expect(resolveDashboardView('achievements', true)).toBeNull()
+  it('prefers the URL view over a stale stored view when restoring dashboard state', () => {
+    expect(resolveDashboardViewPreference('settings', 'dashboard', true)).toBe('settings')
+  })
+
+  it('does not restore unknown views', () => {
+    expect(resolveDashboardView('achievements', true)).toBe('achievements')
     expect(resolveDashboardView('not-a-view', true)).toBeNull()
   })
 })

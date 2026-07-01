@@ -15,7 +15,7 @@ export default function LoginPage() {
     // If user is already logged in, redirect to dashboard
     if (hasSession) {
       saveDashboardView(NOTIFICATIONS_VIEW_ID)
-      router.push('/dashboard')
+      router.push(`/dashboard?view=${encodeURIComponent(NOTIFICATIONS_VIEW_ID)}`)
     }
   }, [hasSession, router])
 

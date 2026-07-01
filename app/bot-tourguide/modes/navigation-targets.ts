@@ -87,11 +87,6 @@ export const DASHBOARD_VIEW_TARGETS: NavigationDashboardTarget[] = [
     triggers: ['settings', 'setting', 'pengaturan'],
   },
   {
-    viewId: 'device-approve',
-    label: 'Approve Device',
-    triggers: ['approve device', 'device approve', 'approval device', 'device'],
-  },
-  {
     viewId: 'help-support',
     label: 'Help & Support',
     triggers: ['help support', 'help', 'support', 'bantuan'],

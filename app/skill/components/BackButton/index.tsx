@@ -3,6 +3,7 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
+import { NOTIFICATIONS_VIEW_ID } from '@/app/dashboard/dashboardView'
 import Link from 'next/link';
 
 interface BackButtonProps {
@@ -47,7 +48,7 @@ const BackButton: React.FC<BackButtonProps> = ({
       } else if (pathname.includes('/skill/')) {
         router.push('/skill');
       } else if (pathname === '/skill') {
-        router.push('/dashboard');
+        router.push(`/dashboard?view=${encodeURIComponent(NOTIFICATIONS_VIEW_ID)}`);
       } else {
         router.back();
       }

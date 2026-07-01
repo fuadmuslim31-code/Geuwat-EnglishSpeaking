@@ -11,8 +11,10 @@ import {
   NOTIFICATIONS_VIEW_ID,
   START_JOURNEY_VIEW_ID,
   type ViewId,
+  getDashboardViewFromLocation,
   isDashboardViewId,
   resolveDashboardView,
+  resolveDashboardViewPreference,
   saveDashboardView,
 } from './dashboardView'
 
@@ -97,9 +99,22 @@ export default function DashboardClient() {
     handleViewChange(START_JOURNEY_VIEW_ID)
   }
 
+  const syncDashboardViewUrl = (viewId: string) => {
+    if (typeof window === 'undefined') return
+    const nextUrl = new URL(window.location.href)
+    if (viewId === NOTIFICATIONS_VIEW_ID) {
+      nextUrl.searchParams.delete('view')
+    } else {
+      nextUrl.searchParams.set('view', viewId)
+    }
+    window.history.replaceState(window.history.state, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`)
+  }
+
   const handleViewChange = (nextView: string) => {
     const safeView = resolveDashboardView(nextView, canAccessStartJourney)
     if (!safeView) return
+
+    syncDashboardViewUrl(safeView)
 
     setMountedViews(prev => {
       if (prev.has(safeView)) return prev
@@ -115,9 +130,9 @@ export default function DashboardClient() {
     if (hasRestoredViewRef.current) return
     if (loading || !hasSession || !user) return
     hasRestoredViewRef.current = true
+    const requestedView = getDashboardViewFromLocation(window.location.search)
     const savedView = resolveSavedDashboardView(canAccessStartJourney)
-    const fallbackView = NOTIFICATIONS_VIEW_ID
-    const nextView = savedView ?? fallbackView
+    const nextView = resolveDashboardViewPreference(requestedView, savedView, canAccessStartJourney) ?? NOTIFICATIONS_VIEW_ID
     const timerId = window.setTimeout(() => {
       setMountedViews(prev => {
         if (prev.has(nextView)) return prev
@@ -143,6 +158,7 @@ export default function DashboardClient() {
       if (!nextView || !isDashboardViewId(nextView)) return
       const safeView = resolveDashboardView(nextView, canAccessStartJourney)
       if (!safeView) return
+      syncDashboardViewUrl(safeView)
       setMountedViews(prev => {
         if (prev.has(safeView)) return prev
         const next = new Set(prev)

@@ -75,15 +75,7 @@ export const TUTORIAL_CURRICULUM: ReadonlyArray<TutorialFeature> = [
         placement: 'bottom',
         fallbackPlacement: 'top-left',
       },
-      {
-        id: 'dashboard-approve-device',
-        title: 'Klik Approve Device',
-        explanationId: 'Pilih Approve Device untuk mengelola persetujuan perangkat.',
-        route: '/dashboard',
-        targetSelector: '[data-tour="dashboard-sidebar-item-device-approve"]',
-        placement: 'right',
-        fallbackPlacement: 'top-left',
-      },
+      
       {
         id: 'dashboard-hamburger-3',
         title: 'Klik Hamburger Menu',

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
+import { NOTIFICATIONS_VIEW_ID } from '@/app/dashboard/dashboardView'
 import { useAuth } from '@/contexts/MemberAuthContext'
 import AuthLoadingSkeleton, { getAuthSkeletonVariant } from './AuthLoadingSkeleton'
 
@@ -13,7 +14,7 @@ export default function RequireActive({ children }: RequireActiveProps) {
   const router = useRouter()
   const pathname = usePathname()
   const { user, hasSession, loading, authIssue, sessionHealth, degradedReason } = useAuth()
-  const inactiveAllowedPaths = new Set(['/dashboard', '/device-approve'])
+  const inactiveAllowedPaths = new Set(['/dashboard'])
   const isInactiveAllowed = inactiveAllowedPaths.has(pathname)
   const skeletonVariant = getAuthSkeletonVariant(pathname)
   const showNonBlockingConnectivityHint = hasSession && sessionHealth === 'degraded'
@@ -51,7 +52,7 @@ export default function RequireActive({ children }: RequireActiveProps) {
 
     if (user && user.status !== 'active') {
       if (!isInactiveAllowed) {
-        router.replace('/dashboard')
+        router.replace('/subscription-expired')
       }
     }
   }, [loading, hasSession, user, router, isInactiveAllowed])

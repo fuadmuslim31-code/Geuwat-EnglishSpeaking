@@ -70,7 +70,7 @@ export default function MobileBottomNav() {
       ? NOTIFICATIONS_VIEW_ID
       : viewId
     safeSetLocalStorage(DASHBOARD_VIEW_STORAGE_KEY, nextView)
-    router.push('/dashboard')
+    router.push(`/dashboard?view=${encodeURIComponent(nextView)}`)
   }
 
   const enableTourGuide = () => {

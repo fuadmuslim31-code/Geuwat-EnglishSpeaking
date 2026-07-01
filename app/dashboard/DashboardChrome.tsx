@@ -43,10 +43,6 @@ const HelpSupportContent = dynamic(() => import('./components/HelpSupportContent
   ssr: false,
   loading: () => dashboardPanelLoading('Loading help & support...'),
 })
-const DeviceApproveContent = dynamic(() => import('./components/DeviceApproveContent'), {
-  ssr: false,
-  loading: () => dashboardPanelLoading('Loading device approval...'),
-})
 const LazyTourGuideWidget = dynamic(() => import('../bot-tourguide/TourGuideWidget'), {
   ssr: false,
 })
@@ -130,7 +126,6 @@ export default function DashboardChrome({
               {renderViewPanel('notifications', <NotificationContent />)}
               {renderViewPanel('tutorial', <TutorialContent />)}
               {renderViewPanel('settings', <SettingsContent />)}
-              {renderViewPanel('device-approve', <DeviceApproveContent />)}
               {renderViewPanel('help-support', <HelpSupportContent />)}
             </div>
           </div>

@@ -239,14 +239,7 @@ const SettingsContent: React.FC = () => {
               <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Email Address</p>
               <p className="text-white text-[9px] sm:text-[10px] font-medium">{user?.email || 'Not Set'}</p>
             </div>
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">WhatsApp</p>
-              <p className="text-white text-[11px] sm:text-xs font-medium">{user?.whatsapp || 'Not Set'}</p>
-            </div>
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Your Referral Code</p>
-              <p className="text-cyan-400 text-[11px] sm:text-xs font-mono font-bold tracking-widest">{user?.referral_code || 'Not Set'}</p>
-            </div>
+            
             <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
               <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Joined Since</p>
               <p className="text-white text-[11px] sm:text-xs font-medium">
@@ -298,134 +291,14 @@ const SettingsContent: React.FC = () => {
             </div>
           </div>
           
-          {/* Extension Button */}
-          <div className="mt-5 sm:mt-6">
-            <button
-              onClick={() => {
-                if (EXTENSION_REQUEST_LOCKED) return;
-                setShowExtensionModal(true);
-              }}
-              disabled={EXTENSION_REQUEST_LOCKED || extensionStatus === 'pending'}
-              className={`w-full px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium text-sm sm:text-base transition-colors flex items-center justify-center gap-2 ${
-                EXTENSION_REQUEST_LOCKED || extensionStatus === 'pending'
-                  ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
-                  : 'bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-500 hover:to-pink-500'
-              }`}
-            >
-              {EXTENSION_REQUEST_LOCKED ? <Lock className="w-4 h-4" /> : <Calendar className="w-4 h-4" />}
-              {EXTENSION_REQUEST_LOCKED
-                ? 'Extension Request Locked'
-                : extensionStatus === 'pending'
-                ? 'Extension Request Pending'
-                : 'Request Extension'}
-            </button>
-            {EXTENSION_REQUEST_LOCKED && (
-              <p className="mt-2 text-center text-[11px] sm:text-xs text-slate-400">
-                Fitur extension request sedang dikunci sementara.
-              </p>
-            )}
-          </div>
+          
         </div>
       </div>
 
       {/* Haptic Settings */}
       <HapticSettings />
 
-      {/* Change Password */}
-      <div className="bg-black/50 border border-purple-500/20 p-4 sm:p-6 rounded-xl backdrop-blur-sm">
-        <h2 className="text-base sm:text-xl font-semibold text-white mb-3 sm:mb-4 font-display">Change Password</h2>
-        <div className="space-y-3 sm:space-y-4">
-          <div>
-            <label
-              htmlFor="current-password"
-              className="text-white text-xs sm:text-sm mb-1 block"
-            >
-              Current Password
-            </label>
-            <div className="relative">
-              <input
-                id="current-password"
-                name="currentPassword"
-                type={showCurrentPassword ? "text" : "password"}
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="Enter current password"
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-12 bg-slate-800/50 border border-slate-700/30 rounded-lg text-white text-sm sm:text-base placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-              <button
-                type="button"
-                onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-purple-300 transition-colors"
-              >
-                {showCurrentPassword ? <EyeOff className="w-4 h-4 sm:w-5 sm:h-5" /> : <Eye className="w-4 h-4 sm:w-5 sm:h-5" />}
-              </button>
-            </div>
-          </div>
-          <div>
-            <label
-              htmlFor="new-password"
-              className="text-white text-xs sm:text-sm mb-1 block"
-            >
-              New Password
-            </label>
-            <div className="relative">
-              <input
-                id="new-password"
-                name="newPassword"
-                type={showNewPassword ? "text" : "password"}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter new password"
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-12 bg-slate-800/50 border border-slate-700/30 rounded-lg text-white text-sm sm:text-base placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-              <button
-                type="button"
-                onClick={() => setShowNewPassword(!showNewPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-purple-300 transition-colors"
-              >
-                {showNewPassword ? <EyeOff className="w-4 h-4 sm:w-5 sm:h-5" /> : <Eye className="w-4 h-4 sm:w-5 sm:h-5" />}
-              </button>
-            </div>
-          </div>
-          <div>
-            <label
-              htmlFor="confirm-new-password"
-              className="text-white text-xs sm:text-sm mb-1 block"
-            >
-              Confirm New Password
-            </label>
-            <div className="relative">
-              <input
-                id="confirm-new-password"
-                name="confirmNewPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm new password"
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-12 bg-slate-800/50 border border-slate-700/30 rounded-lg text-white text-sm sm:text-base placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-purple-300 transition-colors"
-              >
-                {showConfirmPassword ? <EyeOff className="w-4 h-4 sm:w-5 sm:h-5" /> : <Eye className="w-4 h-4 sm:w-5 sm:h-5" />}
-              </button>
-            </div>
-          </div>
-          <button 
-            className={`w-full px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium text-sm sm:text-base transition-colors ${
-              loading 
-                ? 'bg-slate-600 text-slate-400 cursor-not-allowed' 
-                : 'bg-purple-600 text-white hover:bg-purple-500'
-            }`}
-            onClick={handlePasswordChange}
-            disabled={loading}
-          >
-            {loading ? 'Processing...' : 'Change Password'}
-          </button>
-        </div>
-      </div>
+      
       
       {/* Extension Modal */}
       {!EXTENSION_REQUEST_LOCKED && showExtensionModal && (
