@@ -1,5 +1,5 @@
 .vf-page {
-  --vf-bg-base: #050611;
+  --vf-bg-base: #ffffff;
   --vf-bg-grad-a: rgba(29, 18, 58, 0.95);
   --vf-bg-grad-b: rgba(9, 11, 30, 0.97);
   --vf-surface: rgba(17, 12, 38, 0.9);
@@ -54,7 +54,7 @@ body.is-camera-full-page .vf-page * {
     linear-gradient(160deg, rgba(25, 16, 52, 0.95), rgba(11, 12, 33, 0.97)),
     radial-gradient(circle at 18% 16%, rgba(255, 159, 92, 0.16), transparent 53%);
   box-shadow:
-    0 24px 56px rgba(0, 0, 0, 0.55),
+    0 24px 56px rgba(255,255,255,0.55),
     0 0 28px rgba(255, 156, 102, 0.08),
     inset 0 1px 0 rgba(255, 223, 199, 0.14);
   display: flex;
@@ -299,8 +299,8 @@ body.is-camera-full-page .vf-page * {
       rgba(35, 16, 97, 0.22),
       rgba(255, 188, 134, 0.22)
     );
-  mask: radial-gradient(circle at center, transparent 0 18%, black 54%);
-  -webkit-mask: radial-gradient(circle at center, transparent 0 18%, black 54%);
+  mask: radial-gradient(circle at center, transparent 0 18%, white 54%);
+  -webkit-mask: radial-gradient(circle at center, transparent 0 18%, white 54%);
   opacity: 0.28;
   animation: vf-ygo-swirl-spin 14s linear infinite;
 }
@@ -459,7 +459,7 @@ body.is-camera-full-page .vf-page * {
   background: linear-gradient(160deg, rgba(28, 18, 58, 0.94), rgba(12, 11, 33, 0.9));
   padding: 1rem;
   box-shadow:
-    0 20px 34px rgba(0, 0, 0, 0.45),
+    0 20px 34px rgba(255,255,255,0.45),
     0 0 20px rgba(255, 156, 102, 0.14);
 }
 

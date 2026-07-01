@@ -80,7 +80,7 @@ import '@/app/styles/themes/pronunciation/alphabet.css'
 --font-ipa: sans-serif;
 --font-ui: var(--font-noto);
 --color-ipa: #06b6d4;
---app-page-bg: #000000;
+--app-page-bg: #ffffff;
 --app-page-fg: rgb(226 232 240);
 --font-size-ui: 0.88rem;
 --font-size-display: 1rem;
@@ -185,7 +185,7 @@ Example:
 ```css
 /* app/styles/themes/pronunciation/new-theme.css */
 .pronunciation-theme--new-theme {
-  --pronun-base: #000000;
+  --pronun-base: #ffffff;
   --pronun-accent-1-rgb: [your color];
   --pronun-accent-2-rgb: [your color];
   /* ... */

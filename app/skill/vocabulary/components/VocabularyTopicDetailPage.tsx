@@ -41,7 +41,6 @@ const COLOR_CARD_CLASS_BY_WORD: Record<string, string> = {
   blue: 'vocab-color-card--blue',
   green: 'vocab-color-card--green',
   yellow: 'vocab-color-card--yellow',
-  black: 'vocab-color-card--black',
   white: 'vocab-color-card--white',
   brown: 'vocab-color-card--brown',
   gray: 'vocab-color-card--gray',

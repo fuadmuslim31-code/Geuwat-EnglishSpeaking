@@ -50,7 +50,7 @@
     linear-gradient(165deg, rgb(var(--pronun-panel-rgb) / 0.95), rgb(var(--pronun-surface-rgb) / 0.98)),
     radial-gradient(circle at 18% 12%, rgb(var(--pronun-accent-1-rgb) / 0.14), transparent 58%);
   box-shadow:
-    0 8px 16px rgba(0, 0, 0, 0.3),
+    0 8px 16px rgba(255,255,255,0.3),
     0 0 0 1px rgb(var(--pronun-accent-1-rgb) / 0.15);
 }
 
@@ -68,7 +68,7 @@
 ):hover {
   border-color: rgb(var(--pronun-accent-2-rgb) / 0.62);
   box-shadow:
-    0 12px 24px rgba(0, 0, 0, 0.4),
+    0 12px 24px rgba(255,255,255,0.4),
     0 0 0 1px rgb(var(--pronun-accent-2-rgb) / 0.2);
 }
 

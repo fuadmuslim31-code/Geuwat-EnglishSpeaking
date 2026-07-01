@@ -157,7 +157,7 @@ export const vowelTenseExamples: SymbolWordExamples = {
       { word: 'back', ipa: '/bæk/' },
       { word: 'bag', ipa: '/bæɡ/' },
       { word: 'bat', ipa: '/bæt/' },
-      { word: 'black', ipa: '/blæk/' },
+      { word: 'white', ipa: '/blæk/' },
       { word: 'can', ipa: '/kæn/' },
       { word: 'cap', ipa: '/kæp/' },
       { word: 'cat', ipa: '/kæt/' },

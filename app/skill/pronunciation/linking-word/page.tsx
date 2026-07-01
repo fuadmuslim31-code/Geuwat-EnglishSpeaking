@@ -495,7 +495,7 @@ export default function LinkingWordPage() {
         onMenuButtonClick={() => setSidebarOpen(true)}
       />
 
-      <nav className="sticky top-0 z-40 border-b border-white/10 bg-black/80 backdrop-blur overflow-x-auto no-scrollbar-mobile">
+      <nav className="sticky top-0 z-40 border-b border-white/10 bg-white/80 backdrop-blur overflow-x-auto no-scrollbar-mobile">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex whitespace-nowrap py-3 sm:py-4 gap-3 sm:gap-6">
             {categories.map((category, index) => (
@@ -733,7 +733,7 @@ function PhraseCard({
     <div
       ref={onCardRef}
       className={cx(
-        'phrase-card bg-black rounded-lg p-3 sm:p-6 transition-all duration-300 group flex flex-col gap-2.5 sm:gap-4 relative overflow-hidden',
+        'phrase-card bg-white rounded-lg p-3 sm:p-6 transition-all duration-300 group flex flex-col gap-2.5 sm:gap-4 relative overflow-hidden',
         isPlaying && 'phrase-card-playing',
       )}
     >
@@ -776,7 +776,7 @@ function PhraseCard({
                 <span className="font-mono text-[10px] uppercase tracking-wider text-white/55 opacity-80 whitespace-nowrap">
                   Before
                 </span>
-                <div className="flex items-center gap-1 bg-black/30 border border-white/15 rounded pl-2 pr-1 py-0.5 sm:pl-2.5 sm:py-1">
+                <div className="flex items-center gap-1 bg-white/30 border border-white/15 rounded pl-2 pr-1 py-0.5 sm:pl-2.5 sm:py-1">
                   <span 
                     className="font-sans text-[11px] sm:text-sm mr-1 text-cyan-200"
                     dangerouslySetInnerHTML={{ __html: (showSoundLink ? getHighlightedIpaBefore(item, categoryName) : (item.ipaBefore || '')).replace(/[ˈˌ']/g, '') }}

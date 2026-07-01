@@ -13,7 +13,7 @@
  * - vocab-topic-card shows opacity 0.42 (expected ≥ 0.7)
  * - vocab-card shows opacity 0.42 (expected ≥ 0.7)
  * - vocab-color-card default theme shows opacity 0.45 (expected ≥ 0.75)
- * - vocab-color-card black theme shows opacity 0.55 (expected ≥ 0.75)
+ * - vocab-color-card white theme shows opacity 0.55 (expected ≥ 0.75)
  */
 
 import * as fc from 'fast-check';
@@ -116,11 +116,11 @@ describe('Property 1: Bug Condition - Border Opacity Too Low', () => {
   });
   
   /**
-   * Test for vocab-color-card black theme border opacity
+   * Test for vocab-color-card white theme border opacity
    * Expected to FAIL on unfixed code (opacity 0.55 < 0.75)
    */
-  test('vocab-color-card black theme border opacity should be >= 0.75', () => {
-    const opacity = getCSSVariableValue(vocabularyColorCSS, '.vocab-color-card--black', '--card-border');
+  test('vocab-color-card white theme border opacity should be >= 0.75', () => {
+    const opacity = getCSSVariableValue(vocabularyColorCSS, '.vocab-color-card--white', '--card-border');
     
     expect(opacity).not.toBeNull();
     expect(opacity).toBeGreaterThanOrEqual(0.75);
@@ -137,7 +137,7 @@ describe('Property 1: Bug Condition - Border Opacity Too Low', () => {
           { selector: '.vocab-topic-card', file: 'vocabulary.css', minOpacity: 0.7, type: 'border' },
           { selector: '.vocab-card', file: 'vocabulary.css', minOpacity: 0.7, type: 'border' },
           { selector: '.vocab-color-card', file: 'vocabulary-color.css', minOpacity: 0.75, type: 'variable', variable: '--card-border' },
-          { selector: '.vocab-color-card--black', file: 'vocabulary-color.css', minOpacity: 0.75, type: 'variable', variable: '--card-border' }
+          { selector: '.vocab-color-card--white', file: 'vocabulary-color.css', minOpacity: 0.75, type: 'variable', variable: '--card-border' }
         ),
         (cardConfig) => {
           const cssContent = cardConfig.file === 'vocabulary.css' ? vocabularyCSS : vocabularyColorCSS;

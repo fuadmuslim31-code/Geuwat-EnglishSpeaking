@@ -16,7 +16,7 @@ export const LoginButton: React.FC<LoginButtonProps> = ({ isLoading, isEnabled }
         className={`relative px-8 py-3 font-medium transition-all duration-500 transform overflow-hidden btn-slanted
           ${isEnabled && !isLoading
             ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 hover:from-cyan-400 hover:to-purple-500'
-            : 'bg-gray-800 text-gray-500 cursor-not-allowed opacity-50'
+            : 'bg-white text-white cursor-not-allowed opacity-50'
           }
           ${isLoading ? 'cursor-wait' : ''}
         `}

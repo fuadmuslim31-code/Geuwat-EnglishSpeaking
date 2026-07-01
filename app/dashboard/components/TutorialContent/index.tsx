@@ -136,7 +136,7 @@ const TutorialContent: React.FC = () => {
         <h2 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-wider">
           TUTORIAL <span className="text-cyan-400">LIBRARY</span>
         </h2>
-        <p className="text-slate-400 font-mono text-xs sm:text-sm">Learn English with our comprehensive tutorial collection.</p>
+        <p className="text-white font-mono text-xs sm:text-sm">Learn English with our comprehensive tutorial collection.</p>
       </header>
 
       {/* Tutorial Grid */}
@@ -153,7 +153,7 @@ const TutorialContent: React.FC = () => {
               className={`
                 relative border p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-sm transition-all duration-300
                 ${tutorial.locked 
-                  ? 'bg-black/30 border-gray-800/50 opacity-60 cursor-not-allowed' 
+                  ? 'bg-white/30 border-white/50 opacity-60 cursor-not-allowed' 
                   : isPronunciationGuide
                     ? 'bg-purple-900/20 border-purple-500/40 hover:scale-105 cursor-pointer shadow-[0_0_22px_rgba(188,19,254,0.22)] hover:shadow-[0_0_34px_rgba(188,19,254,0.35)]'
                     : isVocabularyGuide
@@ -176,7 +176,7 @@ const TutorialContent: React.FC = () => {
               {/* Lock Icon */}
               {tutorial.locked && (
                 <div className="absolute top-4 right-4">
-                  <Lock className="w-5 h-5 sm:w-6 sm:h-6 text-gray-500" />
+                  <Lock className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
               )}
 
@@ -185,7 +185,7 @@ const TutorialContent: React.FC = () => {
                 <div className={`
                   w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center
                   ${tutorial.locked 
-                    ? 'bg-gray-800' 
+                    ? 'bg-white' 
                     : isPronunciationGuide
                       ? 'bg-gradient-to-br from-purple-500 to-fuchsia-600'
                       : isVocabularyGuide
@@ -197,16 +197,16 @@ const TutorialContent: React.FC = () => {
                             : 'bg-gradient-to-br from-cyan-500 to-cyan-600'
                   }
                 `}>
-                  <Icon className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 ${tutorial.locked ? 'text-gray-500' : 'text-white'}`} />
+                  <Icon className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 ${tutorial.locked ? 'text-white' : 'text-white'}`} />
                 </div>
               </div>
 
               {/* Content */}
               <div className="text-center">
-                <h3 className={`font-bold mb-2 font-display text-sm sm:text-base ${tutorial.locked ? 'text-gray-500' : 'text-white'}`}>
+                <h3 className={`font-bold mb-2 font-display text-sm sm:text-base ${tutorial.locked ? 'text-white' : 'text-white'}`}>
                   {tutorial.title}
                 </h3>
-                <p className={`text-xs sm:text-sm mb-3 sm:mb-4 ${tutorial.locked ? 'text-gray-600' : 'text-slate-400'}`}>
+                <p className={`text-xs sm:text-sm mb-3 sm:mb-4 ${tutorial.locked ? 'text-white' : 'text-white'}`}>
                   {tutorial.description}
                 </p>
 
@@ -237,7 +237,7 @@ const TutorialContent: React.FC = () => {
                   className={`
                     w-full py-2 rounded-lg font-medium transition-all text-xs sm:text-sm
                     ${tutorial.locked
-                      ? 'bg-gray-800 text-gray-600 cursor-not-allowed'
+                      ? 'bg-white text-white cursor-not-allowed'
                       : isPronunciationGuide
                         ? 'bg-purple-500/20 border border-purple-500/40 text-purple-200 hover:bg-purple-500/30'
                         : isVocabularyGuide
@@ -324,7 +324,7 @@ const TutorialContent: React.FC = () => {
       />
 
       {/* Learning Path */}
-      <div className="bg-black/50 border border-purple-500/20 p-4 sm:p-6 md:p-8 rounded-xl backdrop-blur-sm">
+      <div className="bg-white/50 border border-purple-500/20 p-4 sm:p-6 md:p-8 rounded-xl backdrop-blur-sm">
         <h3 className="text-base sm:text-lg md:text-xl font-bold text-white mb-4 sm:mb-6 font-display">Recommended Learning Path</h3>
         <div className="space-y-3 sm:space-y-4">
           {learningPath.map((item) => (
@@ -360,10 +360,10 @@ const TutorialContent: React.FC = () => {
               }}
               className={`flex items-center gap-4 p-4 rounded-lg border ${
                 item.status === 'locked'
-                  ? 'bg-black/40 border-slate-700/40 opacity-70'
+                  ? 'bg-white/40 border-white/40 opacity-70'
                   : item.status === 'current'
                     ? `bg-purple-900/30 border-purple-500/30 ${item.opensPronunciationRoadmap || item.opensSpeakingRoadmap || item.opensVocabularyRoadmap ? 'cursor-pointer hover:bg-purple-900/40 transition-colors' : ''}`
-                    : 'bg-slate-800/50 border-slate-700/30'
+                    : 'bg-white/50 border-white/30'
               }`}
             >
               <div className={`
@@ -372,12 +372,12 @@ const TutorialContent: React.FC = () => {
                   ? 'bg-green-500 text-white' 
                   : item.status === 'current'
                     ? 'bg-purple-500 text-white'
-                    : 'bg-gray-700 text-gray-400'
+                    : 'bg-white text-white'
                 }
               `}>
                 {item.status === 'completed' ? '✓' : item.status === 'locked' ? <Lock className="w-4 h-4" /> : item.step}
               </div>
-              <span className={`flex-1 text-sm sm:text-base ${item.status === 'locked' ? 'text-gray-500' : 'text-white'}`}>
+              <span className={`flex-1 text-sm sm:text-base ${item.status === 'locked' ? 'text-white' : 'text-white'}`}>
                 {item.title}
               </span>
               {item.status === 'current' && (
@@ -386,7 +386,7 @@ const TutorialContent: React.FC = () => {
                 </span>
               )}
               {item.status === 'locked' && (
-                <span className="text-[11px] sm:text-xs text-slate-400 bg-slate-700/40 px-2 py-1 rounded-full">Locked</span>
+                <span className="text-[11px] sm:text-xs text-white bg-white/40 px-2 py-1 rounded-full">Locked</span>
               )}
             </div>
           ))}

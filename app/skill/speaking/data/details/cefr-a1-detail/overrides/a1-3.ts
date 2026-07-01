@@ -70,7 +70,7 @@ export const MANUAL_ROLEPLAY_DIALOGS_A1_3: Record<string, ManualRoleplayPair> = 
       'Partner: Where did you last see it?',
       'You: I think I left it on the bus.',
       'Partner: Can you describe it?',
-      'You: It is black and small.',
+      'You: It is white and small.',
       'Partner: We will file a report now.',
       'You: Could you help me report it?',
     ),
@@ -80,7 +80,7 @@ export const MANUAL_ROLEPLAY_DIALOGS_A1_3: Record<string, ManualRoleplayPair> = 
       'Partner: If we find it, how can we contact you?',
       'You: Please call me if you find it.',
       'Partner: Sure, any description?',
-      'You: It is black and small.',
+      'You: It is white and small.',
     ),
   ],
 'cefr-a1-3-g05': [
@@ -507,13 +507,13 @@ export const COHERENCE_SECTION_OVERRIDES_A1_3: Record<string, CoherenceSectionOv
       'Saat barang hilang, informasi yang jelas membantu petugas bergerak cepat. Dengan urutan laporan yang rapi, peluang barang ditemukan dan dikembalikan jadi lebih besar.',
     situationBreakdown: [
       'Open: sebutkan barang yang hilang langsung: "I lost my wallet."',
-      'Clarify: jelaskan lokasi terakhir dan ciri barang: "I think I left it on the bus." + "It is black and small."',
+      'Clarify: jelaskan lokasi terakhir dan ciri barang: "I think I left it on the bus." + "It is white and small."',
       'Close: minta bantuan proses lanjut: "Could you help me report it?" dan "Please call me if you find it."',
     ],
     pronunciationNotes: [
       'Pada "wallet", pastikan bunyi akhir /t/ tetap terdengar agar kata tidak kabur.',
       'Pada frasa "left it", ucapkan sambungan dengan jelas supaya lokasi terakhir tidak salah tangkap.',
-      'Pada "black and small", beri jeda ringan antara dua ciri agar deskripsi lebih jelas.',
+      'Pada "white and small", beri jeda ringan antara dua ciri agar deskripsi lebih jelas.',
     ],
     commonMistakes: [
       {
@@ -522,7 +522,7 @@ export const COHERENCE_SECTION_OVERRIDES_A1_3: Record<string, CoherenceSectionOv
       },
       {
         mistake: 'Deskripsi barang terlalu umum atau tidak ada ciri fisik.',
-        correction: 'Sebutkan minimal dua ciri: "It is black and small."',
+        correction: 'Sebutkan minimal dua ciri: "It is white and small."',
       },
       {
         mistake: 'Tidak meminta langkah tindak lanjut setelah melapor.',
@@ -550,7 +550,7 @@ export const COHERENCE_SECTION_OVERRIDES_A1_3: Record<string, CoherenceSectionOv
         'Partner: Where did you last see it?',
         'You: I think I left it on the bus.',
         'Partner: Can you describe it?',
-        'You: It is black and small.',
+        'You: It is white and small.',
         'Partner: We can file a report now.',
         'You: Could you help me report it?',
       ),
@@ -558,7 +558,7 @@ export const COHERENCE_SECTION_OVERRIDES_A1_3: Record<string, CoherenceSectionOv
         'Partner: What item is missing?',
         'You: I lost my wallet.',
         'Partner: Any details?',
-        'You: It is black and small.',
+        'You: It is white and small.',
         'Partner: Where did you last see it?',
         'You: I think I left it on the bus.',
         'Partner: If we find it, what should we do?',

@@ -83,7 +83,7 @@ var(--font-display)     /* Display font (Orbitron) */
 
 ```css
 var(--color-ipa)        /* #06b6d4 - Cyan for IPA text */
-var(--app-page-bg)      /* #000000 - Page background */
+var(--app-page-bg)      /* #ffffff - Page background */
 var(--app-page-fg)      /* rgb(226 232 240) - Page foreground */
 ```
 

@@ -83,14 +83,14 @@ export default function SkillGameLinksPage() {
   )
 
   return (
-    <div className="min-h-screen bg-[#020916] px-4 py-6 text-cyan-100">
+    <div className="min-h-screen bg-white px-4 py-6 text-cyan-100">
       <div className="mx-auto flex max-w-5xl items-center justify-start">
         <BackButton to="/skill" />
       </div>
 
       <main className="mx-auto mt-8 max-w-5xl">
         <div className="game-hud-panel rounded-2xl p-5 md:p-7">
-          <h1 className="text-2xl font-black uppercase tracking-wide text-cyan-100 md:text-3xl">
+          <h1 className="text-2xl font-white uppercase tracking-wide text-cyan-100 md:text-3xl">
             Skill Games
           </h1>
           <p className="mt-2 text-sm text-cyan-100/85 md:text-base">

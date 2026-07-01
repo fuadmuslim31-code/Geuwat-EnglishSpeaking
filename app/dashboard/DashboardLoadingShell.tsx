@@ -10,7 +10,7 @@ export default function DashboardLoadingShell() {
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-wider">
               INITIATE <span className="text-cyan-300">PROTOCOL</span>
             </h2>
-            <p className="text-slate-400 font-mono text-xs sm:text-sm">
+            <p className="text-white font-mono text-xs sm:text-sm">
               Jangan biarkan bahasa membatasi langkahmu. Tuliskan mimpi besar yang sedang kamu perjuangkan di sini.
             </p>
           </header>
@@ -25,7 +25,7 @@ export default function DashboardLoadingShell() {
                 Mission Objective
               </div>
               <div className="flex flex-col gap-4 sm:flex-row">
-                <div className="h-11 flex-1 rounded-lg border border-cyan-500/20 bg-black/40" />
+                <div className="h-11 flex-1 rounded-lg border border-cyan-500/20 bg-white/40" />
                 <div className="h-11 rounded-lg bg-cyan-500/25 px-8 sm:w-28" />
               </div>
             </div>

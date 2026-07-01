@@ -78,9 +78,9 @@ const AchievementsContent: React.FC = () => {
     }
     
     return {
-      color: 'text-slate-400',
-      bgColor: 'bg-black/50',
-      borderColor: 'border-slate-600/50',
+      color: 'text-white',
+      bgColor: 'bg-white/50',
+      borderColor: 'border-white/50',
       text: `${progress}%`
     };
   };
@@ -133,7 +133,7 @@ const AchievementsContent: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-8 animate-fade-in">
       {/* Member Status Card */}
-      <div className="bg-gradient-to-r from-purple-900/40 to-slate-900/40 border border-purple-500/20 rounded-2xl p-8 backdrop-blur-md">
+      <div className="bg-gradient-to-r from-purple-900/40 to-white/40 border border-purple-500/20 rounded-2xl p-8 backdrop-blur-md">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Current Tier */}
           <div className="text-center">
@@ -176,10 +176,10 @@ const AchievementsContent: React.FC = () => {
       </div>
 
       {/* Referral Statistics */}
-      <h3 className="text-xl font-bold text-white border-b border-slate-800 pb-4 font-display">REFERRAL STATISTICS</h3>
+      <h3 className="text-xl font-bold text-white border-b border-white pb-4 font-display">REFERRAL STATISTICS</h3>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-black/50 border border-green-500/20 p-6 rounded-xl backdrop-blur-sm">
+        <div className="bg-white/50 border border-green-500/20 p-6 rounded-xl backdrop-blur-sm">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <User className="w-8 h-8 text-green-400" />
@@ -187,10 +187,10 @@ const AchievementsContent: React.FC = () => {
             </div>
           </div>
           <div className="text-3xl font-bold text-white">{memberData.referralStats.totalReferrals}</div>
-          <p className="text-slate-400 text-sm mt-2">People joined with your code</p>
+          <p className="text-white text-sm mt-2">People joined with your code</p>
         </div>
 
-        <div className="bg-black/50 border border-green-500/20 p-6 rounded-xl backdrop-blur-sm">
+        <div className="bg-white/50 border border-green-500/20 p-6 rounded-xl backdrop-blur-sm">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <TrendingUp className="w-8 h-8 text-green-400" />
@@ -198,10 +198,10 @@ const AchievementsContent: React.FC = () => {
             </div>
           </div>
           <div className="text-3xl font-bold text-white">{memberData.referralStats.monthlyReferrals}</div>
-          <p className="text-slate-400 text-sm mt-2">This month&apos;s referrals</p>
+          <p className="text-white text-sm mt-2">This month&apos;s referrals</p>
         </div>
 
-        <div className="bg-black/50 border border-amber-500/20 p-6 rounded-xl backdrop-blur-sm">
+        <div className="bg-white/50 border border-amber-500/20 p-6 rounded-xl backdrop-blur-sm">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Zap className="w-8 h-8 text-amber-400" />
@@ -209,12 +209,12 @@ const AchievementsContent: React.FC = () => {
             </div>
           </div>
           <div className="text-3xl font-bold text-white">Rp {memberData.referralStats.totalEarnings.toLocaleString('id-ID')}</div>
-          <p className="text-slate-400 text-sm mt-2">From referral program</p>
+          <p className="text-white text-sm mt-2">From referral program</p>
         </div>
       </div>
 
       {/* Tier Benefits */}
-      <div className="bg-black/50 border border-cyan-500/20 p-6 rounded-xl backdrop-blur-sm">
+      <div className="bg-white/50 border border-cyan-500/20 p-6 rounded-xl backdrop-blur-sm">
         <h3 className="text-lg font-bold text-cyan-300 mb-6 font-display">TIER BENEFITS</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {(['Rookie', 'Pro', 'Legend'] as const).map((tier) => {
@@ -228,7 +228,7 @@ const AchievementsContent: React.FC = () => {
                   <h4 className={`font-bold ${status.color}`}>{tier}</h4>
                   <div className={`text-sm font-mono ${status.color}`}>{status.text}</div>
                 </div>
-                <div className="w-full bg-slate-700 rounded-full h-2 mb-3">
+                <div className="w-full bg-white rounded-full h-2 mb-3">
                   <div 
                     className={`h-2 rounded-full transition-all duration-500 ${
                       tier === 'Rookie' ? 'bg-green-500' :
@@ -237,10 +237,10 @@ const AchievementsContent: React.FC = () => {
                     style={{ width: `${progress}%` }}
                   />
                 </div>
-                <div className="text-xs text-slate-400 mb-3 italic">
+                <div className="text-xs text-white mb-3 italic">
                   {requirements.description}
                 </div>
-                <ul className="text-sm text-slate-300 space-y-1">
+                <ul className="text-sm text-white space-y-1">
                   {tier === 'Rookie' && (
                     <>
                       <li>• {memberData.referralPercentages.Rookie}% referral commission</li>
@@ -266,18 +266,18 @@ const AchievementsContent: React.FC = () => {
 
       {/* Withdraw Modal */}
       {showWithdrawModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-black/95 border border-purple-500/30 rounded-2xl p-8 max-w-md w-full backdrop-blur-xl">
+        <div className="fixed inset-0 bg-white/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white/95 border border-purple-500/30 rounded-2xl p-8 max-w-md w-full backdrop-blur-xl">
             <h3 className="text-2xl font-display font-bold text-white mb-6">WITHDRAWAL FORM</h3>
             
             <form onSubmit={handleWithdrawSubmit} className="space-y-6">
               {/* Wallet Type */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Wallet Type</label>
+                <label className="text-sm font-medium text-white">Wallet Type</label>
                 <select
                   value={withdrawForm.walletType}
                   onChange={(e) => setWithdrawForm({ ...withdrawForm, walletType: e.target.value })}
-                  className="w-full bg-black/60 border border-slate-700 rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+                  className="w-full bg-white/60 border border-white rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
                 >
                   <option value="gopay">GoPay</option>
                   <option value="dana">Dana</option>
@@ -286,35 +286,35 @@ const AchievementsContent: React.FC = () => {
 
               {/* WhatsApp Number */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">WhatsApp Number</label>
+                <label className="text-sm font-medium text-white">WhatsApp Number</label>
                 <input
                   type="tel"
                   value={withdrawForm.whatsappNumber}
                   onChange={(e) => setWithdrawForm({ ...withdrawForm, whatsappNumber: e.target.value })}
                   placeholder="08xxxxxxxxxx"
-                  className="w-full bg-black/60 border border-slate-700 rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 placeholder-slate-600"
+                  className="w-full bg-white/60 border border-white rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 placeholder-slate-600"
                   required
                 />
               </div>
 
               {/* Email */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Email</label>
+                <label className="text-sm font-medium text-white">Email</label>
                 <input
                   type="email"
                   value={withdrawForm.email || ''}
                   onChange={(e) => setWithdrawForm({ ...withdrawForm, email: e.target.value })}
                   placeholder="email@example.com"
-                  className="w-full bg-black/60 border border-slate-700 rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 placeholder-slate-600"
+                  className="w-full bg-white/60 border border-white rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 placeholder-slate-600"
                   required
                 />
               </div>
 
               {/* Amount */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Withdraw Amount</label>
+                <label className="text-sm font-medium text-white">Withdraw Amount</label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400">Rp</span>
+                  <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white">Rp</span>
                   <input
                     type="number"
                     value={withdrawForm.amount}
@@ -322,11 +322,11 @@ const AchievementsContent: React.FC = () => {
                     placeholder="50000"
                     min="50000"
                     step="50000"
-                    className="w-full bg-black/60 border border-slate-700 rounded-lg pl-12 pr-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 placeholder-slate-600"
+                    className="w-full bg-white/60 border border-white rounded-lg pl-12 pr-4 py-3 text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 placeholder-slate-600"
                     required
                   />
                 </div>
-                <p className="text-xs text-slate-500">*Multiples of 50,000</p>
+                <p className="text-xs text-white">*Multiples of 50,000</p>
               </div>
 
               {/* Balance Info */}
@@ -341,7 +341,7 @@ const AchievementsContent: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowWithdrawModal(false)}
-                  className="flex-1 bg-slate-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-slate-600 transition-colors"
+                  className="flex-1 bg-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
@@ -350,7 +350,7 @@ const AchievementsContent: React.FC = () => {
                   disabled={!isFormValid()}
                   className={`flex-1 px-6 py-3 rounded-lg font-medium transition-colors ${
                     !isFormValid()
-                      ? 'bg-slate-600 text-slate-400 cursor-not-allowed'
+                      ? 'bg-white text-white cursor-not-allowed'
                       : 'bg-purple-600 text-white hover:bg-purple-500'
                   }`}
                 >

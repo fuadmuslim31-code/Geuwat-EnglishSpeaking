@@ -210,10 +210,10 @@ export default function DevicePairingPage() {
   const isExpired = expiresAt ? new Date(expiresAt).getTime() < Date.now() : false
 
   return (
-    <div className="min-h-screen bg-black text-slate-100 flex items-center justify-center px-6">
-      <div className="w-full max-w-xl bg-black/40 border border-slate-800 rounded-2xl p-8">
+    <div className="min-h-screen bg-white text-white flex items-center justify-center px-6">
+      <div className="w-full max-w-xl bg-white/40 border border-white rounded-2xl p-8">
         <h1 className="text-2xl font-bold">Izin Device Baru</h1>
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-white">
           Akun hanya boleh dipakai di 1 device. Masukkan kode ini di device yang sudah terdaftar.
         </p>
 
@@ -223,17 +223,17 @@ export default function DevicePairingPage() {
           </div>
         )}
 
-        <div className="mt-6 rounded-xl border border-slate-700 bg-black/30 p-6 text-center">
-          <div className="text-xs uppercase tracking-[0.3em] text-slate-500">Kode Pairing</div>
+        <div className="mt-6 rounded-xl border border-white bg-white/30 p-6 text-center">
+          <div className="text-xs uppercase tracking-[0.3em] text-white">Kode Pairing</div>
           <div className="mt-3 text-4xl font-mono font-bold text-emerald-400">
             {formattedCode || '•••-•••'}
           </div>
         </div>
 
-        <div className="mt-4 text-sm text-slate-400">
-          Status: <span className="text-slate-200">{isExpired ? 'expired' : status}</span>
+        <div className="mt-4 text-sm text-white">
+          Status: <span className="text-white">{isExpired ? 'expired' : status}</span>
         </div>
-        <div className="mt-1 text-xs text-slate-500">
+        <div className="mt-1 text-xs text-white">
           Kode berlaku 10 menit. Jika kadaluarsa, login ulang untuk membuat kode baru.
         </div>
       </div>

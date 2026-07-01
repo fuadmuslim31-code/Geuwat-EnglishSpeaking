@@ -146,13 +146,13 @@ export default function CommonLettersModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-white/60 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative bg-[#0a0f1c] border border-cyber-pink/40 rounded-2xl p-4 sm:p-6 max-w-[95vw] sm:max-w-4xl max-h-[85vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(255,0,255,0.3)] mx-4 sm:mx-auto">
+      <div className="relative bg-white border border-cyber-pink/40 rounded-2xl p-4 sm:p-6 max-w-[95vw] sm:max-w-4xl max-h-[85vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(255,0,255,0.3)] mx-4 sm:mx-auto">
         <button
           onClick={onClose}
           data-tour="common-letters-modal-close"
-          className="absolute top-4 right-4 text-gray-400 hover:text-white hover:bg-red-500/20 p-2 rounded-lg transition-all duration-200"
+          className="absolute top-4 right-4 text-white hover:text-white hover:bg-red-500/20 p-2 rounded-lg transition-all duration-200"
           title="Tutup popup"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

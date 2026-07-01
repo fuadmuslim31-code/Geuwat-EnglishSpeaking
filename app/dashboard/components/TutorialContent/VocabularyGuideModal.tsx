@@ -13,11 +13,11 @@ const VocabularyGuideModal: React.FC<VocabularyGuideModalProps> = ({ isOpen, onC
 
   return (
     <div
-      className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-[200] bg-white/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[90vw] sm:max-w-2xl bg-black border border-green-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-[0_0_30px_rgba(57,255,20,0.2)]"
+        className="w-full max-w-[90vw] sm:max-w-2xl bg-white border border-green-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-[0_0_30px_rgba(57,255,20,0.2)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
@@ -25,12 +25,12 @@ const VocabularyGuideModal: React.FC<VocabularyGuideModalProps> = ({ isOpen, onC
             <h3 className="text-xl sm:text-2xl font-display font-bold text-white">
               Vocabulary Guide
             </h3>
-            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+            <p className="text-white text-xs sm:text-sm mt-1">
               Panduan singkat memakai halaman Vocabulary dari hub sampai detail kata.
             </p>
           </div>
           <button
-            className="text-slate-400 hover:text-white transition-colors text-sm"
+            className="text-white hover:text-white transition-colors text-sm"
             onClick={onClose}
             type="button"
             aria-label="Close"
@@ -39,10 +39,10 @@ const VocabularyGuideModal: React.FC<VocabularyGuideModalProps> = ({ isOpen, onC
           </button>
         </div>
 
-        <div className="space-y-3 sm:space-y-4 text-slate-200 text-xs sm:text-sm">
-          <div className="bg-black/60 border border-slate-700/50 rounded-xl p-3 sm:p-4">
+        <div className="space-y-3 sm:space-y-4 text-white text-xs sm:text-sm">
+          <div className="bg-white/60 border border-white/50 rounded-xl p-3 sm:p-4">
             <div className="font-semibold text-white mb-2">Yang ada di menu Vocabulary:</div>
-            <div className="space-y-2 text-slate-300">
+            <div className="space-y-2 text-white">
               <div>1. Search topic untuk cari topik lebih cepat</div>
               <div>2. Topic cards berisi ringkasan + jumlah kata</div>
               <div>3. Pagination topic untuk pindah halaman daftar topik</div>
@@ -50,9 +50,9 @@ const VocabularyGuideModal: React.FC<VocabularyGuideModalProps> = ({ isOpen, onC
             </div>
           </div>
 
-          <div className="bg-black/60 border border-slate-700/50 rounded-xl p-3 sm:p-4">
+          <div className="bg-white/60 border border-white/50 rounded-xl p-3 sm:p-4">
             <div className="font-semibold text-white mb-2">Cara belajar yang disarankan:</div>
-            <div className="space-y-2 text-slate-300">
+            <div className="space-y-2 text-white">
               <div>1. Pilih satu topik (contoh: Color, Family, Daily Routines)</div>
               <div>2. Dengarkan kata per kata dengan Play Word</div>
               <div>3. Latih kalimat dengan Play Example</div>
@@ -61,9 +61,9 @@ const VocabularyGuideModal: React.FC<VocabularyGuideModalProps> = ({ isOpen, onC
             </div>
           </div>
 
-          <div className="bg-black/60 border border-slate-700/50 rounded-xl p-3 sm:p-4">
+          <div className="bg-white/60 border border-white/50 rounded-xl p-3 sm:p-4">
             <div className="font-semibold text-white mb-2">Tips cepat:</div>
-            <div className="space-y-2 text-slate-300">
+            <div className="space-y-2 text-white">
               <div>1. Fokus 1 topik per sesi supaya retention lebih kuat</div>
               <div>2. Ulangi kata yang sulit lewat mode flashcard</div>
               <div>3. Simpan progres rutin setelah latihan selesai</div>

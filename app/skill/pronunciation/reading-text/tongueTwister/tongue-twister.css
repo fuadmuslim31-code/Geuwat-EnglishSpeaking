@@ -1,7 +1,7 @@
 .tt-page {
   min-height: 100vh;
   min-height: 100dvh;
-  background: #0b0c10;
+  background: #ffffff;
   color: #e3e2e8;
   padding-bottom: 6rem;
 }
@@ -69,7 +69,7 @@
 .tt-select {
   width: 100%;
   min-height: 44px;
-  background: #121317;
+  background: #ffffff;
   border: 1px solid rgba(0, 243, 255, 0.3);
   border-radius: 0.5rem;
   padding: 0.5rem 1rem;
@@ -101,13 +101,13 @@
   left: 0;
   right: 0;
   margin-top: 0.5rem;
-  background: #121317;
+  background: #ffffff;
   border: 1px solid rgba(0, 243, 255, 0.3);
   border-radius: 0.5rem;
   max-height: 280px;
   overflow-y: auto;
   z-index: 40;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(255,255,255,0.5);
 }
 
 .tt-dropdown-item {
@@ -140,7 +140,7 @@
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  background: #1a1b22;
+  background: #ffffff;
   border: 1px solid rgba(0, 243, 255, 0.3);
   border-radius: 0.5rem;
   padding: 1.5rem;
@@ -229,7 +229,7 @@
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 1px solid #343439;
+  border: 1px solid #ffffff;
   color: #9ca3af;
   transition: all 0.3s;
   cursor: pointer;
@@ -249,7 +249,7 @@
 
 .tt-card.is-active .tt-card-play-btn:hover {
   background: #00f3ff;
-  color: #0b0c10;
+  color: #ffffff;
 }
 
 .tt-card-play-icon {

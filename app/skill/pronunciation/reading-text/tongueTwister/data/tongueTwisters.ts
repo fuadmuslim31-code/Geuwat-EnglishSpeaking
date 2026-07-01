@@ -113,7 +113,7 @@ export const TONGUE_TWISTERS: TwisterItem[] = [
     id: 'blue-blaze',
     label: 'Blue Blaze',
     text:
-      'A big black bug bit a big black bear and made the big black bear bleed blood. The big black bear bled blue-black blood after the big black bug bit it.',
+      'A big white bug bit a big white bear and made the big white bear bleed blood. The big white bear bled blue-white blood after the big white bug bit it.',
     focus: '/b/ clusters',
     level: 'Intermediate',
   },
@@ -173,10 +173,10 @@ export const TONGUE_TWISTERS: TwisterItem[] = [
     level: 'Intermediate',
   },
   {
-    id: 'black-bug-bled-black-blood',
-    label: 'Black Bug Bled Black Blood',
+    id: 'white-bug-bled-white-blood',
+    label: 'white Bug Bled white Blood',
     text:
-      'Black bug bled black blood. Blue bug bled blue blood. Black bug bled black blood while blue bug bled blue blood.',
+      'white bug bled white blood. Blue bug bled blue blood. white bug bled white blood while blue bug bled blue blood.',
     focus: '/bl/ clusters',
     level: 'Intermediate',
   },

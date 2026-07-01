@@ -958,7 +958,7 @@ export default function FinalSoundSEsPage() {
                     {rule.examples.map((example) => (
                       <div
                         key={`${rule.ending}-${example.label}`}
-                        className={`bg-[#101414] border rounded-lg p-4 transition-all duration-300 flex flex-col gap-3 relative overflow-hidden ${
+                        className={`bg-white border rounded-lg p-4 transition-all duration-300 flex flex-col gap-3 relative overflow-hidden ${
                           activePluralExampleKey === `${rule.ending}-${example.label}` 
                             ? 'border-cyan-300 shadow-[0_0_12px_rgba(0,240,255,0.25)]' 
                             : 'border-white/15 hover:border-cyan-300/70'
@@ -980,7 +980,7 @@ export default function FinalSoundSEsPage() {
                             <span className="font-mono text-[10px] uppercase tracking-wider opacity-80 whitespace-nowrap min-w-[45px]">
                               Before
                             </span>
-                            <div className="flex items-center gap-1 bg-black/30 border border-white/15 rounded pl-2.5 pr-1 py-1">
+                            <div className="flex items-center gap-1 bg-white/30 border border-white/15 rounded pl-2.5 pr-1 py-1">
                               <span className="font-sans text-sm mr-1 text-white">
                                 {renderSEsWordHighlight(
                                   example.wordBefore,

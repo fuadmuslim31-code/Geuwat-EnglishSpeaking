@@ -183,7 +183,7 @@ const SettingsContent: React.FC = () => {
 
   const getExtensionStatusColor = () => {
     if (EXTENSION_REQUEST_LOCKED) {
-      return 'text-slate-300 bg-slate-800/50 border-slate-700/50';
+      return 'text-white bg-white/50 border-white/50';
     }
     switch (extensionStatus) {
       case 'pending':
@@ -193,7 +193,7 @@ const SettingsContent: React.FC = () => {
       case 'rejected':
         return 'text-red-400 bg-red-400/10 border-red-400/20';
       default:
-        return 'text-slate-400 bg-slate-800/50 border-slate-700/30';
+        return 'text-white bg-white/50 border-white/30';
     }
   };
 
@@ -216,66 +216,66 @@ const SettingsContent: React.FC = () => {
       {/* Header */}
       <div className="mb-6 sm:mb-8">
         <h1 className="text-2xl sm:text-3xl font-display font-bold text-white mb-2">Settings</h1>
-        <p className="text-slate-400 font-mono text-xs sm:text-sm">Manage your account and preferences</p>
+        <p className="text-white font-mono text-xs sm:text-sm">Manage your account and preferences</p>
       </div>
 
       {/* Member Information - Read Only */}
-      <div className="bg-black/50 border border-purple-500/20 p-4 sm:p-6 rounded-xl backdrop-blur-sm">
+      <div className="bg-white border border-cyan-500/20 p-4 sm:p-6 rounded-xl">
         <div className="flex items-center justify-between mb-3 sm:mb-4">
           <h2 className="text-base sm:text-xl font-semibold text-white font-display">Member Information</h2>
-          <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1 bg-slate-800/50 border border-slate-700/30 rounded-full">
+          <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1 bg-white border border-cyan-500/20 rounded-full">
             <Info className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400" />
-            <span className="text-[10px] sm:text-xs text-slate-400 font-medium">Read-Only</span>
+            <span className="text-[10px] sm:text-xs text-white font-medium">Read-Only</span>
           </div>
         </div>
         
-        <div className="space-y-3 sm:space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Full Name</p>
-              <p className="text-white text-[11px] sm:text-xs font-medium">{user?.fullname || 'Not Set'}</p>
-            </div>
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Email Address</p>
-              <p className="text-white text-[9px] sm:text-[10px] font-medium">{user?.email || 'Not Set'}</p>
-            </div>
-            
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Joined Since</p>
-              <p className="text-white text-[11px] sm:text-xs font-medium">
-                {user?.created_at ? new Date(user.created_at).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not Set'}
-              </p>
-            </div>
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Subscription Expired</p>
-              <p className="text-white text-[11px] sm:text-xs font-medium">
-                {user?.subscription_expires_at ? new Date(user.subscription_expires_at).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not Set'}
-              </p>
-            </div>
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Account Status</p>
-              <p className="text-green-400 font-medium uppercase tracking-widest text-[9px] sm:text-[10px]">{user?.status || 'Unknown'}</p>
-            </div>
-            <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
-              <p className="text-purple-300 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1">Extension Status</p>
-              <div className="flex items-center gap-2">
-                <span className={`px-2 py-1 rounded-full text-[8px] sm:text-[9px] font-medium border ${getExtensionStatusColor()}`}>
-                  {getExtensionStatusText()}
-                </span>
-                {!EXTENSION_REQUEST_LOCKED && extensionRequestId && (
-                  <span className="text-[10px] text-slate-500 font-mono">#{extensionRequestId.slice(0, 8)}</span>
-                )}
+            <div className="space-y-3 sm:space-y-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="bg-white p-3 sm:p-4 rounded-lg border border-cyan-500/20">
+                  <p className="text-cyan-600 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1 font-semibold">Full Name</p>
+                  <p className="text-cyan-900 text-[11px] sm:text-xs font-medium">{user?.fullname || 'Not Set'}</p>
+                </div>
+                <div className="bg-white p-3 sm:p-4 rounded-lg border border-cyan-500/20">
+                  <p className="text-cyan-600 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1 font-semibold">Email Address</p>
+                  <p className="text-cyan-900 text-[9px] sm:text-[10px] font-medium">{user?.email || 'Not Set'}</p>
+                </div>
+                
+                <div className="bg-white p-3 sm:p-4 rounded-lg border border-cyan-500/20">
+                  <p className="text-cyan-600 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1 font-semibold">Joined Since</p>
+                  <p className="text-cyan-900 text-[11px] sm:text-xs font-medium">
+                    {user?.created_at ? new Date(user.created_at).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not Set'}
+                  </p>
+                </div>
+                <div className="bg-white p-3 sm:p-4 rounded-lg border border-cyan-500/20">
+                  <p className="text-cyan-600 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1 font-semibold">Subscription Expired</p>
+                  <p className="text-cyan-900 text-[11px] sm:text-xs font-medium">
+                    {user?.subscription_expires_at ? new Date(user.subscription_expires_at).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not Set'}
+                  </p>
+                </div>
+                <div className="bg-white p-3 sm:p-4 rounded-lg border border-cyan-500/20">
+                  <p className="text-cyan-600 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1 font-semibold">Account Status</p>
+                  <p className="text-green-600 font-medium uppercase tracking-widest text-[9px] sm:text-[10px]">{user?.status || 'Unknown'}</p>
+                </div>
+                <div className="bg-white p-3 sm:p-4 rounded-lg border border-cyan-500/20">
+                  <p className="text-cyan-600 text-[9px] sm:text-[10px] uppercase tracking-wider mb-1 font-semibold">Extension Status</p>
+                  <div className="flex items-center gap-2">
+                    <span className={`px-2 py-1 rounded-full text-[8px] sm:text-[9px] font-medium border ${getExtensionStatusColor()}`}>
+                      {getExtensionStatusText()}
+                    </span>
+                    {!EXTENSION_REQUEST_LOCKED && extensionRequestId && (
+                      <span className="text-[10px] text-cyan-800 font-mono">#{extensionRequestId.slice(0, 8)}</span>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
           
           {/* Admin Contact Section */}
-          <div className="mt-5 sm:mt-6 p-3 sm:p-4 bg-blue-900/20 border border-blue-500/20 rounded-lg">
-            <h3 className="text-base sm:text-lg font-semibold text-white mb-2 sm:mb-3 flex items-center gap-2">
-              <Info className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
+          <div className="mt-5 sm:mt-6 p-3 sm:p-4 bg-white border border-cyan-500/20 rounded-lg">
+            <h3 className="text-base sm:text-lg font-semibold text-cyan-600 mb-2 sm:mb-3 flex items-center gap-2">
+              <Info className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-500" />
               Profile Changes
             </h3>
-            <p className="text-slate-300 mb-3 sm:mb-4 text-xs sm:text-sm">
+            <p className="text-cyan-700 mb-3 sm:mb-4 text-xs sm:text-sm">
               To update your profile information, please contact our admin team:
             </p>
             <div className="flex items-center gap-2">
@@ -302,51 +302,51 @@ const SettingsContent: React.FC = () => {
       
       {/* Extension Modal */}
       {!EXTENSION_REQUEST_LOCKED && showExtensionModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
-          <div className="bg-black border border-purple-500/20 rounded-xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md w-full">
+        <div className="fixed inset-0 bg-white/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-white border border-purple-500/20 rounded-xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md w-full">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg sm:text-xl font-semibold text-white font-display">Request Extension</h3>
               <button
                 onClick={() => setShowExtensionModal(false)}
-                className="text-slate-400 hover:text-white transition-colors"
+                className="text-white hover:text-white transition-colors"
               >
                 <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
             
             <div className="space-y-3 sm:space-y-4">
-              <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
+              <div className="bg-white/50 p-3 sm:p-4 rounded-lg border border-white/30">
                 <div className="flex items-center gap-2 mb-2">
                   <AlertCircle className="w-4 h-4 text-yellow-400" />
                   <p className="text-yellow-400 font-medium text-sm sm:text-base">Payment Instructions</p>
                 </div>
-                <div className="space-y-2 text-xs sm:text-sm text-slate-300">
+                <div className="space-y-2 text-xs sm:text-sm text-white">
                   <p>Transfer the subscription fee to:</p>
-                  <div className="bg-black/50 p-3 rounded border border-slate-600/30 space-y-3">
+                  <div className="bg-white/50 p-3 rounded border border-white/30 space-y-3">
                     <div>
                       <p className="text-white font-medium flex items-center gap-2 text-sm sm:text-base">
                         <Smartphone className="w-4 h-4 text-green-400" />
                         GoPay Number:
                       </p>
                       <p className="text-cyan-400 font-mono text-base sm:text-lg">085846003119</p>
-                      <p className="text-[10px] sm:text-xs text-slate-400">a.n. Learning English Geuwat</p>
+                      <p className="text-[10px] sm:text-xs text-white">a.n. Learning English Geuwat</p>
                     </div>
                     <div>
                       <p className="text-white font-medium text-sm sm:text-base">Mandiri</p>
                       <p className="text-cyan-400 font-mono text-base sm:text-lg">1710015448486</p>
-                      <p className="text-[10px] sm:text-xs text-slate-400">a.n. Fuad Muslim Nur</p>
+                      <p className="text-[10px] sm:text-xs text-white">a.n. Fuad Muslim Nur</p>
                     </div>
                   </div>
-                  <p className="text-[11px] sm:text-xs text-slate-400">Please keep your payment receipt as proof.</p>
+                  <p className="text-[11px] sm:text-xs text-white">Please keep your payment receipt as proof.</p>
                 </div>
               </div>
               
-              <div className="bg-slate-800/50 p-3 sm:p-4 rounded-lg border border-slate-700/30">
+              <div className="bg-white/50 p-3 sm:p-4 rounded-lg border border-white/30">
                 <div className="flex items-center gap-2 mb-2">
                   <Clock className="w-4 h-4 text-blue-400" />
                   <p className="text-blue-400 font-medium text-sm sm:text-base">Next Steps</p>
                 </div>
-                <ol className="space-y-2 text-xs sm:text-sm text-slate-300">
+                <ol className="space-y-2 text-xs sm:text-sm text-white">
                   <li className="flex items-start gap-2">
                     <span className="bg-purple-500/20 text-purple-400 rounded-full w-5 h-5 flex items-center justify-center text-[10px] sm:text-xs font-bold mt-0.5 flex-shrink-0">1</span>
                     <span>Complete the payment transfer</span>
@@ -373,7 +373,7 @@ const SettingsContent: React.FC = () => {
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowExtensionModal(false)}
-                  className="flex-1 px-4 py-2 text-sm sm:text-base bg-slate-700 text-white rounded-lg hover:bg-slate-600 transition-colors"
+                  className="flex-1 px-4 py-2 text-sm sm:text-base bg-white text-white rounded-lg hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
@@ -382,7 +382,7 @@ const SettingsContent: React.FC = () => {
                   disabled={extensionLoading}
                   className={`flex-1 px-4 py-2 rounded-lg text-sm sm:text-base font-medium transition-colors flex items-center justify-center gap-2 ${
                     extensionLoading
-                      ? 'bg-slate-600 text-slate-400 cursor-not-allowed'
+                      ? 'bg-white text-white cursor-not-allowed'
                       : 'bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-500 hover:to-pink-500'
                   }`}
                 >
@@ -407,15 +407,15 @@ const SettingsContent: React.FC = () => {
 
       {/* Hero Help Modal */}
       {showHeroHelpModal && (
-        <div className="fixed inset-0 bg-black/55 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
-          <div className="bg-black border border-purple-500/20 rounded-xl p-4 sm:p-6 max-w-[92vw] sm:max-w-md w-full">
+        <div className="fixed inset-0 bg-white/55 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-white border border-purple-500/20 rounded-xl p-4 sm:p-6 max-w-[92vw] sm:max-w-md w-full">
             <div className="flex justify-between items-center mb-3">
               <h3 className="text-lg sm:text-xl font-semibold text-white font-display">
                 How to activate?
               </h3>
               <button
                 onClick={() => setShowHeroHelpModal(false)}
-                className="text-slate-400 hover:text-white transition-colors"
+                className="text-white hover:text-white transition-colors"
                 type="button"
                 aria-label="Close"
               >
@@ -423,9 +423,9 @@ const SettingsContent: React.FC = () => {
               </button>
             </div>
 
-            <div className="space-y-3 text-xs sm:text-sm text-slate-300">
+            <div className="space-y-3 text-xs sm:text-sm text-white">
               <div className="text-center space-y-1.5">
-                <p className="text-slate-200 font-semibold leading-snug">
+                <p className="text-white font-semibold leading-snug">
                   Hidupkan Hero Untuk Mengikuti GEUWAT Tower
                 </p>
                 <p className="leading-snug">
@@ -434,14 +434,14 @@ const SettingsContent: React.FC = () => {
                   mencapai <span className="text-cyan-300 font-semibold">70%</span>.
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-700/50 bg-black/30 p-3 space-y-2">
+              <div className="rounded-lg border border-white/50 bg-white/30 p-3 space-y-2">
                 <p>1. Buka menu <span className="text-white font-semibold">Pronunciation</span>.</p>
                 <p>2. Masuk ke <span className="text-white font-semibold">Phonetic Symbols</span>.</p>
                 <p>3. Latih symbol-symbol sampai progress rata-rata naik.</p>
                 <p>4. Cek lagi di View Progress &gt; Pronunciation &gt; Phonetic Symbols.</p>
               </div>
-              <div className="text-slate-400">
-                <div className="font-semibold text-slate-300">Status hero</div>
+              <div className="text-white">
+                <div className="font-semibold text-white">Status hero</div>
                 <div className="mt-1 grid grid-cols-1 gap-1">
                   <div>0-25%: locked</div>
                   <div>26-69%: shadow</div>

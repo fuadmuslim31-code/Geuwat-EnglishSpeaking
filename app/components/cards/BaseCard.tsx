@@ -97,8 +97,8 @@ export const BaseCard = forwardRef<HTMLDivElement, BaseCardProps>(({
         isActive && 'scale-105',
         
         // Variant styles
-        variant === 'default' && 'bg-slate-800',
-        variant === 'minimal' && 'bg-slate-900',
+        variant === 'default' && 'bg-white',
+        variant === 'minimal' && 'bg-white',
         variant === 'elevated' && 'shadow-2xl',
         
         // Hover (only if interactive and not disabled)
@@ -122,14 +122,14 @@ export const BaseCard = forwardRef<HTMLDivElement, BaseCardProps>(({
       <div className={[
         'relative w-full h-full',
         'transition-colors duration-500',
-        isActive ? 'bg-black' : variant === 'minimal' ? 'bg-slate-900' : 'bg-slate-800',
+        isActive ? 'bg-white' : variant === 'minimal' ? 'bg-white' : 'bg-white',
       ].join(' ')}>
         
         {/* Tech Grid Pattern */}
         {showGrid && (
           <>
             {/* Gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-10 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-90 z-10 pointer-events-none" />
             
             {/* Grid pattern */}
             <div className="absolute inset-0 opacity-20 pointer-events-none">
@@ -173,8 +173,8 @@ export const BaseCard = forwardRef<HTMLDivElement, BaseCardProps>(({
         {/* Inactive decorations */}
         {showDecorations && !isActive && !isDisabled && (
           <>
-            <div className="absolute top-2 right-2 w-1 h-1 bg-gray-600 opacity-40 pointer-events-none" />
-            <div className="absolute bottom-2 left-2 w-1 h-1 bg-gray-600 opacity-40 pointer-events-none" />
+            <div className="absolute top-2 right-2 w-1 h-1 bg-white opacity-40 pointer-events-none" />
+            <div className="absolute bottom-2 left-2 w-1 h-1 bg-white opacity-40 pointer-events-none" />
           </>
         )}
 

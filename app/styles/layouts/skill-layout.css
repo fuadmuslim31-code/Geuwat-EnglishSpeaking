@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .skill-layout {
-  @apply min-h-screen bg-black text-white overflow-x-hidden;
+  @apply min-h-screen bg-white text-white overflow-x-hidden;
   @apply selection:bg-cyan-500/30 selection:text-cyan-200;
 }
 

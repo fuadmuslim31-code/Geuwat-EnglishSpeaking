@@ -32,7 +32,7 @@ const ACHIEVEMENT_ITEMS: AchievementItem[] = [
   { code: 'S', label: 'Stressing', border: 'border-orange-500/40', glow: 'shadow-orange-500/40', core: 'from-orange-600 to-orange-400', glowColor: '249, 115, 22' },
   { code: 'I', label: 'Intonation', border: 'border-pink-500/40', glow: 'shadow-pink-500/40', core: 'from-pink-600 to-pink-400', glowColor: '236, 72, 153' },
   { code: 'FS', label: 'Final Sound', border: 'border-lime-400/40', glow: 'shadow-lime-400/40', core: 'from-lime-500 to-lime-400', glowColor: '163, 230, 53' },
-  { code: 'AT', label: 'American T', border: 'border-[#0b4aa6]/40', glow: 'shadow-blue-500/40', core: 'from-[#0b4aa6] to-[#6fb7ff]', glowColor: '11, 74, 166' },
+  { code: 'AT', label: 'American T', border: 'border-white/40', glow: 'shadow-blue-500/40', core: 'from-white to-[#6fb7ff]', glowColor: '11, 74, 166' },
   { code: 'LW', label: 'Linking Word', border: 'border-cyan-500/40', glow: 'shadow-cyan-500/40', core: 'from-cyan-600 to-cyan-400', glowColor: '6, 182, 212' },
   { code: 'C', label: 'Contraction', border: 'border-cyan-400/40', glow: 'shadow-cyan-400/40', core: 'from-cyan-500 to-cyan-300', glowColor: '34, 211, 238' },
 ]
@@ -98,10 +98,10 @@ const AchievementsContent = () => {
         return {
           icon: Star,
           avatarImage: '/photProfile/starter.webp',
-          avatarGradient: 'from-slate-700 to-slate-800',
-          badgeBg: 'bg-slate-700/20',
-          badgeBorder: 'border-slate-700/30',
-          badgeText: 'text-slate-300'
+          avatarGradient: 'from-white to-white',
+          badgeBg: 'bg-white/20',
+          badgeBorder: 'border-white/30',
+          badgeText: 'text-white'
         }
       case 'Rookie':
         return {
@@ -143,10 +143,10 @@ const AchievementsContent = () => {
         return {
           icon: Star,
           avatarImage: '/photProfile/starter.webp',
-          avatarGradient: 'from-slate-700 to-slate-800',
-          badgeBg: 'bg-slate-700/20',
-          badgeBorder: 'border-slate-700/30',
-          badgeText: 'text-slate-300'
+          avatarGradient: 'from-white to-white',
+          badgeBg: 'bg-white/20',
+          badgeBorder: 'border-white/30',
+          badgeText: 'text-white'
         }
     }
   }
@@ -392,11 +392,11 @@ const AchievementsContent = () => {
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto py-8 px-4 sm:px-6 animate-fade-in">
       {/* Left Sidebar */}
       <div className="lg:col-span-1">
-        <div className="bg-slate-950/75 border border-white/10 rounded-[2rem] p-6 shadow-[0_0_50px_rgba(124,58,237,0.18)] backdrop-blur-2xl sticky top-8">
+        <div className="bg-white border border-cyan-500/20 rounded-[2rem] p-6 shadow-[0_0_50px_rgba(124,58,237,0.18)] sticky top-8">
           {/* User Profile Section */}
           <div className="flex flex-col items-center text-center gap-4 border-b border-purple-900/30 pb-6">
             <div className={`relative w-16 h-16 rounded-full bg-gradient-to-tr ${currentTierInfo.avatarGradient} p-[2px]`}>
-              <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden relative">
+              <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden relative">
                 {currentAvatarImage ? (
                   <Image 
                     src={currentAvatarImage} 
@@ -423,7 +423,7 @@ const AchievementsContent = () => {
               <h2 className="font-display font-bold text-sm text-white truncate max-w-[180px]">
                 {user?.fullname || user?.email?.split('@')[0] || 'Guest User'}
               </h2>
-              <p className="text-[10px] text-slate-400 truncate max-w-[180px] font-mono mt-1">
+              <p className="text-[10px] text-white truncate max-w-[180px] font-mono mt-1">
                 {user?.email || 'guest@example.com'}
               </p>
             </div>
@@ -438,19 +438,19 @@ const AchievementsContent = () => {
             <div className="space-y-3">
               <h3 className="text-xs uppercase tracking-[0.2em] text-cyan-200 font-semibold">Pronunciation</h3>
               <h2 className="text-lg font-display font-bold text-white">CPU Achievement</h2>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-white leading-relaxed">
                 Selesaikan misi untuk mengaktifkan
               </p>
             </div>
 
             <div className="bg-gradient-to-br from-cyan-600/20 to-purple-600/20 border border-cyan-500/30 rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Completed</span>
+                <span className="text-[10px] text-white uppercase tracking-widest font-mono">Completed</span>
                 <span className="text-lg font-bold text-cyan-300">
                   {Object.values(achievementProgress).filter(p => p >= UNLOCK_THRESHOLD).length}/12
                 </span>
               </div>
-              <div className="w-full bg-slate-800/50 rounded-full h-2 overflow-hidden">
+              <div className="w-full bg-white/50 rounded-full h-2 overflow-hidden">
                 <div 
                   className="h-full bg-gradient-to-r from-cyan-500 to-cyan-400 transition-all duration-500"
                   style={{ 
@@ -464,19 +464,19 @@ const AchievementsContent = () => {
       </div>
 
       {isAvatarModalOpen && (
-        <div className="fixed inset-0 z-[1500] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="relative w-full max-w-3xl rounded-[2rem] bg-slate-950/95 border border-white/10 p-6 shadow-[0_0_50px_rgba(0,0,0,0.65)]">
+        <div className="fixed inset-0 z-[1500] flex items-center justify-center p-4 bg-white/70 backdrop-blur-sm">
+          <div className="relative w-full max-w-3xl rounded-[2rem] bg-white/95 border border-white/10 p-6 shadow-[0_0_50px_rgba(255,255,255,0.65)]">
             <button
               type="button"
               onClick={() => setIsAvatarModalOpen(false)}
-              className="absolute top-4 right-4 text-slate-300 hover:text-white"
+              className="absolute top-4 right-4 text-white hover:text-white"
               aria-label="Close avatar selection"
             >
               <X className="w-5 h-5" />
             </button>
             <div className="mb-4 text-center">
               <h2 className="text-xl font-display font-bold text-white">Pilih Avatar</h2>
-              <p className="text-sm text-slate-400 mt-1">
+              <p className="text-sm text-white mt-1">
                 Pilih avatar yang sudah kamu unlock sesuai tier. Avatar yang belum memenuhi syarat akan terkunci.
               </p>
             </div>
@@ -490,9 +490,9 @@ const AchievementsContent = () => {
                     type="button"
                     disabled={!unlocked}
                     onClick={() => unlocked && setAvatarSelection(option.image)}
-                    className={`relative rounded-3xl border p-3 transition-all duration-200 text-left ${unlocked ? 'border-cyan-500/30 bg-slate-900/90 hover:border-cyan-400/50 hover:bg-slate-800' : 'border-slate-700/60 bg-slate-950/80 cursor-not-allowed'}`}
+                    className={`relative rounded-3xl border p-3 transition-all duration-200 text-left ${unlocked ? 'border-cyan-500/30 bg-white/90 hover:border-cyan-400/50 hover:bg-white' : 'border-white/60 bg-white/80 cursor-not-allowed'}`}
                   >
-                    <div className={`relative h-24 rounded-2xl overflow-hidden bg-slate-900 ${!unlocked ? 'brightness-0' : ''}`}>
+                    <div className={`relative h-24 rounded-2xl overflow-hidden bg-white ${!unlocked ? 'brightness-0' : ''}`}>
                       <Image
                         src={option.image}
                         alt={option.label}
@@ -504,7 +504,7 @@ const AchievementsContent = () => {
                     </div>
                             <div className="mt-3 flex items-center justify-between gap-2">
                         <div>
-                          <p className={`text-sm font-semibold ${unlocked ? 'text-white' : 'text-slate-500'}`}>{option.label}</p>
+                          <p className={`text-sm font-semibold ${unlocked ? 'text-white' : 'text-white'}`}>{option.label}</p>
                         </div>
                         {isSelected && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/20 px-2 py-1 text-[10px] text-cyan-300">
@@ -513,7 +513,7 @@ const AchievementsContent = () => {
                       )}
                     </div>
                     {!unlocked && (
-                      <div className="absolute inset-0 rounded-3xl bg-black/40 flex items-center justify-center text-slate-400">
+                      <div className="absolute inset-0 rounded-3xl bg-white/40 flex items-center justify-center text-white">
                         <Lock className="w-5 h-5" />
                       </div>
                     )}
@@ -527,18 +527,18 @@ const AchievementsContent = () => {
 
       {/* Right Content Area */}
       <div className="lg:col-span-3">
-        <div className="bg-slate-950/75 border border-white/10 rounded-[2rem] p-6 sm:p-10 shadow-[0_0_50px_rgba(124,58,237,0.18)] backdrop-blur-2xl">
+        <div className="bg-white border border-cyan-500/20 rounded-[2rem] p-6 sm:p-10 shadow-[0_0_50px_rgba(124,58,237,0.18)]">
           
           {/* Header Area */}
           <div className="flex flex-col items-center text-center gap-6 mb-12">
-            <div className={`flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 rounded-[2rem] transition-all duration-500 ${allCpusUnlocked ? 'bg-gradient-to-br from-purple-600 via-fuchsia-600 to-cyan-500 shadow-[0_0_30px_rgba(124,58,237,0.35)]' : 'bg-slate-800 shadow-[0_0_20px_rgba(30,41,59,0.4)]'}`}>
-              <Cpu className={`w-16 h-16 ${allCpusUnlocked ? 'text-white' : 'text-slate-600'}`} />
+            <div className={`flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 rounded-[2rem] transition-all duration-500 ${allCpusUnlocked ? 'bg-gradient-to-br from-purple-600 via-fuchsia-600 to-cyan-500 shadow-[0_0_30px_rgba(124,58,237,0.35)]' : 'bg-white shadow-[0_0_20px_rgba(30,41,59,0.4)]'}`}>
+              <Cpu className={`w-16 h-16 ${allCpusUnlocked ? 'text-white' : 'text-white'}`} />
             </div>
 
             <div className="space-y-3">
               <p className="text-xs sm:text-sm uppercase tracking-[0.35em] text-cyan-200 font-semibold">CPU Pronunciation</p>
               <h1 className="text-2xl sm:text-3xl font-display font-bold text-white">Achievement Board</h1>
-              <p className="max-w-2xl mx-auto text-sm text-slate-400">
+              <p className="max-w-2xl mx-auto text-sm text-white">
                 Unlock all CPUs to master pronunciation
               </p>
             </div>
@@ -553,10 +553,10 @@ const AchievementsContent = () => {
               const chipStyle = isUnlocked
                 ? ({ '--rgb-neon': item.glowColor } as React.CSSProperties)
                 : ({ '--rgb-neon': '148, 163, 184' } as React.CSSProperties)
-              const chipBorderClass = isUnlocked ? item.border : 'border-slate-700/60'
+              const chipBorderClass = isUnlocked ? item.border : 'border-white/60'
               const chipInnerClass = isUnlocked
-                ? `w-11 h-11 rounded-lg bg-gradient-to-br ${item.core} ${item.glow} shadow-[0_0_15px_var(--tw-shadow-color)] animate-pulse flex items-center justify-center text-white text-base font-mono font-black tracking-tighter`
-                : 'w-11 h-11 rounded-lg bg-slate-700 shadow-none flex items-center justify-center text-slate-300 text-base font-mono font-black tracking-tighter'
+                ? `w-11 h-11 rounded-lg bg-gradient-to-br ${item.core} ${item.glow} shadow-[0_0_15px_var(--tw-shadow-color)] animate-pulse flex items-center justify-center text-white text-base font-mono font-white tracking-tighter`
+                : 'w-11 h-11 rounded-lg bg-white shadow-none flex items-center justify-center text-white text-base font-mono font-white tracking-tighter'
 
               return (
                 <button
@@ -567,39 +567,39 @@ const AchievementsContent = () => {
                   style={chipStyle}
                 >
                   {!isUnlocked && (
-                    <div className="absolute inset-0 rounded-3xl bg-slate-950/80 z-20 flex items-center justify-center pointer-events-none">
-                      <Lock className="w-6 h-6 text-slate-200" />
+                    <div className="absolute inset-0 rounded-3xl bg-white/80 z-20 flex items-center justify-center pointer-events-none">
+                      <Lock className="w-6 h-6 text-white" />
                     </div>
                   )}
 
                   {/* === KAKI-KAKI PIN PROSESOR === */}
                   <div className="absolute -top-3 left-6 right-6 flex justify-between px-1 h-3 w-[calc(100%-48px)]">
                     {cpuPins.map((_, i) => (
-                      <div key={`top-${i}`} className="w-1.5 h-full bg-gradient-to-t from-slate-600 to-[rgba(var(--rgb-neon),0.25)] rounded-t-sm border-x border-t border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
+                      <div key={`top-${i}`} className="w-1.5 h-full bg-gradient-to-t from-white to-[rgba(var(--rgb-neon),0.25)] rounded-t-sm border-x border-t border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
                     ))}
                   </div>
 
                   <div className="absolute -bottom-3 left-6 right-6 flex justify-between px-1 h-3 w-[calc(100%-48px)]">
                     {cpuPins.map((_, i) => (
-                      <div key={`bottom-${i}`} className="w-1.5 h-full bg-gradient-to-b from-slate-600 to-[rgba(var(--rgb-neon),0.25)] rounded-b-sm border-x border-b border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
+                      <div key={`bottom-${i}`} className="w-1.5 h-full bg-gradient-to-b from-white to-[rgba(var(--rgb-neon),0.25)] rounded-b-sm border-x border-b border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
                     ))}
                   </div>
 
                   <div className="absolute -left-3 top-6 bottom-6 flex flex-col justify-between py-1 w-3 h-[calc(100%-48px)]">
                     {cpuPins.map((_, i) => (
-                      <div key={`left-${i}`} className="h-1.5 w-full bg-gradient-to-l from-slate-600 to-[rgba(var(--rgb-neon),0.25)] rounded-l-sm border-y border-l border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
+                      <div key={`left-${i}`} className="h-1.5 w-full bg-gradient-to-l from-white to-[rgba(var(--rgb-neon),0.25)] rounded-l-sm border-y border-l border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
                     ))}
                   </div>
 
                   <div className="absolute -right-3 top-6 bottom-6 flex flex-col justify-between py-1 w-3 h-[calc(100%-48px)]">
                     {cpuPins.map((_, i) => (
-                      <div key={`right-${i}`} className="h-1.5 w-full bg-gradient-to-r from-slate-600 to-[rgba(var(--rgb-neon),0.25)] rounded-r-sm border-y border-r border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
+                      <div key={`right-${i}`} className="h-1.5 w-full bg-gradient-to-r from-white to-[rgba(var(--rgb-neon),0.25)] rounded-r-sm border-y border-r border-white/5 transition-all duration-300 group-hover:to-[rgba(var(--rgb-neon),0.9)]" />
                     ))}
                   </div>
 
                   {/* === KOTAK BODI UTAMA CPU === */}
                   <div 
-                    className="absolute inset-0 bg-gradient-to-br from-slate-900 to-neutral-950 rounded-2xl flex flex-col items-center justify-between p-3.5 z-10 overflow-hidden transition-all duration-300"
+                    className="absolute inset-0 bg-gradient-to-br from-white to-white rounded-2xl flex flex-col items-center justify-between p-3.5 z-10 overflow-hidden transition-all duration-300"
                     style={{
                       border: '1px solid rgba(var(--rgb-neon), 0.25)',
                       boxShadow: '0 0 15px rgba(var(--rgb-neon), 0.15), inset 0 0 10px rgba(var(--rgb-neon), 0.05)',
@@ -615,12 +615,12 @@ const AchievementsContent = () => {
                       e.currentTarget.style.boxShadow = '0 0 15px rgba(var(--rgb-neon), 0.15), inset 0 0 10px rgba(var(--rgb-neon), 0.05)';
                     }}
                   >
-                    <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-slate-700/50 rounded-tl-xl pointer-events-none" />
-                    <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-slate-700/50 rounded-tr-xl pointer-events-none" />
-                    <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-slate-700/50 rounded-bl-xl pointer-events-none" />
-                    <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-slate-700/50 rounded-br-xl pointer-events-none" />
+                    <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-white/50 rounded-tl-xl pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-white/50 rounded-tr-xl pointer-events-none" />
+                    <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-white/50 rounded-bl-xl pointer-events-none" />
+                    <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-white/50 rounded-br-xl pointer-events-none" />
 
-                    <div className={`relative w-[85%] h-[60%] rounded-xl bg-gradient-to-br from-slate-800 via-slate-850 to-slate-900 border-2 ${chipBorderClass} flex items-center justify-center p-1 transition-all duration-300 ${isUnlocked ? 'group-hover:border-opacity-100' : ''}`}>
+                    <div className={`relative w-[85%] h-[60%] rounded-xl bg-gradient-to-br from-white via-white to-white border-2 ${chipBorderClass} flex items-center justify-center p-1 transition-all duration-300 ${isUnlocked ? 'group-hover:border-opacity-100' : ''}`}>
                       <div className={chipInnerClass}>
                         {item.code}
                       </div>
@@ -633,7 +633,7 @@ const AchievementsContent = () => {
                       >
                         {item.label}
                       </span>
-                      <span className="block text-[10px] text-slate-400 mt-1" aria-hidden="true">
+                      <span className="block text-[10px] text-white mt-1" aria-hidden="true">
                         {displayLabel}
                       </span>
                     </div>

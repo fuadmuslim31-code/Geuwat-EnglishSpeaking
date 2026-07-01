@@ -44,31 +44,31 @@ const CATEGORY_THEME: Record<
   }
 > = {
   vowel: {
-    sectionWrap: 'border-purple-500/40 bg-black/80',
+    sectionWrap: 'border-purple-500/40 bg-white/80',
     sectionTitle: 'text-purple-300',
-    itemWrap: 'border-purple-500/30 bg-black/80',
+    itemWrap: 'border-purple-500/30 bg-white/80',
     ipa: 'text-purple-300',
     letter: 'text-white',
-    description: 'text-gray-200',
-    example: 'text-gray-200/80',
+    description: 'text-white',
+    example: 'text-white/80',
   },
   diphthong: {
-    sectionWrap: 'border-purple-500/40 bg-black/80',
+    sectionWrap: 'border-purple-500/40 bg-white/80',
     sectionTitle: 'text-purple-300',
-    itemWrap: 'border-purple-500/30 bg-black/80',
+    itemWrap: 'border-purple-500/30 bg-white/80',
     ipa: 'text-purple-300',
     letter: 'text-white',
-    description: 'text-gray-200',
-    example: 'text-gray-200/80',
+    description: 'text-white',
+    example: 'text-white/80',
   },
   consonant: {
-    sectionWrap: 'border-purple-500/40 bg-black/80',
+    sectionWrap: 'border-purple-500/40 bg-white/80',
     sectionTitle: 'text-purple-300',
-    itemWrap: 'border-purple-500/30 bg-black/80',
+    itemWrap: 'border-purple-500/30 bg-white/80',
     ipa: 'text-purple-300',
     letter: 'text-white',
-    description: 'text-gray-200',
-    example: 'text-gray-200/80',
+    description: 'text-white',
+    example: 'text-white/80',
   },
 }
 
@@ -163,7 +163,7 @@ export const CommonLettersSection: React.FC<CommonLettersSectionProps> = ({
   return (
     <div id="commonLetters" className="w-full max-w-4xl mx-auto mt-6">
       <div
-        className="symbol-detail-collapsible-panel bg-black/90 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]"
+        className="symbol-detail-collapsible-panel bg-white/90 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]"
         style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
       >
         <button
@@ -251,7 +251,7 @@ export const CommonLettersSection: React.FC<CommonLettersSectionProps> = ({
                                               {parts[0].trim()}
                                             </span>
                                             <span className="text-white/20 text-xs">→</span>
-                                            <span className="text-[11px] md:text-xs text-gray-200 leading-relaxed font-mono flex-1">
+                                            <span className="text-[11px] md:text-xs text-white leading-relaxed font-mono flex-1">
                                               {parts[1].trim()}
                                             </span>
                                             <button
@@ -270,7 +270,7 @@ export const CommonLettersSection: React.FC<CommonLettersSectionProps> = ({
                                       }
                                       return (
                                         <div key={exIdx} className="common-letter-example-card flex items-center gap-2 p-2.5 rounded-md bg-white/5 border border-white/10">
-                                          <span className="text-[11px] md:text-xs text-gray-200 font-mono flex-1">
+                                          <span className="text-[11px] md:text-xs text-white font-mono flex-1">
                                             {ex}
                                           </span>
                                           <button
@@ -312,7 +312,7 @@ export const CommonLettersSection: React.FC<CommonLettersSectionProps> = ({
                   })
                 ) : (
                   <div className="text-center py-6">
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-white text-sm">
                       No common letters available for this symbol category.
                     </p>
                   </div>

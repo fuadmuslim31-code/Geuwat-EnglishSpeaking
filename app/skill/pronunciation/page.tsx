@@ -57,10 +57,10 @@ const TOPIC_DETAIL_THEMES: Record<string, TopicDetailTheme> = {
     hintKicker: 'text-lime-300',
   },
   'american-t': {
-    detailBorderLeft: 'border-l-[#0b4aa6]',
-    detailBorder: 'border-[#0b4aa6]/30',
-    hintBg: 'bg-[#002868]/25',
-    hintBorder: 'border-[#0b4aa6]/30',
+    detailBorderLeft: 'border-l-[#ffffff]',
+    detailBorder: 'border-white/30',
+    hintBg: 'bg-white/25',
+    hintBorder: 'border-white/30',
     hintIcon: 'text-[#6fb7ff]',
     hintKicker: 'text-[#9bd2ff]',
   },
@@ -82,19 +82,19 @@ const TOPIC_DETAIL_THEMES: Record<string, TopicDetailTheme> = {
   },
   text: {
     detailBorderLeft: 'border-l-slate-500',
-    detailBorder: 'border-slate-500/30',
-    hintBg: 'bg-slate-900/50',
-    hintBorder: 'border-slate-500/30',
-    hintIcon: 'text-slate-400',
-    hintKicker: 'text-slate-300',
+    detailBorder: 'border-white/30',
+    hintBg: 'bg-white/50',
+    hintBorder: 'border-white/30',
+    hintIcon: 'text-white',
+    hintKicker: 'text-white',
   },
   'reading-text': {
-    detailBorderLeft: 'border-l-[#1E293B]',
-    detailBorder: 'border-slate-700/30',
-    hintBg: 'bg-[#0f172a]/60',
-    hintBorder: 'border-slate-700/30',
-    hintIcon: 'text-slate-400',
-    hintKicker: 'text-slate-300',
+    detailBorderLeft: 'border-l-[#ffffff]',
+    detailBorder: 'border-white/30',
+    hintBg: 'bg-white/60',
+    hintBorder: 'border-white/30',
+    hintIcon: 'text-white',
+    hintKicker: 'text-white',
   },
   'tongue-twister': {
     detailBorderLeft: 'border-l-fuchsia-500',
@@ -325,7 +325,7 @@ const Page: React.FC = () => {
           <div className="h-6 sm:h-7 md:h-8 mb-2 sm:mb-3 md:mb-4 mt-1 md:mt-0" />
 
           <h1
-            className="font-display text-2xl md:text-3xl font-bold uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 drop-shadow-lg mb-2 sm:mb-3 md:mb-4 leading-tight animate-slide-in"
+            className="font-display text-2xl md:text-3xl font-bold uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white drop-shadow-lg mb-2 sm:mb-3 md:mb-4 leading-tight animate-slide-in"
             data-tour="pronunciation-title"
           >
             {selectedTopic.title}
@@ -335,7 +335,7 @@ const Page: React.FC = () => {
             <div
               className={`glass-panel flex-1 p-2.5 sm:p-4 md:p-5 rounded-xl border border-transparent border-l-4 ${detailTheme.detailBorderLeft} ${detailTheme.detailBorder} animate-fade-in-up`}
             >
-               <p className="text-[0.75rem] sm:text-sm md:text-base text-slate-200 font-light leading-relaxed h-full flex items-center">
+               <p className="text-[0.75rem] sm:text-sm md:text-base text-white font-light leading-relaxed h-full flex items-center">
                  {selectedTopic.description}
                </p>
             </div>
@@ -424,8 +424,8 @@ const Page: React.FC = () => {
               <Cpu className="w-10 h-10 sm:w-12 sm:h-12 text-white/90" />
             </button>
             
-            <div className="text-center text-[10px] text-slate-500 font-mono hidden sm:block opacity-60">
-                USE <span className="text-white/80 bg-slate-800/80 px-1 py-0.5 rounded mx-1">&lt;-</span> <span className="text-white/80 bg-slate-800/80 px-1 py-0.5 rounded mx-1">-&gt;</span> TO NAVIGATE • <span className="text-white/80 bg-slate-800/80 px-1 py-0.5 rounded mx-1">ENTER</span> TO ENGAGE
+            <div className="text-center text-[10px] text-white font-mono hidden sm:block opacity-60">
+                USE <span className="text-white/80 bg-white/80 px-1 py-0.5 rounded mx-1">&lt;-</span> <span className="text-white/80 bg-white/80 px-1 py-0.5 rounded mx-1">-&gt;</span> TO NAVIGATE • <span className="text-white/80 bg-white/80 px-1 py-0.5 rounded mx-1">ENTER</span> TO ENGAGE
             </div>
         </div>
       </div>

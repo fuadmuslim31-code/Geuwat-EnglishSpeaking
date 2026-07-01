@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .pronunciation-theme--alphabet {
-  --pronun-base: #000000;
+  --pronun-base: #ffffff;
   --pronun-glow-1: rgba(29, 78, 216, 0.26);
   --pronun-glow-2: rgba(59, 130, 246, 0.18);
   --pronun-selection-bg: rgba(59, 130, 246, 0.35);

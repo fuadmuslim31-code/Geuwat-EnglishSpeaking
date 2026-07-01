@@ -104,7 +104,7 @@ export const GlobalGestureToggle = () => {
         className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg hover:shadow-xl ${
           isEnabled
             ? 'bg-gradient-to-br from-cyan-400 to-cyan-600 text-white'
-            : 'bg-gradient-to-br from-slate-300 to-slate-500 text-slate-700'
+            : 'bg-gradient-to-br from-white to-white text-white'
         }`}
         title="Toggle gesture tracking"
       >
@@ -114,7 +114,7 @@ export const GlobalGestureToggle = () => {
       {/* Status Text */}
       <span
         className={`text-xs font-semibold transition-opacity ${
-          isEnabled ? 'text-cyan-600' : 'text-slate-400'
+          isEnabled ? 'text-cyan-600' : 'text-white'
         } opacity-0 group-hover:opacity-100`}
       >
         {isEnabled ? 'ON' : 'OFF'}
@@ -123,7 +123,7 @@ export const GlobalGestureToggle = () => {
       {/* Help Button */}
       <button
         onClick={() => setShowGuide(!showGuide)}
-        className="w-14 h-14 rounded-full flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-700 transition-colors shadow-lg"
+        className="w-14 h-14 rounded-full flex items-center justify-center bg-white hover:bg-white text-white transition-colors shadow-lg"
         title="Show gesture guide"
       >
         <HelpCircle size={24} />
@@ -133,7 +133,7 @@ export const GlobalGestureToggle = () => {
       <div className="relative">
         <button
           onClick={() => setShowMenu(!showMenu)}
-          className="w-14 h-14 rounded-full flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-700 transition-colors shadow-lg"
+          className="w-14 h-14 rounded-full flex items-center justify-center bg-white hover:bg-white text-white transition-colors shadow-lg"
           title="Settings"
         >
           {showMenu ? <X size={24} /> : <Menu size={24} />}
@@ -143,14 +143,14 @@ export const GlobalGestureToggle = () => {
         {showMenu && (
           <div
             ref={menuRef}
-            className="absolute left-0 top-16 w-48 bg-white rounded-lg shadow-xl border border-slate-200 p-2 z-50"
+            className="absolute left-0 top-16 w-48 bg-white rounded-lg shadow-xl border border-white p-2 z-50"
           >
             <button
               onClick={handleShowCursor}
               className={`w-full text-left px-4 py-2 rounded transition-colors ${
                 showCursor
                   ? 'bg-cyan-100 text-cyan-900'
-                  : 'hover:bg-slate-100 text-slate-700'
+                  : 'hover:bg-white text-white'
               }`}
             >
               {showCursor ? '✓ ' : ''}Show Cursor
@@ -160,21 +160,21 @@ export const GlobalGestureToggle = () => {
               className={`w-full text-left px-4 py-2 rounded transition-colors ${
                 hapticFeedback
                   ? 'bg-cyan-100 text-cyan-900'
-                  : 'hover:bg-slate-100 text-slate-700'
+                  : 'hover:bg-white text-white'
               }`}
             >
               {hapticFeedback ? '✓ ' : ''}Haptic Feedback
             </button>
             
             <hr className="my-2" />
-            <div className="px-4 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Metode Klik</div>
+            <div className="px-4 py-1 text-[10px] font-bold text-white uppercase tracking-wider">Metode Klik</div>
             <div className="flex flex-col gap-1 px-1">
               <button
                 onClick={() => handleClickMethodChange('pinch')}
                 className={`w-full text-left px-3 py-1.5 rounded text-xs transition-colors ${
                   clickMethod === 'pinch'
                     ? 'bg-cyan-100 text-cyan-900 font-semibold'
-                    : 'hover:bg-slate-100 text-slate-700'
+                    : 'hover:bg-white text-white'
                 }`}
               >
                 {clickMethod === 'pinch' ? '✓ ' : ''}1. Pinch (Mencubit)
@@ -184,7 +184,7 @@ export const GlobalGestureToggle = () => {
                 className={`w-full text-left px-3 py-1.5 rounded text-xs transition-colors ${
                   clickMethod === 'peace'
                     ? 'bg-cyan-100 text-cyan-900 font-semibold'
-                    : 'hover:bg-slate-100 text-slate-700'
+                    : 'hover:bg-white text-white'
                 }`}
               >
                 {clickMethod === 'peace' ? '✓ ' : ''}2. Peace Sign (2 Jari)
@@ -194,7 +194,7 @@ export const GlobalGestureToggle = () => {
                 className={`w-full text-left px-3 py-1.5 rounded text-xs transition-colors ${
                   clickMethod === 'dwell'
                     ? 'bg-cyan-100 text-cyan-900 font-semibold'
-                    : 'hover:bg-slate-100 text-slate-700'
+                    : 'hover:bg-white text-white'
                 }`}
               >
                 {clickMethod === 'dwell' ? '✓ ' : ''}3. Dwell / Hover (2s)
@@ -214,10 +214,10 @@ export const GlobalGestureToggle = () => {
 
       {/* Gesture Guide Modal */}
       {showGuide && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100]">
+        <div className="fixed inset-0 bg-white bg-opacity-50 flex items-center justify-center z-[100]">
           <div className="bg-white rounded-lg p-6 max-w-md shadow-2xl overflow-y-auto max-h-[85vh]">
-            <h3 className="text-lg font-bold mb-4 text-slate-900 border-b pb-2">Gesture & Click Guide</h3>
-            <div className="space-y-4 text-sm text-slate-700">
+            <h3 className="text-lg font-bold mb-4 text-white border-b pb-2">Gesture & Click Guide</h3>
+            <div className="space-y-4 text-sm text-white">
               <div>
                 <p className="font-semibold text-cyan-600">👉 Swipe Left/Right</p>
                 <p className="text-xs">Geser jari telunjuk Anda ke kiri/kanan dengan cepat untuk navigasi halaman.</p>
@@ -227,17 +227,17 @@ export const GlobalGestureToggle = () => {
                 <p className="text-xs">Kepalkan tangan Anda dan gerakkan ke atas/bawah secara vertikal untuk menggulir halaman (scroll).</p>
               </div>
               
-              <div className="border-t border-slate-100 pt-3 mt-2">
-                <p className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2">Metode Klik (Pilih di Pengaturan):</p>
+              <div className="border-t border-white pt-3 mt-2">
+                <p className="font-bold text-white uppercase tracking-wider text-[11px] mb-2">Metode Klik (Pilih di Pengaturan):</p>
                 
                 <div className={`p-2 rounded mb-2 border transition-all ${clickMethod === 'pinch' ? 'bg-cyan-50 border-cyan-200' : 'border-transparent'}`}>
                   <p className="font-semibold text-cyan-700">1. Pinch (Mencubit)</p>
-                  <p className="text-xs text-slate-600">Satukan ujung ibu jari dan jari telunjuk di atas tombol yang ingin Anda klik.</p>
+                  <p className="text-xs text-white">Satukan ujung ibu jari dan jari telunjuk di atas tombol yang ingin Anda klik.</p>
                 </div>
                 
                 <div className={`p-2 rounded mb-2 border transition-all ${clickMethod === 'peace' ? 'bg-cyan-50 border-cyan-200' : 'border-transparent'}`}>
                   <p className="font-semibold text-cyan-700">2. Peace Sign (2 Jari)</p>
-                  <p className="text-xs text-slate-600">Tunjukkan gestur tanda damai (jari telunjuk & tengah terbentang) di atas tombol untuk mengeklik.</p>
+                  <p className="text-xs text-white">Tunjukkan gestur tanda damai (jari telunjuk & tengah terbentang) di atas tombol untuk mengeklik.</p>
                 </div>
                 
                 <div className={`p-2 rounded border transition-all ${clickMethod === 'dwell' ? 'bg-emerald-50 border-emerald-200' : 'border-transparent'}`}>
@@ -245,7 +245,7 @@ export const GlobalGestureToggle = () => {
                     3. Dwell Time / Hover (Menahan Kursor)
                     <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1 rounded font-normal">Paling Aman</span>
                   </p>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <p className="text-xs text-white mt-1 leading-relaxed">
                     <strong>Cara kerja:</strong> Pengguna tidak perlu melakukan gerakan jari sama sekali. Cukup arahkan kursor tangan ke atas tombol yang ingin diklik, lalu diamkan (hover) selama 2 detik. Biasanya akan muncul animasi lingkaran loading yang berputar, dan begitu lingkaran penuh, sistem otomatis melakukan klik.
                   </p>
                   <p className="text-[10px] text-emerald-800 mt-1 font-medium italic">

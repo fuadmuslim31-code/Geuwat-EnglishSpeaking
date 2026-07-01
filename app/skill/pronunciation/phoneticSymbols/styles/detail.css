@@ -6,7 +6,7 @@
   position: relative;
   min-height: 100vh;
   font-family: var(--font-ui);
-  background: #000000;
+  background: #ffffff;
   color: white;
   overflow-x: hidden;
 }
@@ -99,7 +99,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   justify-content: space-between;
   margin-bottom: 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #9333ea;
+  border-bottom: 1px solid #ffffff;
 }
 
 .symbol-detail-container .word-grid {
@@ -131,8 +131,8 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .word-card {
   position: relative !important;
   padding: 0.75rem !important;
-  background: rgba(0, 0, 0, 0.6) !important;
-  border: 1px solid #9333ea !important;
+  background: rgba(255,255,255,0.6) !important;
+  border: 1px solid #ffffff !important;
   border-radius: 12px !important;
   cursor: pointer !important;
   transition: all 0.3s ease !important;
@@ -165,8 +165,8 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .word-grid button.word-card {
   position: relative !important;
   padding: 0.75rem !important;
-  background: rgba(0, 0, 0, 0.6) !important;
-  border: 1px solid #9333ea !important;
+  background: rgba(255,255,255,0.6) !important;
+  border: 1px solid #ffffff !important;
   border-radius: 12px !important;
   cursor: pointer !important;
   transition: all 0.3s ease !important;
@@ -186,14 +186,14 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 
 .symbol-detail-container .word-card:hover {
   background: rgba(147, 51, 234, 0.2);
-  border-color: #9333ea;
+  border-color: #ffffff;
   transform: scale(1.05);
   box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
 }
 
 .symbol-detail-container .word-card.active {
   background: rgba(147, 51, 234, 0.4);
-  border-color: #9333ea;
+  border-color: #ffffff;
   transform: scale(1.1);
   box-shadow: 0 0 30px rgba(147, 51, 234, 0.5);
 }
@@ -272,7 +272,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   position: absolute;
   width: 8px;
   height: 8px;
-  border: 2px solid #9333ea;
+  border: 2px solid #ffffff;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -350,7 +350,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   opacity: 1;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 8px 16px rgba(0, 0, 0, 0.28);
+    0 8px 16px rgba(255,255,255,0.28);
 }
 
 .symbol-detail-container .symbol-detail-chevron-toggle {
@@ -385,7 +385,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.14),
     0 0 22px rgba(34, 211, 238, 0.32),
-    0 10px 18px rgba(0, 0, 0, 0.3);
+    0 10px 18px rgba(255,255,255,0.3);
 }
 
 .symbol-detail-container .symbol-detail-chevron-toggle:focus-visible {
@@ -405,9 +405,9 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .symbol-detail-chevron-toggle {
   border-color: rgba(168, 85, 247, 0.38) !important;
   border-radius: 14px !important;
-  background: rgba(0, 0, 0, 0.96) !important;
+  background: rgba(255,255,255,0.96) !important;
   box-shadow:
-    0 16px 32px rgba(0, 0, 0, 0.34),
+    0 16px 32px rgba(255,255,255,0.34),
     0 0 0 1px rgba(168, 85, 247, 0.1),
     0 0 34px rgba(190, 41, 236, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
@@ -419,7 +419,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .symbol-detail-chevron-toggle:hover {
   border-color: rgba(168, 85, 247, 0.68) !important;
   box-shadow:
-    0 18px 34px rgba(0, 0, 0, 0.38),
+    0 18px 34px rgba(255,255,255,0.38),
     0 0 0 1px rgba(168, 85, 247, 0.18),
     0 0 40px rgba(168, 85, 247, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
@@ -473,7 +473,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   transform: translateY(-3px);
   border-color: rgb(var(--panel-glow-rgb, 255, 255, 255)) !important;
   box-shadow:
-    0 22px 45px rgba(0, 0, 0, 0.48),
+    0 22px 45px rgba(255,255,255,0.48),
     0 0 0 1px rgba(var(--panel-glow-rgb, 255, 255, 255), 0.3),
     0 0 45px rgba(var(--panel-glow-rgb, 255, 255, 255), 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.22),

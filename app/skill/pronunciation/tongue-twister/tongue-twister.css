@@ -6,7 +6,7 @@
   background:
     radial-gradient(circle at 20% 18%, rgba(217, 70, 239, 0.2), transparent 42%),
     radial-gradient(circle at 82% 72%, rgba(232, 121, 249, 0.16), transparent 44%),
-    #07030f;
+    #ffffff;
   color: #f3ebff;
 }
 
@@ -23,7 +23,7 @@
   margin: 0 auto;
   border: 1px solid rgba(217, 70, 239, 0.38);
   border-radius: 16px;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(255,255,255,0.8);
   padding: 1.2rem;
 }
 
@@ -115,7 +115,7 @@
 .tt-card {
   border: 1px solid rgba(217, 70, 239, 0.35);
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(255,255,255,0.6);
   padding: 0.9rem;
 }
 
@@ -140,7 +140,7 @@
   padding: 0.2rem 0.55rem;
   font-size: 0.77rem;
   color: #e7d8ff;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(255,255,255,0.45);
 }
 
 .tt-card-text {
@@ -161,7 +161,7 @@
   margin-top: 0.65rem;
   border: 1px solid rgba(232, 121, 249, 0.45);
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(255,255,255,0.6);
   padding: 0.5rem 0.6rem;
 }
 

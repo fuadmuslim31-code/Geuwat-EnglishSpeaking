@@ -13,10 +13,10 @@ const SKILL_TYPE_BY_PATH_PREFIX: Array<{ prefix: string; skillType: string }> = 
   { prefix: '/skill/speaking', skillType: 'S' },
 ]
 
-const DEFAULT_PAGE_BG = '#000000'
-const DASHBOARD_PAGE_BG = '#000000'
+const DEFAULT_PAGE_BG = '#ffffff'
+const DASHBOARD_PAGE_BG = '#ffffff'
 const DASHBOARD_PATH = '/dashboard'
-const SKILL_MENU_BG = '#000000'
+const SKILL_MENU_BG = '#ffffff'
 const SKILL_GAME_LINKS_PATH = '/skill/game-links'
 
 const PRONUN_PAGE_BG_DEFAULT = DEFAULT_PAGE_BG
@@ -45,7 +45,7 @@ const GRAMMAR_PAGE_BG = DEFAULT_PAGE_BG
 const SPEAKING_PAGE_BG = DEFAULT_PAGE_BG
 
 const ACCENT_HEX_BY_SKILL_TYPE: Record<string, string> = {
-  P: '#bc13fe', // purple
+  P: '#ffffff', // purple
   V: '#39ff14', // green
   G: '#06b6d4', // cyan
   S: '#ff00ff', // pink

@@ -89,8 +89,8 @@ export const TopicCard: React.FC<TopicCardProps> = ({
           'font-display font-bold uppercase tracking-wider',
           isActive 
             ? 'text-[10px] sm:text-sm md:text-base lg:text-lg text-white' 
-            : 'text-[10px] text-gray-400',
-          isDisabled && 'text-gray-500',
+            : 'text-[10px] text-white',
+          isDisabled && 'text-white',
         ].filter(Boolean).join(' ')}>
           {topic.title}
           {isDisabled && (
@@ -100,7 +100,7 @@ export const TopicCard: React.FC<TopicCardProps> = ({
 
         {/* Description (only when active) */}
         {isActive && (
-          <p className="pronunciation-topic-card-desc text-[0.75rem] sm:text-[9px] md:text-[10px] lg:text-xs mt-1 font-light tracking-wide animate-fade-in-up line-clamp-2 md:line-clamp-none text-gray-300">
+          <p className="pronunciation-topic-card-desc text-[0.75rem] sm:text-[9px] md:text-[10px] lg:text-xs mt-1 font-light tracking-wide animate-fade-in-up line-clamp-2 md:line-clamp-none text-white">
             {topic.shortDesc}
           </p>
         )}

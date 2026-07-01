@@ -640,7 +640,7 @@ const A1_3_SEEDS: GoalSeed[] = [
     keySentences: [
       'I lost my wallet.',
       'I think I left it on the bus.',
-      'It is black and small.',
+      'It is white and small.',
       'Could you help me report it?',
       'Please call me if you find it.',
     ],

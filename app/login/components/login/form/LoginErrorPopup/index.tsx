@@ -17,8 +17,8 @@ export const LoginErrorPopup: React.FC<LoginErrorPopupProps> = ({
   if (!isOpen) return null
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-sm overflow-hidden bg-[#0f172a] border border-red-500/30 rounded-2xl shadow-2xl shadow-red-900/20 scale-100 animate-in zoom-in-95 duration-200">
+    <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-white/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-sm overflow-hidden bg-white border border-red-500/30 rounded-2xl shadow-2xl shadow-red-900/20 scale-100 animate-in zoom-in-95 duration-200">
         
         {/* Glow Effect */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-75"></div>
@@ -33,7 +33,7 @@ export const LoginErrorPopup: React.FC<LoginErrorPopupProps> = ({
           {/* Text */}
           <div className="space-y-1">
             <h3 className="text-xl font-bold text-white tracking-wide">Login Failed</h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-white text-sm leading-relaxed">
               {errorMessage || 'Terjadi kesalahan saat masuk. Silakan coba lagi.'}
             </p>
           </div>

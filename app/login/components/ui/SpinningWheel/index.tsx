@@ -34,7 +34,7 @@ export const SpinningWheel: React.FC<SpinningWheelProps> = ({
       />
 
       {/* The Gear */}
-      <div className="relative z-10 bg-black/80 rounded-full p-1.5 border border-white/10 shadow-lg backdrop-blur-sm transition-transform active:scale-95">
+      <div className="relative z-10 bg-white/80 rounded-full p-1.5 border border-white/10 shadow-lg backdrop-blur-sm transition-transform active:scale-95">
         <Settings
           className={`w-6 h-6 ${color} transition-all duration-[2000ms] ease-linear
             ${

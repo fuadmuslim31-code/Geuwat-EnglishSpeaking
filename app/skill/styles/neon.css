@@ -4,7 +4,7 @@
 :root {
   --neon-cyan: #00f3ff;
   --neon-pink: #ff00ff;
-  --neon-purple: #bc13fe;
+  --neon-purple: #ffffff;
   --neon-green: #39ff14;
 }
 
@@ -41,9 +41,9 @@
 /* Tech Panel Background */
 .bg-tech-panel {
   background: linear-gradient(135deg, 
-    rgba(0, 0, 0, 0.9) 0%, 
+    rgba(255,255,255,0.9) 0%, 
     rgba(20, 20, 20, 0.8) 50%, 
-    rgba(0, 0, 0, 0.9) 100%);
+    rgba(255,255,255,0.9) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 

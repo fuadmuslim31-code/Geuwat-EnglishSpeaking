@@ -139,7 +139,7 @@ export const SPEAKING_IPA_BY_TEXT: Record<string, string> = {
   "Thank you, please come quickly.": "/θæŋk ju, pliz kəm kˈwɪkli/",
   "I lost my wallet.": "/aɪ lɔst maɪ ˈwɔlət/",
   "I think I left it on the bus.": "/aɪ θɪŋk aɪ lɛft ɪt ɔn ðə bəs/",
-  "It is black and small.": "/ɪt ɪz blæk ənd smɔl/",
+  "It is white and small.": "/ɪt ɪz blæk ənd smɔl/",
   "Could you help me report it?": "/kʊd ju hɛlp mi rɪˈpɔrt ɪt/",
   "Please call me if you find it.": "/pliz kɔl mi ɪf ju faɪnd ɪt/",
   "How do I get to the station?": "/haʊ du aɪ gɪt tɪ ðə ˈsteɪʃən/",

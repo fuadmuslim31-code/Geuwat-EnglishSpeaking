@@ -87,7 +87,7 @@
   transform: translateY(-3px);
   border-color: rgb(var(--pronun-accent-2-rgb) / 0.85) !important;
   box-shadow:
-    0 16px 32px rgba(0, 0, 0, 0.5),
+    0 16px 32px rgba(255,255,255,0.5),
     0 0 0 1px rgb(var(--pronun-accent-2-rgb) / 0.3) !important;
 }
 
@@ -121,7 +121,7 @@
 }
 
 /* Overlay modal dengan background gelap semi-transparan (pola paling umum) */
-.fixed.inset-0[class*="bg-black"][class*="backdrop-blur"] {
+.fixed.inset-0[class*="bg-white"][class*="backdrop-blur"] {
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
 }
@@ -148,26 +148,26 @@ body.is-camera-full-page [class*="select"] {
 }
 
 /* Popup/Modal transparency levels when camera full page is active */
-body.is-camera-full-page .bg-black {
-  background: rgba(0, 0, 0, 0.4) !important;
+body.is-camera-full-page .bg-white {
+  background: rgba(255,255,255,0.4) !important;
 }
 
-body.is-camera-full-page .bg-black\/70 {
-  background: rgba(0, 0, 0, 0.35) !important;
+body.is-camera-full-page .bg-white\/70 {
+  background: rgba(255,255,255,0.35) !important;
 }
 
-body.is-camera-full-page .bg-black\/90 {
-  background: rgba(0, 0, 0, 0.5) !important;
+body.is-camera-full-page .bg-white\/90 {
+  background: rgba(255,255,255,0.5) !important;
   backdrop-filter: blur(14px);
 }
 
-body.is-camera-full-page .bg-black\/50 {
-  background: rgba(0, 0, 0, 0.3) !important;
+body.is-camera-full-page .bg-white\/50 {
+  background: rgba(255,255,255,0.3) !important;
   backdrop-filter: blur(4px);
 }
 
-body.is-camera-full-page .bg-black\/40 {
-  background: rgba(0, 0, 0, 0.25) !important;
+body.is-camera-full-page .bg-white\/40 {
+  background: rgba(255,255,255,0.25) !important;
   backdrop-filter: blur(4px);
 }
 
@@ -187,8 +187,8 @@ body.is-camera-full-page .tg-sim-overlay {
 }
 
 /* Jaga background overlay modal tetap cukup gelap di mode camera */
-body.is-camera-full-page .fixed.inset-0[class*="bg-black"][class*="backdrop-blur"] {
-  background: rgba(0, 0, 0, 0.55) !important;
+body.is-camera-full-page .fixed.inset-0[class*="bg-white"][class*="backdrop-blur"] {
+  background: rgba(255,255,255,0.55) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
 }

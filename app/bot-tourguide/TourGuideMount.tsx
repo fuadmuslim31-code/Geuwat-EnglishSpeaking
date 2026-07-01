@@ -8,8 +8,8 @@ import { useAuth } from '@/contexts/MemberAuthContext';
 const TourGuideWidget = dynamic(() => import('./TourGuideWidget'), {
   ssr: false,
   loading: () => (
-    <div className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] left-1/2 z-[55] inline-flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full border border-slate-500/60 bg-black/80">
-      <div className="h-5 w-5 animate-spin rounded-full border-2 border-slate-300/80 border-t-transparent" />
+    <div className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] left-1/2 z-[55] inline-flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full border border-white/60 bg-white/80">
+      <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/80 border-t-transparent" />
     </div>
   ),
 });

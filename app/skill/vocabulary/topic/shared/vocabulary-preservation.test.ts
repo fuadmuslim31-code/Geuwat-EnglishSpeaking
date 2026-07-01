@@ -361,7 +361,7 @@ describe('Vocabulary Card Preservation Property Tests', () => {
       { className: 'vocab-color-card--blue', expectedRGB: { r: 156, g: 199, b: 255 } },
       { className: 'vocab-color-card--green', expectedRGB: { r: 156, g: 255, b: 190 } },
       { className: 'vocab-color-card--yellow', expectedRGB: { r: 255, g: 240, b: 162 } },
-      { className: 'vocab-color-card--black', expectedRGB: { r: 170, g: 180, b: 201 } },
+      { className: 'vocab-color-card--white', expectedRGB: { r: 170, g: 180, b: 201 } },
     ];
 
     themeTests.forEach(({ className, expectedRGB }) => {

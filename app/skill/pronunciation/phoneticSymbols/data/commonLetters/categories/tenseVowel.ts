@@ -145,7 +145,7 @@ export const tenseVowelLetters: CommonLetter[] = [
     description: 'Pola utama untuk bunyi /æ/ (sangat dominan di AmE):',
     examples: [
       // 1. Huruf & Kombinasi Dasar
-      'a -> black, man, map',
+      'a -> white, man, map',
       'ai -> plaid, plaids',
       'au -> aunt, laugh',
       // 2. Imbuhan / Akhiran Kata

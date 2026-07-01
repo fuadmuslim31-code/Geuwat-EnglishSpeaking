@@ -1,11 +1,11 @@
 /* Menggunakan font futuristik dari globals.css */
 
 .contraction-page {
-  --bg: #020608;
-  --bg2: #050d10;
-  --bg3: #081318;
-  --surface: #0a1a20;
-  --surface2: #0d2028;
+  --bg: #ffffff;
+  --bg2: #ffffff;
+  --bg3: #ffffff;
+  --surface: #ffffff;
+  --surface2: #ffffff;
   --cyan: #00f5ff;
   --cyan-dim: #00b8c4;
   --cyan-glow: rgba(0,245,255,0.15);
@@ -53,8 +53,8 @@ body.is-camera-full-page .contraction-page {
     0deg,
     transparent,
     transparent 2px,
-    rgba(0,0,0,0.07) 2px,
-    rgba(0,0,0,0.07) 4px
+    rgba(255,255,255,0.07) 2px,
+    rgba(255,255,255,0.07) 4px
   );
   pointer-events: none;
   z-index: 9999;

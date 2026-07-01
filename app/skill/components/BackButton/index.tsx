@@ -59,7 +59,7 @@ const BackButton: React.FC<BackButtonProps> = ({
     <>
       <div className="relative">
         <div className="absolute inset-0 bg-cyber-cyan/20 rounded-full blur-md group-hover:bg-cyber-cyan/40 transition-colors"></div>
-        <div className="relative w-10 h-10 rounded-full border border-cyber-cyan/60 flex items-center justify-center bg-black/50 group-hover:border-cyber-cyan group-hover:shadow-[0_0_20px_rgba(190,41,236,0.6)] transition-all duration-300">
+        <div className="relative w-10 h-10 rounded-full border border-cyber-cyan/60 flex items-center justify-center bg-white/50 group-hover:border-cyber-cyan group-hover:shadow-[0_0_20px_rgba(190,41,236,0.6)] transition-all duration-300">
           <ArrowLeft className="w-5 h-5 text-cyber-cyan group-hover:text-white transition-colors" />
         </div>
       </div>

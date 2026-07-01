@@ -268,13 +268,13 @@ export default function MediaPipeProvider() {
     <div data-hand-gesture-root>
       <style dangerouslySetInnerHTML={{ __html: `body { zoom: ${zoomLevel}; }` }} />
       <div
-        className={`fixed left-0 top-1/2 -translate-y-1/2 z-[130] transition-transform duration-300 ease-in-out flex shadow-[0_0_20px_rgba(0,0,0,0.8)] ${
+        className={`fixed left-0 top-1/2 -translate-y-1/2 z-[130] transition-transform duration-300 ease-in-out flex shadow-[0_0_20px_rgba(255,255,255,0.8)] ${
           showControlPanel ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Panel Content */}
         <div className={`border border-l-0 border-white/10 rounded-r-lg p-2 sm:p-3 flex flex-col items-center gap-3 sm:gap-4 max-h-[80vh] overflow-y-auto transition-colors duration-300 ${
-          previewCamera && enabled ? 'bg-[#101314]/30 backdrop-blur-md' : 'bg-[#101314]/95 backdrop-blur-sm'
+          previewCamera && enabled ? 'bg-white/30 backdrop-blur-md' : 'bg-white/95 backdrop-blur-sm'
         }`}>
           
           {enabled ? (
@@ -284,7 +284,7 @@ export default function MediaPipeProvider() {
               aria-expanded={settingsOpen}
               title="Gesture settings"
               onClick={() => setSettingsOpen((prev) => !prev)}
-              className="group flex w-8 h-8 sm:w-10 sm:h-10 items-center justify-center rounded-full border border-cyan-400/30 bg-[#1a1f24]/60 backdrop-blur-sm transition-all duration-300 active:scale-95 text-cyan-400 hover:bg-cyan-400/20 hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+              className="group flex w-8 h-8 sm:w-10 sm:h-10 items-center justify-center rounded-full border border-cyan-400/30 bg-white/60 backdrop-blur-sm transition-all duration-300 active:scale-95 text-cyan-400 hover:bg-cyan-400/20 hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)]"
             >
               <Settings className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
@@ -319,7 +319,7 @@ export default function MediaPipeProvider() {
 
           <Link 
             href="/skill/game-links"
-            className="group flex w-8 h-8 sm:w-10 sm:h-10 items-center justify-center rounded-full border border-cyan-400/30 bg-[#1a1f24]/60 backdrop-blur-sm transition-all duration-300 active:scale-95 text-cyan-400 hover:bg-cyan-400/20 hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+            className="group flex w-8 h-8 sm:w-10 sm:h-10 items-center justify-center rounded-full border border-cyan-400/30 bg-white/60 backdrop-blur-sm transition-all duration-300 active:scale-95 text-cyan-400 hover:bg-cyan-400/20 hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)]"
             title="Mini Games"
           >
             <Gamepad2 className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -329,8 +329,8 @@ export default function MediaPipeProvider() {
         {/* Toggle Tab */}
         <button
           onClick={() => setShowControlPanel(!showControlPanel)}
-          className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-full border border-l-0 border-white/10 p-2 sm:p-3 rounded-r-lg transition-colors shadow-[4px_0_10px_rgba(0,0,0,0.3)] ${
-            previewCamera && enabled ? 'bg-[#101314]/30 backdrop-blur-md' : 'bg-[#101314]'
+          className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-full border border-l-0 border-white/10 p-2 sm:p-3 rounded-r-lg transition-colors shadow-[4px_0_10px_rgba(255,255,255,0.3)] ${
+            previewCamera && enabled ? 'bg-white/30 backdrop-blur-md' : 'bg-white'
           }`}
           style={{ color: '#22d3ee' }}
           onMouseEnter={(e) => { e.currentTarget.style.color = '#06b6d4'; }}
@@ -351,17 +351,17 @@ export default function MediaPipeProvider() {
         showControlPanel && enabled && settingsOpen ? 'opacity-100 pointer-events-auto translate-x-0' : 'opacity-0 pointer-events-none -translate-x-4'
       }`}>
         {showControlPanel && enabled && settingsOpen ? (
-          <div className={`ml-1 w-64 rounded-lg border border-cyan-300/35 p-3 text-xs text-slate-100 shadow-[0_0_24px_rgba(34,211,238,0.22)] backdrop-blur-md transition-colors duration-300 ${
-            previewCamera && enabled ? 'bg-black/30' : 'bg-black/85'
+          <div className={`ml-1 w-64 rounded-lg border border-cyan-300/35 p-3 text-xs text-white shadow-[0_0_24px_rgba(34,211,238,0.22)] backdrop-blur-md transition-colors duration-300 ${
+            previewCamera && enabled ? 'bg-white/30' : 'bg-white/85'
           }`}>
             <button
               onClick={() => {
                 setGuideOpen(true)
                 setSettingsOpen(false)
               }}
-              className="mb-2.5 flex w-full items-center gap-2 rounded border border-fuchsia-400/50 bg-fuchsia-500/20 px-2.5 py-2 text-left font-semibold text-fuchsia-100 shadow-[0_0_8px_rgba(232,121,249,0.3)] transition-all hover:scale-[1.02] hover:bg-fuchsia-500/30"
+              className="mb-2.5 flex w-full items-center gap-2 rounded border border-cyan-500/20 bg-white px-2.5 py-2 text-left font-semibold text-cyan-600 shadow-[0_0_8px_rgba(34,211,238,0.2)] transition-all hover:scale-[1.02] hover:bg-cyan-50"
             >
-              <Info className="h-4 w-4" />
+              <Info className="h-4 w-4 text-cyan-500" />
               <span>Panduan Hand Tracking</span>
             </button>
             <label className="flex cursor-pointer items-center gap-2 py-1">
@@ -394,7 +394,7 @@ export default function MediaPipeProvider() {
         playsInline
         muted
         className={[
-          'pointer-events-none fixed bg-black',
+          'pointer-events-none fixed bg-white',
           previewCamera && enabled
             ? 'left-0 top-0 z-[90] scale-x-[-1] object-cover opacity-45'
             : 'bottom-0 left-0 h-px w-px opacity-0',
@@ -446,7 +446,7 @@ export default function MediaPipeProvider() {
       {/* Zoom HUD indicator */}
       {enabled && showZoomIndicator ? (
         <div 
-          className="fixed top-6 left-1/2 -translate-x-1/2 z-[99999] flex items-center gap-2.5 rounded-full border border-cyan-400/40 bg-[#070b19] px-4 py-2 text-[11px] font-mono font-bold tracking-wider text-cyan-200 shadow-[0_0_22px_rgba(34,211,238,0.35)]"
+          className="fixed top-6 left-1/2 -translate-x-1/2 z-[99999] flex items-center gap-2.5 rounded-full border border-cyan-400/40 bg-white px-4 py-2 text-[11px] font-mono font-bold tracking-wider text-cyan-200 shadow-[0_0_22px_rgba(34,211,238,0.35)]"
         >
           {zoomLevel >= 1 ? (
             <ZoomIn className="h-3.5 w-3.5 text-cyan-400 animate-pulse" />
@@ -460,18 +460,18 @@ export default function MediaPipeProvider() {
       {/* Guide Modal */}
       {guideOpen ? (
         <div 
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-white/60 p-4 backdrop-blur-sm"
           onClick={() => setGuideOpen(false)}
         >
           <div 
-            className={`relative w-full max-w-md rounded-2xl border border-cyan-400/50 p-6 text-slate-200 shadow-[0_0_40px_rgba(34,211,238,0.25)] backdrop-blur-md transition-colors duration-300 ${
-              previewCamera && enabled ? 'bg-[#070b19]/40' : 'bg-[#070b19]/90'
+            className={`relative w-full max-w-md rounded-2xl border border-cyan-400/50 p-6 text-white shadow-[0_0_40px_rgba(34,211,238,0.25)] backdrop-blur-md transition-colors duration-300 ${
+              previewCamera && enabled ? 'bg-white/40' : 'bg-white/90'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setGuideOpen(false)}
-              className="absolute right-4 top-4 text-slate-400 transition-colors hover:text-white"
+              className="absolute right-4 top-4 text-white transition-colors hover:text-white"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
@@ -482,69 +482,69 @@ export default function MediaPipeProvider() {
             </h2>
             
             <div className="custom-scrollbar max-h-[60vh] space-y-4 overflow-y-auto pr-2">
-              <p className="text-sm leading-relaxed text-slate-300">
+              <p className="text-sm leading-relaxed text-white">
                 Halo Pembelajar! Fitur <strong>Hand Tracking</strong> memungkinkan Anda mengontrol aplikasi ini sepenuhnya menggunakan gestur tangan. Berikut adalah panduan <em>coaching</em> untuk menguasainya:
               </p>
 
-              <div className="rounded-lg border border-slate-700/50 bg-black/40 p-3">
+              <div className="rounded-lg border border-white/50 bg-white/40 p-3">
                 <h3 className="mb-1 flex items-center gap-1.5 font-semibold text-fuchsia-300">
                   <span className="text-lg">👆</span> Kursor (Mengarahkan Layar)
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-white">
                   Arahkan <strong>telapak tangan Anda</strong> dengan santai menghadap kamera. Kursor di layar akan secara otomatis mengikuti arah pergerakan tangan Anda untuk bernavigasi.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-700/50 bg-black/40 p-3">
+              <div className="rounded-lg border border-white/50 bg-white/40 p-3">
                 <h3 className="mb-1 flex items-center gap-1.5 font-semibold text-fuchsia-300">
                   <span className="text-lg">🤏</span> Pinch (Mencubit) untuk Klik
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-white">
                   Arahkan kursor ke tombol target, lalu <strong>katupkan ujung jempol dan telunjuk</strong> secara bersamaan. Gestur ini memicu aksi <em>Click</em> pada tombol yang disorot.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-700/50 bg-black/40 p-3">
+              <div className="rounded-lg border border-white/50 bg-white/40 p-3">
                 <h3 className="mb-1 flex items-center gap-1.5 font-semibold text-fuchsia-300">
                   <span className="text-lg">✌️</span> Peace Sign (Dua Jari) untuk Play All
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-white">
                   Acungkan pose <strong>Peace (jari telunjuk dan tengah)</strong>. Gestur ini berguna untuk memicu tombol <em>Play All</em> agar aplikasi membacakan semua materi sekaligus secara otomatis.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-700/50 bg-black/40 p-3">
+              <div className="rounded-lg border border-white/50 bg-white/40 p-3">
                 <h3 className="mb-1 flex items-center gap-1.5 font-semibold text-fuchsia-300">
                   <span className="text-lg">🤙</span> Pinky Point (Kelingking) untuk Show IPA
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-white">
                   Angkat hanya <strong>jari kelingking Anda</strong> ke arah kamera. Gestur ini berfungsi sebagai sakelar (<em>toggle</em>) untuk memunculkan atau menyembunyikan simbol fonetik IPA.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-700/50 bg-black/40 p-3">
+              <div className="rounded-lg border border-white/50 bg-white/40 p-3">
                 <h3 className="mb-1 flex items-center gap-1.5 font-semibold text-fuchsia-300">
                   <span className="text-lg">💨</span> Swipe (Geser Cepat) untuk Navigasi
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-white">
                   Gerakkan telapak tangan Anda <strong>dengan cepat ke kiri atau kanan</strong> layaknya sedang menepis. Gestur ini memicu aksi pindah halaman <em>Next</em> atau <em>Previous</em>.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-700/50 bg-black/40 p-3">
+              <div className="rounded-lg border border-white/50 bg-white/40 p-3">
                 <h3 className="mb-1 flex items-center gap-1.5 font-semibold text-fuchsia-300">
                   <span className="text-lg">✋</span> Palm Scroll (Menggulir)
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-white">
                   Tunjukkan <strong>telapak tangan terbuka</strong> ke kamera. Gerakkan perlahan ke batas atas layar untuk <em>Scroll Up</em> atau ke bawah untuk <em>Scroll Down</em>.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-700/50 bg-black/40 p-3">
+              <div className="rounded-lg border border-white/50 bg-white/40 p-3">
                 <h3 className="mb-1 flex items-center gap-1.5 font-semibold text-fuchsia-300">
                   <span className="text-lg">✊</span> Fist Zoom (Perbesar)
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-white">
                   <strong>Kepalkan tangan</strong>, lalu gerakkan sedikit ke atas atau bawah. Gunakan gestur ini untuk <em>Zoom In</em> dan <em>Zoom Out</em> halaman.
                 </p>
               </div>

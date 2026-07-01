@@ -300,25 +300,25 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 pt-12 sm:pt-4 overflow-y-auto"
+      className="fixed inset-0 z-[200] bg-white/70 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 pt-12 sm:pt-4 overflow-y-auto"
       onClick={onClose}
       style={{ zIndex }}
     >
       <div
-        className="w-full max-w-[96vw] sm:max-w-5xl max-h-[calc(100vh-6rem)] sm:max-h-[90vh] overflow-y-auto bg-black border border-purple-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-[0_0_30px_rgba(168,85,247,0.25)]"
+        className="w-full max-w-[96vw] sm:max-w-5xl max-h-[calc(100vh-6rem)] sm:max-h-[90vh] overflow-y-auto bg-white border border-purple-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-[0_0_30px_rgba(168,85,247,0.25)]"
         onClick={(e) => e.stopPropagation()}
       >
         {lessonDetailPopup ? (
           <div className="fixed inset-0 flex items-start sm:items-center justify-center p-4 pt-12 sm:pt-4 overflow-y-auto" style={{ zIndex: zIndex + 10 }}>
-            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={closeLessonDetailPopup} />
+            <div className="absolute inset-0 bg-white/70 backdrop-blur-sm" onClick={closeLessonDetailPopup} />
             <div
               role="dialog"
               aria-modal="true"
               aria-labelledby="lesson-detail-popup-title"
-              className="relative w-full max-w-lg max-h-[calc(100vh-6rem)] sm:max-h-[85vh] overflow-hidden rounded-2xl border border-slate-700/60 bg-black/90 shadow-[0_30px_120px_rgba(0,0,0,0.55)] flex flex-col"
+              className="relative w-full max-w-lg max-h-[calc(100vh-6rem)] sm:max-h-[85vh] overflow-hidden rounded-2xl border border-white/60 bg-white/90 shadow-[0_30px_120px_rgba(255,255,255,0.55)] flex flex-col"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-3 p-4 border-b border-slate-700/50 shrink-0">
+              <div className="flex items-start justify-between gap-3 p-4 border-b border-white/50 shrink-0">
                 <div className="min-w-0">
                   <div
                     id="lesson-detail-popup-title"
@@ -326,14 +326,14 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
                   >
                     {lessonDetailPopup.config.title}
                   </div>
-                  <div className="text-[11px] sm:text-xs text-slate-400 font-mono">
+                  <div className="text-[11px] sm:text-xs text-white font-mono">
                     Checklist lesson (lihat detail)
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={closeLessonDetailPopup}
-                  className="shrink-0 px-2 py-1 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition-colors text-sm"
+                  className="shrink-0 px-2 py-1 rounded-md text-white hover:text-white hover:bg-white/70 transition-colors text-sm"
                   aria-label="Close"
                 >
                   X
@@ -341,27 +341,27 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
               </div>
 
               {lessonDetailPopup.config.groups.length > 1 ? (
-                <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-slate-700/40 shrink-0">
+                <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/40 shrink-0">
                   <button
                     type="button"
                     onClick={() => navigateLessonDetailPopup(-1)}
-                    className="px-2 py-1 rounded-md border border-slate-700/60 bg-black/40 text-slate-200 hover:bg-slate-800/60 transition-colors text-xs"
+                    className="px-2 py-1 rounded-md border border-white/60 bg-white/40 text-white hover:bg-white/60 transition-colors text-xs"
                     aria-label="Previous category"
                   >
                     Prev
                   </button>
                   <div className="flex flex-col items-center min-w-0">
-                    <div className="text-xs sm:text-sm text-slate-200 font-semibold truncate max-w-[220px]">
+                    <div className="text-xs sm:text-sm text-white font-semibold truncate max-w-[220px]">
                       {lessonDetailPopup.config.groups[lessonDetailPopup.activeGroupIndex]?.title ?? ''}
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono">
+                    <div className="text-[11px] text-white font-mono">
                       {lessonDetailPopup.activeGroupIndex + 1}/{lessonDetailPopup.config.groups.length}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => navigateLessonDetailPopup(1)}
-                    className="px-2 py-1 rounded-md border border-slate-700/60 bg-black/40 text-slate-200 hover:bg-slate-800/60 transition-colors text-xs"
+                    className="px-2 py-1 rounded-md border border-white/60 bg-white/40 text-white hover:bg-white/60 transition-colors text-xs"
                     aria-label="Next category"
                   >
                     Next
@@ -384,7 +384,7 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
                             (group.labelVariant === 'symbol'
                               ? 'text-base sm:text-lg font-mono'
                               : 'text-[11px] sm:text-xs font-semibold leading-tight') +
-                            ' text-slate-200 underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors text-center'
+                            ' text-white underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors text-center'
                           return (
                             <div key={item.id} className="flex items-center justify-center gap-3">
                               <input
@@ -422,16 +422,16 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
             <h3 className="text-xl sm:text-2xl font-display font-bold text-white">
               Pronunciation Roadmap
             </h3>
-            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+            <p className="text-white text-xs sm:text-sm mt-1">
               Estimasi dibuat untuk belajar 30 menit per hari.
             </p>
-            <p className="text-slate-300 text-xs sm:text-sm mt-2">
+            <p className="text-white text-xs sm:text-sm mt-2">
               Progress: <span className="text-cyan-300 font-semibold">{completedCount}/{PRONUNCIATION_ROADMAP_CHECKLIST_ENABLED_IDS.length}</span> materi selesai
-              <span className="text-slate-500"> | Total estimasi: {totalDays} hari</span>
+              <span className="text-white"> | Total estimasi: {totalDays} hari</span>
             </p>
           </div>
           <button
-            className="text-slate-400 hover:text-white transition-colors text-sm"
+            className="text-white hover:text-white transition-colors text-sm"
             onClick={onClose}
             type="button"
             data-tour="dashboard-roadmap-modal-close"
@@ -441,9 +441,9 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
           </button>
         </div>
 
-        <div className="overflow-x-auto geuwat-table-scroll border border-slate-700/60 rounded-xl">
+        <div className="overflow-x-auto geuwat-table-scroll border border-white/60 rounded-xl">
           <table className="min-w-full geuwat-table-responsive text-xs sm:text-sm">
-            <thead className="bg-black/70 text-slate-200">
+            <thead className="bg-white/70 text-white">
               <tr>
                 <th className="px-3 sm:px-4 py-3 text-left font-semibold">No</th>
                 <th className="px-3 sm:px-4 py-3 text-left font-semibold">Materi</th>
@@ -454,7 +454,7 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
             </thead>
             <tbody>
               {PRONUNCIATION_ROADMAP_ITEMS.map((item, index) => (
-                <tr key={item.id} className="border-t border-slate-800/70 text-slate-200">
+                <tr key={item.id} className="border-t border-white/70 text-white">
                   <td className="px-3 sm:px-4 py-3">{index + 1}</td>
                   <td className="px-3 sm:px-4 py-3">
                     <Link
@@ -465,8 +465,8 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
                       {item.title}
                     </Link>
                   </td>
-                  <td className="px-3 sm:px-4 py-3 text-slate-300">{item.focus}</td>
-                  <td className="px-3 sm:px-4 py-3 text-slate-300">
+                  <td className="px-3 sm:px-4 py-3 text-white">{item.focus}</td>
+                  <td className="px-3 sm:px-4 py-3 text-white">
                     {item.estimatedDays} hari ({item.estimatedDays * 30} menit)
                   </td>
                   <td className="px-3 sm:px-4 py-3">
@@ -478,13 +478,13 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
                             onChange={() => toggleTopicChecked(item.id)}
                             className="h-4 w-4 accent-cyan-400"
                           />
-                          <span className="text-slate-300">Sudah</span>
+                          <span className="text-white">Sudah</span>
                         </label>
                         {PRONUNCIATION_LESSON_DETAIL_CONFIGS[item.id] ? (
                           <button
                             type="button"
                             onClick={() => openLessonDetailPopup(item.id)}
-                            className="text-[11px] sm:text-xs text-slate-400 underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
+                            className="text-[11px] sm:text-xs text-white underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
                           >
                             (lihat detail)
                           </button>
@@ -497,8 +497,8 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
           </table>
         </div>
 
-        <div className="mt-4 rounded-lg border border-slate-700/60 bg-black/50 p-3 text-[11px] sm:text-xs text-slate-300 space-y-1">
-          <p className="font-semibold text-slate-200">Catatan</p>
+        <div className="mt-4 rounded-lg border border-white/60 bg-white/50 p-3 text-[11px] sm:text-xs text-white space-y-1">
+          <p className="font-semibold text-white">Catatan</p>
           <p>1. Estimasi dihitung untuk ritme belajar 30 menit per hari.</p>
           <p>2. Estimasi bisa berubah tergantung konsistensi latihan harian yang terbentuk.</p>
           <p>3. Semakin konsisten berlatih, kamu akan semakin terbiasa dan proses belajarnya bisa lebih cepat.</p>
@@ -509,13 +509,13 @@ const PronunciationRoadmapModal: React.FC<PronunciationRoadmapModalProps> = ({
         <div className="mt-5 sm:mt-6 flex justify-end gap-2">
           <Link
             href="/skill/pronunciation"
-            className="px-3 sm:px-4 py-2 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 hover:bg-cyan-500/30 transition-colors text-xs sm:text-sm"
+            className="px-3 sm:px-4 py-2 rounded-lg bg-white border border-cyan-500/20 text-cyan-600 hover:bg-cyan-50 transition-colors text-xs sm:text-sm"
             onClick={onClose}
           >
             Go to Pronunciation Menu
           </Link>
           <button
-            className="px-3 sm:px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-200 hover:bg-purple-500/30 transition-colors text-xs sm:text-sm"
+            className="px-3 sm:px-4 py-2 rounded-lg bg-white border border-cyan-500/20 text-cyan-600 hover:bg-cyan-50 transition-colors text-xs sm:text-sm"
             onClick={onClose}
             type="button"
             data-tour="dashboard-roadmap-modal-close"

@@ -47,7 +47,7 @@ Navbar PVGS sekarang menggunakan bentuk card yang sama dengan DashboardBottomNav
 - Desktop: `md:px-8 md:pb-4`
 
 ### 4. **Visual Effects**
-- Gradient background: `from-slate-900/30 via-slate-950/95 to-black/95`
+- Gradient background: `from-slate-900/30 via-slate-950/95 to-white/95`
 - Backdrop blur: `backdrop-blur-xl`
 - Glow shadow: `shadow-[0_0_32px_rgba(cyan,0.14)]`
 - Border: `border-t border-white/6%`

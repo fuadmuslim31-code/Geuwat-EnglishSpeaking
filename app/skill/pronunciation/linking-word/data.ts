@@ -42,7 +42,7 @@ export const data = [
       { text: "Good deal", ipaBefore: "/ˈɡʊd ˈdil/", ipa: "/ˈɡʊˈdil/", translation: "", highlightedText: "Goo<span class='text-orange-500 font-bold'>d d</span>eal", highlightedIpa: "/ˈɡʊˈ<span class='text-orange-500 font-bold'>d</span>il/" }
     ],
     extraItems: [
-      { text: "Black cat", ipaBefore: "/ˈblæk ˈkæt/", ipa: "/ˈblæˈkæt/", translation: "", highlightedText: "Blac<span class='text-orange-500 font-bold'>k c</span>at", highlightedIpa: "/ˈblæ<span class='text-orange-500 font-bold'>k</span>ˈæt/" },
+      { text: "white cat", ipaBefore: "/ˈblæk ˈkæt/", ipa: "/ˈblæˈkæt/", translation: "", highlightedText: "Blac<span class='text-orange-500 font-bold'>k c</span>at", highlightedIpa: "/ˈblæ<span class='text-orange-500 font-bold'>k</span>ˈæt/" },
       { text: "Some money", ipaBefore: "/sʌm ˈmʌni/", ipa: "/sʌˈmʌni/", translation: "", highlightedText: "So<span class='text-orange-500 font-bold'>me m</span>oney", highlightedIpa: "/sʌˈ<span class='text-orange-500 font-bold'>m</span>ʌni/" },
       { text: "Red dress", ipaBefore: "/ˈrɛd ˈdrɛs/", ipa: "/ˈrɛˈdrɛs/", translation: "", highlightedText: "Re<span class='text-orange-500 font-bold'>d d</span>ress", highlightedIpa: "/ˈrɛ<span class='text-orange-500 font-bold'>d</span>ˈrɛs/" },
       { text: "Big game", ipaBefore: "/ˈbɪɡ ˈɡeɪm/", ipa: "/ˈbɪˈɡeɪm/", translation: "", highlightedText: "Bi<span class='text-orange-500 font-bold'>g g</span>ame", highlightedIpa: "/ˈbɪ<span class='text-orange-500 font-bold'>ɡ</span>ˈeɪm/" },

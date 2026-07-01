@@ -72,14 +72,14 @@ export function ControlCenter({
       <div
       data-control-center-root="true"
       className={cx(
-        'fixed right-0 top-1/2 -translate-y-1/2 z-[100] transition-transform duration-300 ease-in-out flex shadow-[0_0_20px_rgba(0,0,0,0.8)]',
+        'fixed right-0 top-1/2 -translate-y-1/2 z-[100] transition-transform duration-300 ease-in-out flex shadow-[0_0_20px_rgba(255,255,255,0.8)]',
         isOpen ? 'translate-x-0' : 'translate-x-full'
       )}
     >
       {/* Toggle Tab */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full bg-[#101314] border border-r-0 border-white/10 p-2 sm:p-3 rounded-l-lg transition-colors shadow-[-4px_0_10px_rgba(0,0,0,0.3)]"
+        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full bg-white border border-r-0 border-white/10 p-2 sm:p-3 rounded-l-lg transition-colors shadow-[-4px_0_10px_rgba(255,255,255,0.3)]"
         style={{ color: 'var(--color-cyan-primary)' }}
         onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-cyan-hover)'; }}
         onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-cyan-primary)'; }}
@@ -89,7 +89,7 @@ export function ControlCenter({
       </button>
 
       {/* Panel Content */}
-      <div className="bg-[#101314] border border-r-0 border-white/10 rounded-l-lg p-1.5 sm:p-3 w-[140px] sm:w-[165px] max-h-[80vh] overflow-y-auto">
+      <div className="bg-white border border-r-0 border-white/10 rounded-l-lg p-1.5 sm:p-3 w-[140px] sm:w-[165px] max-h-[80vh] overflow-y-auto">
         <h3 className="text-white text-center font-mono text-[8px] sm:text-[10px] tracking-widest font-bold mb-1.5 sm:mb-2.5 uppercase">
           {title}
         </h3>
@@ -105,7 +105,7 @@ export function ControlCenter({
           {/* SPEED CONTROL */}
           <div className="flex items-center justify-between gap-1 sm:gap-2 pt-1.5 sm:pt-2.5 border-t border-white/10 mt-1">
             <span className="font-mono text-[7px] sm:text-[8.5px] tracking-wider text-white/45">SPEED</span>
-            <div className="flex items-center gap-0.5 sm:gap-1 border border-white/10 rounded px-0.5 py-0 sm:px-1 sm:py-0.5 bg-[#1a1f24] hover:border-cyan-500/30 transition-colors">
+            <div className="flex items-center gap-0.5 sm:gap-1 border border-white/10 rounded px-0.5 py-0 sm:px-1 sm:py-0.5 bg-white hover:border-cyan-500/30 transition-colors">
               <Gauge className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white/45" />
               <select
                 title="Playback Speed"
@@ -113,11 +113,11 @@ export function ControlCenter({
                 value={speed}
                 onChange={(e) => handleSpeedChange(Number(e.target.value))}
               >
-                <option value={0.5} className="bg-black">0.5x</option>
-                <option value={0.8} className="bg-black">0.8x</option>
-                <option value={1} className="bg-black">1.0x</option>
-                <option value={1.2} className="bg-black">1.2x</option>
-                <option value={1.5} className="bg-black">1.5x</option>
+                <option value={0.5} className="bg-white">0.5x</option>
+                <option value={0.8} className="bg-white">0.8x</option>
+                <option value={1} className="bg-white">1.0x</option>
+                <option value={1.2} className="bg-white">1.2x</option>
+                <option value={1.5} className="bg-white">1.5x</option>
               </select>
               <ChevronDown className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white/40 -ml-2.5 sm:-ml-3.5 pointer-events-none" />
             </div>

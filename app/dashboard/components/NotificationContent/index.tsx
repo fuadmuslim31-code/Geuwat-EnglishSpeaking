@@ -169,7 +169,7 @@ const NotificationContent: React.FC = () => {
       case 'warning':
         return 'from-red-500 to-red-600'
       default:
-        return 'from-gray-500 to-gray-600'
+        return 'from-white to-white'
     }
   }
 
@@ -186,7 +186,7 @@ const NotificationContent: React.FC = () => {
       case 'warning':
         return 'border-red-500/30'
       default:
-        return 'border-gray-500/30'
+        return 'border-white/30'
     }
   }
 
@@ -318,23 +318,23 @@ const NotificationContent: React.FC = () => {
       <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4">
         <div className="space-y-2">
           <h2 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-wider">
-            NOTIFICATION <span className="text-purple-500">CENTER</span>
+            NOTIFICATION <span className="text-cyan-500">CENTER</span>
           </h2>
-          <p className="text-slate-400 font-mono text-xs sm:text-sm">
+          <p className="text-white font-mono text-xs sm:text-sm">
             Stay updated with your learning progress and platform news.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <label
             htmlFor="notification-sort-order"
-            className="text-[11px] sm:text-xs text-slate-400 font-mono"
+            className="text-[11px] sm:text-xs text-white font-mono"
           >
             Sort
           </label>
           <select
             id="notification-sort-order"
             name="notificationSortOrder"
-            className="bg-black/70 border border-slate-700 text-slate-200 text-xs sm:text-sm rounded-lg px-2.5 sm:px-3 py-1.5 sm:py-2 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+            className="bg-white/70 border border-white/10 text-white text-xs sm:text-sm rounded-lg px-2.5 sm:px-3 py-1.5 sm:py-2 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as 'newest' | 'oldest')}
           >
@@ -346,34 +346,34 @@ const NotificationContent: React.FC = () => {
 
       {/* Notification Stats */}
       <div className="grid grid-cols-3 md:grid-cols-3 gap-2 sm:gap-4 md:gap-6">
-        <div className="bg-black/50 border border-purple-500/20 p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-sm text-center">
+        <div className="bg-white border border-cyan-500/20 p-4 sm:p-5 md:p-6 rounded-xl text-center">
           <div className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">{totalCount}</div>
-          <div className="text-xs sm:text-sm text-slate-400">Total Notifications</div>
+          <div className="text-xs sm:text-sm text-white">Total Notifications</div>
         </div>
-        <div className="bg-black/50 border border-purple-500/20 p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-sm text-center">
+        <div className="bg-white border border-cyan-500/20 p-4 sm:p-5 md:p-6 rounded-xl text-center">
           <div className="text-2xl sm:text-3xl font-bold text-blue-400 mb-1 sm:mb-2">{unreadCount}</div>
-          <div className="text-xs sm:text-sm text-slate-400">Unread</div>
+          <div className="text-xs sm:text-sm text-white">Unread</div>
         </div>
-        <div className="bg-black/50 border border-purple-500/20 p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-sm text-center">
+        <div className="bg-white border border-cyan-500/20 p-4 sm:p-5 md:p-6 rounded-xl text-center">
           <div className="text-2xl sm:text-3xl font-bold text-green-400 mb-1 sm:mb-2">{readCount}</div>
-          <div className="text-xs sm:text-sm text-slate-400">Read</div>
+          <div className="text-xs sm:text-sm text-white">Read</div>
         </div>
       </div>
 
       {/* Notification List */}
       <div className="space-y-3 sm:space-y-4">
         {loading && (
-          <div className="bg-black/50 border border-slate-800 p-4 sm:p-6 rounded-xl text-slate-400 text-sm">
+          <div className="bg-white/50 border border-white/10 p-4 sm:p-6 rounded-xl text-white text-sm">
             Memuat notifikasi...
           </div>
         )}
         {!loading && error && (
-          <div className="bg-black/50 border border-red-500/30 p-4 sm:p-6 rounded-xl text-red-400 text-sm">
+          <div className="bg-white/50 border border-red-500/30 p-4 sm:p-6 rounded-xl text-red-400 text-sm">
             {error}
           </div>
         )}
         {!loading && !error && mergedFeedNewest.length === 0 && (
-          <div className="bg-black/50 border border-slate-800 p-4 sm:p-6 rounded-xl text-slate-400 text-sm">
+          <div className="bg-white/50 border border-white/10 p-4 sm:p-6 rounded-xl text-white text-sm">
             Belum ada notifikasi.
           </div>
         )}
@@ -392,7 +392,7 @@ const NotificationContent: React.FC = () => {
               <div
                 key={item.id}
                 className={`
-                  relative bg-black/50 border p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-sm transition-all duration-300
+                  relative bg-white border border-cyan-500/20 p-4 sm:p-5 md:p-6 rounded-xl transition-all duration-300
                   ${isRead ? `${getNotificationBorder(type)} opacity-75` : `${getNotificationBorder(type)}`}
                 `}
               >
@@ -415,7 +415,7 @@ const NotificationContent: React.FC = () => {
                   {/* Content */}
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <h3 className={`font-bold mb-1 font-display text-sm sm:text-base ${isRead ? 'text-slate-300' : 'text-white'}`}>
+                      <h3 className={`font-bold mb-1 font-display text-sm sm:text-base ${isRead ? 'text-white' : 'text-white'}`}>
                         {title}
                       </h3>
                       {isGeneral && (
@@ -424,16 +424,16 @@ const NotificationContent: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <p className={`text-xs sm:text-sm mb-2 ${isRead ? 'text-slate-500' : 'text-slate-400'}`}>
+                    <p className={`text-xs sm:text-sm mb-2 ${isRead ? 'text-white' : 'text-white'}`}>
                       {renderContentWithLinks(item.content || '')}
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] sm:text-xs text-slate-500">
+                      <span className="text-[11px] sm:text-xs text-white">
                         {formatTimeAgo(createdAt)}
                       </span>
                       {!isRead && !isGeneral && (
                         <button
-                          className="text-[11px] sm:text-xs text-purple-400 hover:text-purple-300 transition-colors"
+                          className="text-[11px] sm:text-xs text-cyan-400 hover:text-cyan-300 transition-colors"
                           onClick={() => handleMarkAsRead(item.id)}
                           type="button"
                         >
@@ -451,7 +451,7 @@ const NotificationContent: React.FC = () => {
       {!loading && !error && (hasMorePersonal || hasMoreGeneral) && (
         <div className="flex justify-center">
           <button
-            className="px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-800/70 text-slate-200 hover:bg-slate-700/70 border border-slate-700"
+            className="px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white/70 text-white hover:bg-white/70 border border-white/10"
             onClick={() => {
               if (loadingMore) return
               fetchNotifications(true)

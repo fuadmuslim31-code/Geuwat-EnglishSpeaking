@@ -241,7 +241,7 @@ interface TwisterLine {
 All cards share the **tech/cyberpunk theme**:
 
 ### Colors
-- Background: `bg-slate-800` / `bg-black` (active)
+- Background: `bg-slate-800` / `bg-white` (active)
 - Grid: Purple (`rgba(147,51,234,0.1)`)
 - Accent: Purple/Cyan (`purple-400`, `cyan-400`)
 - Border: `border-white/10`

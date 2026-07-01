@@ -137,7 +137,7 @@ const DashboardBottomNav: React.FC<DashboardBottomNavProps> = ({
       <button
         type="button"
         onClick={toggleNavVisibility}
-        className={`fixed left-1/2 z-[1310] -translate-x-1/2 bg-[#101314] border border-b-0 border-white/10 p-2 sm:p-3 rounded-t-lg text-cyan-400 hover:text-cyan-300 transition-all duration-300 shadow-[0_-4px_10px_rgba(0,0,0,0.3)] group ${
+        className={`fixed left-1/2 z-[1310] -translate-x-1/2 bg-white border border-b-0 border-cyan-500/20 p-2 sm:p-3 rounded-t-lg text-cyan-400 hover:text-cyan-300 transition-all duration-300 shadow-[0_-4px_10px_rgba(255,255,255,0.3)] group ${
           isNavVisible
             ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+110px)]'
             : 'bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]'
@@ -161,7 +161,7 @@ const DashboardBottomNav: React.FC<DashboardBottomNavProps> = ({
         aria-label="Dashboard navigation"
         aria-hidden={!isNavVisible}
       >
-      <div className="dashboard-tour-nav-panel relative mx-auto w-full max-w-2xl rounded-t-2xl md:mb-4 md:rounded-2xl">
+      <div className="dashboard-tour-nav-panel relative mx-auto w-full max-w-2xl rounded-t-2xl md:mb-4 md:rounded-2xl border border-cyan-500/20 bg-white">
         <div
           className="dashboard-tour-nav-scan pointer-events-none absolute inset-0 rounded-t-2xl md:rounded-2xl"
           aria-hidden="true"

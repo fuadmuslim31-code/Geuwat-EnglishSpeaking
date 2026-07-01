@@ -38,10 +38,10 @@ function getPositionBadge(
   const label = letter === 'B' ? 'Beginning' : letter === 'M' ? 'Middle' : 'Ending';
   const color =
     letter === 'B'
-      ? 'bg-black text-emerald-400 shadow-[0_0_18px_rgba(52,211,153,0.25)] border border-emerald-400/20'
+      ? 'bg-white text-emerald-400 shadow-[0_0_18px_rgba(52,211,153,0.25)] border border-emerald-400/20'
       : letter === 'M'
-      ? 'bg-black text-amber-300 shadow-[0_0_18px_rgba(245,158,11,0.25)] border border-amber-300/20'
-      : 'bg-black text-red-500 shadow-[0_0_18px_rgba(239,68,68,0.25)] border border-red-500/20';
+      ? 'bg-white text-amber-300 shadow-[0_0_18px_rgba(245,158,11,0.25)] border border-amber-300/20'
+      : 'bg-white text-red-500 shadow-[0_0_18px_rgba(239,68,68,0.25)] border border-red-500/20';
 
   return { letter, label, color };
 }
@@ -164,7 +164,7 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
                 className={`word-card relative group p-3 md:p-4 rounded-lg border transition-all duration-300 overflow-hidden w-full ${
                   isActive
                     ? 'active is-speaking bg-purple-900/40 border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)] scale-105 z-10'
-                    : 'bg-black/40 border-purple-500/30 hover:bg-purple-900/30 hover:border-purple-400 hover:shadow-[0_0_15px_rgba(168,85,247,0.2)] hover:scale-102'
+                    : 'bg-white/40 border-purple-500/30 hover:bg-purple-900/30 hover:border-purple-400 hover:shadow-[0_0_15px_rgba(168,85,247,0.2)] hover:scale-102'
                 } backdrop-blur-sm`}
               >
                 <div className="absolute inset-0 opacity-10 pointer-events-none">
@@ -238,7 +238,7 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
       </div>
       {uiNote && (
         <div className="w-full flex justify-center mt-6 px-2 md:px-4">
-          <div className="max-w-3xl w-full mx-auto rounded-md bg-black/70 border border-white/10 p-2 text-[12px] text-purple-200 text-center">
+          <div className="max-w-3xl w-full mx-auto rounded-md bg-white/70 border border-white/10 p-2 text-[12px] text-purple-200 text-center">
             {uiNote}
           </div>
         </div>

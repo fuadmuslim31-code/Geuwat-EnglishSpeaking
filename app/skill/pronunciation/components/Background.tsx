@@ -7,11 +7,11 @@ interface BackgroundProps {
 
 const Background: React.FC<BackgroundProps> = ({ topic }) => {
   return (
-    <div className="fixed inset-0 -z-10 bg-black overflow-hidden pronunciation-background">
-      {/* Base Dark Gradient - Pure Black */}
-      <div className="absolute inset-0 bg-black z-0 pronunciation-background-inner"></div>
+    <div className="fixed inset-0 -z-10 bg-white overflow-hidden pronunciation-background">
+      {/* Base Dark Gradient - Pure white */}
+      <div className="absolute inset-0 bg-white z-0 pronunciation-background-inner"></div>
       
-      {/* Dynamic Image Layer - Removed for pure black background */}
+      {/* Dynamic Image Layer - Removed for pure white background */}
       {/* <div 
         key={topic.id}
         className="absolute inset-0 opacity-20 transition-opacity duration-1000 ease-in-out"
@@ -23,14 +23,14 @@ const Background: React.FC<BackgroundProps> = ({ topic }) => {
         }}
       ></div> */}
 
-      {/* Animated Gradient Orb - Removed for pure black background */}
+      {/* Animated Gradient Orb - Removed for pure white background */}
       {/* <div className={`
         absolute top-0 right-0 w-[800px] h-[800px] rounded-full blur-[120px] opacity-30
         bg-gradient-to-b ${topic.color}
         transition-colors duration-1000 ease-in-out animate-pulse
       `}></div> */}
 
-       {/* Grid Overlay - Removed for pure black background */}
+       {/* Grid Overlay - Removed for pure white background */}
       {/* <div 
         className="absolute inset-0 opacity-10"
         style={{

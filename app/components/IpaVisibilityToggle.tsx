@@ -65,13 +65,13 @@ export function IpaVisibilityToggle({
             'block h-3 w-6 rounded-full transition-all duration-300',
             checked
               ? activeTrackClass
-              : 'border border-white/20 bg-[#1a1f24]',
+              : 'border border-white/20 bg-white',
           )}
         />
         <span
           className={cx(
             'absolute left-[1.5px] top-[1.5px] flex h-[9px] w-[9px] items-center justify-center rounded-full transition-transform duration-300',
-            checked ? 'translate-x-3 bg-[#101414] shadow-sm' : 'translate-x-0 bg-white/40',
+            checked ? 'translate-x-3 bg-white shadow-sm' : 'translate-x-0 bg-white/40',
           )}
         >
           <span

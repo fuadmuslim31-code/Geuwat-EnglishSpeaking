@@ -2,7 +2,7 @@
 
 /* Background Override */
 .linking-word-page {
-  background-color: #000000;
+  background-color: #ffffff;
   min-height: 100vh;
 }
 
@@ -46,7 +46,7 @@ body.is-camera-full-page .linking-word-page {
 /* Phrase Card Animations */
 .phrase-card {
   position: relative;
-  background-color: #000000;
+  background-color: #ffffff;
   border: 2px solid #06b6d4;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -282,7 +282,7 @@ body.is-camera-full-page .linking-word-page {
 @media (max-width: 640px) {
   .phrase-card {
     padding: 12px;
-    background-color: #000000;
+    background-color: #ffffff;
     border: 2px solid #06b6d4;
   }
   
@@ -303,7 +303,7 @@ body.is-camera-full-page .linking-word-page {
 /* Dark Mode Enhancements */
 @media (prefers-color-scheme: dark) {
   .phrase-card {
-    background: #000000;
+    background: #ffffff;
     border-color: #06b6d4;
   }
   

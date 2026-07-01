@@ -27,7 +27,7 @@ export default function LoginPage() {
       <div className="relative z-10 w-full max-w-md px-4">
         <LoginForm />
         
-        <div className="mt-8 text-center text-sm text-slate-400">
+        <div className="mt-8 text-center text-sm text-white">
           <p className="mt-2 text-xs">Gunakan Google Auth untuk login. Email dan kata sandi tidak diperlukan lagi.</p>
         </div>
       </div>

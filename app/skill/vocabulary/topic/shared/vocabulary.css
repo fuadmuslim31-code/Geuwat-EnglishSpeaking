@@ -5,7 +5,7 @@
     radial-gradient(circle at 14% 10%, rgba(57, 255, 20, 0.18), transparent 42%),
     radial-gradient(circle at 84% 8%, rgba(0, 204, 102, 0.16), transparent 40%),
     radial-gradient(circle at 50% 100%, rgba(24, 95, 53, 0.24), transparent 55%),
-    #06110b;
+    #ffffff;
   color: #f5fff7;
 }
 
@@ -635,7 +635,7 @@
   justify-content: center;
   box-shadow:
     0 0 0 1px rgba(110, 255, 141, 0.12),
-    0 10px 24px rgba(0, 0, 0, 0.35);
+    0 10px 24px rgba(255,255,255,0.35);
 }
 
 .vocab-carousel-arrow:disabled {
@@ -1250,15 +1250,15 @@
 
 /* Dark background overrides for Vocabulary pages */
 .vocab-page {
-  background: #000 !important;
+  background: #fff !important;
 }
 .vocab-header {
-  background: linear-gradient(145deg, rgba(0,0,0,0.56), rgba(0,0,0,0.42)) !important;
-  box-shadow: 0 0 20px rgba(0,0,0,0.24) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,0.56), rgba(255,255,255,0.42)) !important;
+  box-shadow: 0 0 20px rgba(255,255,255,0.24) !important;
 }
 .vocab-kpi-table {
-  background: linear-gradient(155deg, rgba(0,0,0,0.3), rgba(0,0,0,0.2)) !important;
-  box-shadow: 0 0 0 1px rgba(110, 255, 141, 0.12), 0 0 15px rgba(0,0,0,0.15) !important;
+  background: linear-gradient(155deg, rgba(255,255,255,0.3), rgba(255,255,255,0.2)) !important;
+  box-shadow: 0 0 0 1px rgba(110, 255, 141, 0.12), 0 0 15px rgba(255,255,255,0.15) !important;
 }
 .vocab-phase-panel,
 .vocab-phase-head,
@@ -1270,17 +1270,17 @@
 .vocab-practice-modal,
 .vocab-practice-chip,
 .vocab-topic-link {
-  background: rgba(0,0,0,0.7) !important;
+  background: rgba(255,255,255,0.7) !important;
 }
 .vocab-phase-btn {
-  background: rgba(0,0,0,0.88) !important;
+  background: rgba(255,255,255,0.88) !important;
 }
 .vocab-phase-btn.is-active {
-  background: rgba(0,0,0,0.95) !important;
-  box-shadow: 0 0 16px rgba(0,0,0,0.22) !important;
+  background: rgba(255,255,255,0.95) !important;
+  box-shadow: 0 0 16px rgba(255,255,255,0.22) !important;
 }
 .vocab-card {
-  background: linear-gradient(155deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4)) !important;
+  background: linear-gradient(155deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4)) !important;
 }
 .vocab-topic-link {
   color: inherit !important;

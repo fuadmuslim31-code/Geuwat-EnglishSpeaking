@@ -99,7 +99,7 @@ export default function DebugTTSPage() {
             <p><strong>TTS Initialized:</strong> {isInitialized ? '✅ Yes' : '⚠️ Not yet'}</p>
             <p><strong>Voices Available:</strong> {debugInfo.voicesCount > 0 ? `✅ ${debugInfo.voicesCount}` : '❌ 0 (PROBLEM!)'}</p>
             <details style={{ marginTop: '10px' }}>
-              <summary style={{ cursor: 'pointer', color: '#007bff' }}>📱 User Agent</summary>
+              <summary style={{ cursor: 'pointer', color: '#ffffff' }}>📱 User Agent</summary>
               <pre style={{ fontSize: '10px', overflow: 'auto', marginTop: '5px', padding: '10px', background: 'white' }}>
                 {debugInfo.userAgent}
               </pre>
@@ -132,7 +132,7 @@ export default function DebugTTSPage() {
           style={{
             padding: '12px 24px',
             fontSize: '16px',
-            background: isInitialized ? '#28a745' : '#007bff',
+            background: isInitialized ? '#28a745' : '#ffffff',
             color: 'white',
             border: 'none',
             borderRadius: '4px',
@@ -195,7 +195,7 @@ export default function DebugTTSPage() {
           </button>
         </div>
         {error && (
-          <div style={{ marginTop: '10px', padding: '12px', background: '#f8d7da', color: '#721c24', borderRadius: '4px', border: '1px solid #f5c6cb' }}>
+          <div style={{ marginTop: '10px', padding: '12px', background: '#f8d7da', color: '#ffffff', borderRadius: '4px', border: '1px solid #f5c6cb' }}>
             <strong>❌ Error:</strong> {error}
           </div>
         )}
@@ -222,7 +222,7 @@ export default function DebugTTSPage() {
         <div style={{
           maxHeight: '200px',
           overflow: 'auto',
-          background: '#1e1e1e',
+          background: '#ffffff',
           color: '#d4d4d4',
           padding: '10px',
           borderRadius: '4px',
@@ -245,7 +245,7 @@ export default function DebugTTSPage() {
           <div style={{ maxHeight: '250px', overflow: 'auto', background: 'white', padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }}>
             {debugInfo.voices.map((voice: any, idx: number) => (
               <div key={idx} style={{ padding: '8px', borderBottom: '1px solid #eee', fontSize: '13px' }}>
-                <strong style={{ color: '#007bff' }}>{voice.name}</strong>
+                <strong style={{ color: '#ffffff' }}>{voice.name}</strong>
                 <span style={{ color: '#666', marginLeft: '10px' }}>({voice.lang})</span>
                 {voice.default && <span style={{ color: '#28a745', marginLeft: '10px', fontWeight: 'bold' }}>⭐ DEFAULT</span>}
               </div>

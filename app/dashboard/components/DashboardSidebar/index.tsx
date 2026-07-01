@@ -236,10 +236,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         return {
           icon: Star,
           avatarImage: '/photProfile/starter.webp',
-          avatarGradient: 'from-slate-700 to-slate-800',
-          badgeBg: 'bg-slate-700/20',
-          badgeBorder: 'border-slate-700/30',
-          badgeText: 'text-slate-300'
+          avatarGradient: 'from-white to-white',
+          badgeBg: 'bg-white/20',
+          badgeBorder: 'border-white/30',
+          badgeText: 'text-white'
         }
       case 'Rookie':
         return {
@@ -281,10 +281,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         return {
           icon: Star,
           avatarImage: '/photProfile/starter.webp',
-          avatarGradient: 'from-slate-700 to-slate-800',
-          badgeBg: 'bg-slate-700/20',
-          badgeBorder: 'border-slate-700/30',
-          badgeText: 'text-slate-300'
+          avatarGradient: 'from-white to-white',
+          badgeBg: 'bg-white/20',
+          badgeBorder: 'border-white/30',
+          badgeText: 'text-white'
         }
     }
   }
@@ -333,7 +333,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
       {/* Overlay - covers entire screen including navbar area */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-black/70 backdrop-blur-md z-[1350] pointer-events-auto"
+          className="fixed inset-0 bg-white/70 backdrop-blur-md z-[1350] pointer-events-auto"
           onClick={() => setIsOpen(false)}
           aria-hidden="true"
         />
@@ -342,16 +342,16 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
       {/* Sidebar Container */}
       <aside 
         className={`
-          fixed top-0 left-0 z-[1360] min-h-screen h-[100dvh] w-60 sm:w-64 bg-black/90 border-r border-purple-900/30 backdrop-blur-xl 
+          fixed top-0 left-0 z-[1360] min-h-screen h-[100dvh] w-60 sm:w-64 bg-white border-r border-cyan-500/20 
           transform transition-transform duration-300 ease-in-out flex flex-col overflow-hidden pb-[calc(env(safe-area-inset-bottom)+16px)]
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
         {/* Logo/Header */}
-        <div className="p-4 sm:p-6 border-b border-purple-900/30">
+        <div className="p-4 sm:p-6 border-b border-cyan-500/20">
           <div className="flex flex-col items-center gap-2">
             <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr ${currentTierInfo.avatarGradient} p-[2px]`}>
-              <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden relative">
+              <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden relative">
                 {(selectedAvatar || defaultAvatarImage) ? (
                   <Image
                     src={selectedAvatar || defaultAvatarImage!}
@@ -370,7 +370,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <h1 className="font-display font-bold text-xs sm:text-sm text-white truncate max-w-[180px]">
                 {user?.fullname || user?.email?.split('@')[0] || 'Guest User'}
               </h1>
-              <p className="text-[9px] sm:text-[10px] text-slate-400 truncate max-w-[180px] font-mono">
+              <p className="text-[9px] sm:text-[10px] text-white truncate max-w-[180px] font-mono">
                 {user?.email || 'guest@example.com'}
               </p>
             </div>
@@ -407,10 +407,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                       w-full flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl transition-colors duration-200 font-display text-[10px] sm:text-xs
                       focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/60 focus-visible:ring-offset-0
                       ${isLocked
-                        ? 'text-slate-500 bg-black/40 border border-slate-800/60 cursor-not-allowed'
+                        ? 'text-white bg-white/40 border border-white/60 cursor-not-allowed'
                         : isActive(item.id)
                         ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-500/40'
-                        : 'text-slate-400 hover:text-white hover:bg-white/10'
+                        : 'text-white hover:text-white hover:bg-white/10'
                       }
                     `}
                     data-tour={`dashboard-sidebar-item-${item.id}`}
@@ -420,7 +420,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span className="font-medium">{item.label}</span>
                     {isLocked ? (
-                      <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-700/70 bg-slate-800/70 px-2 py-0.5 text-[10px] uppercase tracking-wide text-slate-300">
+                      <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/70 px-2 py-0.5 text-[10px] uppercase tracking-wide text-white">
                         <Lock className="h-3 w-3" />
                         Locked
                       </span>
@@ -441,7 +441,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                 data-tour="dashboard-sidebar-item-logout"
                 className={`w-full flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl transition-colors duration-200 font-display text-[10px] sm:text-xs border ${
                   isLoggingOut
-                    ? 'text-slate-500 cursor-not-allowed bg-black/40 border-slate-800/60'
+                    ? 'text-white cursor-not-allowed bg-white/40 border-white/60'
                     : 'text-red-300 hover:text-red-200 bg-red-500/10 hover:bg-red-500/20 border-red-500/30'
                 }`}
               >

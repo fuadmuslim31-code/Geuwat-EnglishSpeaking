@@ -27,7 +27,7 @@ const THEME = {
   stopIconColor: '#E53935',
 
   // Style button — SAMA untuk idle maupun aktif (card tidak berubah warna)
-  cardClass: 'bg-[#1a1f24] border-white/10 text-white/80 hover:bg-cyan-900/20 hover:border-cyan-500/30',
+  cardClass: 'bg-white border-white/10 text-white/80 hover:bg-cyan-900/20 hover:border-cyan-500/30',
 
   // Icon hover saat idle
   iconIdleClass: 'fill-transparent stroke-current group-hover:fill-cyan-400 group-hover:stroke-cyan-400 group-hover:text-cyan-400',

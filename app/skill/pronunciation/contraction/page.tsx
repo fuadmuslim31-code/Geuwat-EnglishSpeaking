@@ -23,7 +23,7 @@ const Highlight = ({ text, target, active = true }: { text?: string; target?: st
           {part}
           {i < parts.length - 1 && (
             <span 
-              className="text-[#fb923c] font-black"
+              className="text-[#fb923c] font-white"
               style={{ textShadow: "0 0 8px rgba(251, 146, 60, 0.95), 0 0 16px rgba(251, 146, 60, 0.6)" }}
             >
               {target}
@@ -727,7 +727,7 @@ export default function ContractionPage() {
             className={`flex flex-col p-3 rounded-xl border transition-all ${
               isActive 
                 ? 'bg-[#fb923c]/10 border-[#fb923c]/40 shadow-[0_0_15px_rgba(251,146,60,0.1)]' 
-                : 'bg-black/20 border-white/10 hover:border-white/20'
+                : 'bg-white/20 border-white/10 hover:border-white/20'
             }`}
           >
             {/* Before (Original) */}
@@ -908,11 +908,11 @@ export default function ContractionPage() {
       </header>
 
       {/* NAV */}
-      <nav className="nav-bar items-center gap-2 py-2 px-3 bg-black/40 border-b border-[#2d5560]/30 sticky top-0 z-40 backdrop-blur-md overflow-x-auto hide-scrollbar">
+      <nav className="nav-bar items-center gap-2 py-2 px-3 bg-white/40 border-b border-white/30 sticky top-0 z-40 backdrop-blur-md overflow-x-auto hide-scrollbar">
         {tabs.map((tab, idx) => (
           <button
             key={idx}
-            className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium transition-colors flex-shrink-0 ${activeTab === idx ? "bg-[#00b8c4] text-[#0d2028]" : "bg-[#00f5ff]/5 text-[#a5d8df] hover:bg-[#00f5ff]/10 hover:text-[#f0fdfa]"}`}
+            className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium transition-colors flex-shrink-0 ${activeTab === idx ? "bg-[#00b8c4] text-white" : "bg-[#00f5ff]/5 text-[#a5d8df] hover:bg-[#00f5ff]/10 hover:text-[#f0fdfa]"}`}
             onClick={() => {
               setActiveTab(idx);
               window.scrollTo({ top: 0, behavior: "smooth" });
@@ -958,7 +958,7 @@ export default function ContractionPage() {
 
 
 
-          <div className="mt-8 mb-6 p-4 sm:p-6 bg-black/40 border border-[#00f5ff]/20 rounded-xl max-w-4xl">
+          <div className="mt-8 mb-6 p-4 sm:p-6 bg-white/40 border border-[#00f5ff]/20 rounded-xl max-w-4xl">
             <h2 className="text-xl font-bold text-[#00f5ff] mb-4 border-b border-[#00f5ff]/20 pb-2">
               ABBREVIATION (Pemendekan Kata)
             </h2>
@@ -1010,7 +1010,7 @@ export default function ContractionPage() {
               </div>
 
               <div className="bg-[#00b8c4]/15 p-4 rounded-lg border border-[#00b8c4]/40 relative overflow-hidden">
-                <div className="absolute top-0 right-0 bg-[#00b8c4] text-black text-[10px] font-bold px-2 py-0.5 rounded-bl-lg">Fokus Kita</div>
+                <div className="absolute top-0 right-0 bg-[#00b8c4] text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg">Fokus Kita</div>
                 <h4 className="font-bold text-[#00f5ff] mb-2 flex items-center gap-2">
                   <span className="bg-[#00f5ff]/20 text-[#00f5ff] w-6 h-6 rounded-full flex items-center justify-center text-sm shrink-0">C</span>
                   Contraction (Peleburan Lisan)
@@ -1645,7 +1645,7 @@ export default function ContractionPage() {
                   className={`flex flex-col gap-4 p-4 rounded-xl border transition-all duration-300 ${
                     isActive 
                       ? 'border-[#00f5ff]/40 bg-[#00f5ff]/10 shadow-[0_0_15px_rgba(0,245,255,0.15)]' 
-                      : 'border-white/10 bg-[#1a1a24]/80 hover:bg-[#1a1a24] hover:border-white/20'
+                      : 'border-white/10 bg-white/80 hover:bg-white hover:border-white/20'
                   }`}
                 >
                   {/* Before */}

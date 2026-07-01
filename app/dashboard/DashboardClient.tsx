@@ -190,11 +190,11 @@ export default function DashboardClient() {
 
   const subscriptionPrompt = showSubscriptionPrompt ? (
           <div
-            className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+122px)] right-4 z-[1400] w-[min(calc(100vw-2rem),360px)] rounded-xl border border-cyan-400/35 bg-slate-950/95 p-4 text-slate-100 shadow-[0_0_30px_rgba(34,211,238,0.24)] backdrop-blur-xl md:bottom-28 md:right-8"
+            className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+122px)] right-4 z-[1400] w-[min(calc(100vw-2rem),360px)] rounded-xl border border-cyan-400/35 bg-white/95 p-4 text-white shadow-[0_0_30px_rgba(34,211,238,0.24)] backdrop-blur-xl md:bottom-28 md:right-8"
             role="tooltip"
             aria-live="polite"
           >
-            <div className="absolute -bottom-2 right-12 h-4 w-4 rotate-45 border-b border-r border-cyan-400/35 bg-slate-950/95" />
+            <div className="absolute -bottom-2 right-12 h-4 w-4 rotate-45 border-b border-r border-cyan-400/35 bg-white/95" />
             <div className="relative space-y-2">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-300">
@@ -203,7 +203,7 @@ export default function DashboardClient() {
                 <button
                   type="button"
                   onClick={() => setShowSubscriptionPrompt(false)}
-                  className="-mt-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-white/10 hover:text-white"
+                  className="-mt-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-white hover:bg-white/10 hover:text-white"
                   aria-label="Tutup tooltip langganan"
                 >
                   x
@@ -212,7 +212,7 @@ export default function DashboardClient() {
               <p className="text-sm font-semibold text-white">
                 Aktifkan langganan untuk membuka Start Journey.
               </p>
-              <p className="text-xs leading-relaxed text-slate-300">
+              <p className="text-xs leading-relaxed text-white">
                 Klik WhatsApp untuk menghubungi admin dan meminta aktivasi akun.
               </p>
               <div className="flex justify-end pt-2">
@@ -222,7 +222,7 @@ export default function DashboardClient() {
                     setShowSubscriptionPrompt(false)
                     openSubscriptionWhatsApp()
                   }}
-                  className="rounded-lg bg-cyan-400 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-300"
+                  className="rounded-lg bg-cyan-400 px-4 py-2 text-xs font-bold text-white hover:bg-cyan-300"
                 >
                   WhatsApp Admin
                 </button>

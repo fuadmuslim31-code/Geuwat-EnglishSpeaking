@@ -4,13 +4,13 @@
 
 .pronunciation-layout {
   @apply relative w-full min-h-screen overflow-x-hidden overflow-y-visible text-white;
-  background: #000000 !important;
+  background: #ffffff !important;
   @apply selection:bg-fuchsia-500 selection:text-white;
 }
 
 .pronunciation-layout.pronunciation-theme {
-  --pronun-page-bg: #000000;
-  background: #000000 !important;
+  --pronun-page-bg: #ffffff;
+  background: #ffffff !important;
 }
 
 .pronunciation-layout.pronunciation-theme ::selection {

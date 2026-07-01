@@ -9,7 +9,7 @@
     radial-gradient(46% 40% at 86% 10%, rgba(147, 51, 234, 0.24), transparent 72%),
     radial-gradient(44% 38% at 12% 88%, rgba(79, 70, 229, 0.2), transparent 74%),
     radial-gradient(34% 30% at 48% 46%, rgba(14, 165, 233, 0.1), transparent 70%),
-    linear-gradient(180deg, #060914 0%, #050812 42%, #04060f 100%);
+    linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #ffffff 100%);
 }
 
 .login-background-layer::before {
@@ -51,7 +51,7 @@
       radial-gradient(44% 36% at 84% 12%, rgba(147, 51, 234, 0.2), transparent 72%),
       radial-gradient(42% 36% at 14% 86%, rgba(79, 70, 229, 0.16), transparent 74%),
       radial-gradient(30% 26% at 48% 46%, rgba(14, 165, 233, 0.08), transparent 70%),
-      linear-gradient(180deg, #060812 0%, #050710 45%, #04060e 100%);
+      linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #ffffff 100%);
   }
 
   .login-background-layer::before {

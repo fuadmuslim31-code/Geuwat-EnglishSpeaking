@@ -135,15 +135,15 @@ describe('Bug Condition Exploration: Vocabulary Card Border Visibility', () => {
       expect(opacity).toBeGreaterThanOrEqual(0.75);
     });
 
-    test('vocab-color-card black theme border opacity should be ≥ 0.75 (currently 0.55)', () => {
+    test('vocab-color-card white theme border opacity should be ≥ 0.75 (currently 0.55)', () => {
       const opacity = extractCssVariableOpacity(
         vocabularyColorCss,
-        '.vocab-color-card--black',
+        '.vocab-color-card--white',
         '--card-border'
       );
       
       // Document the counterexample
-      console.log(`\n[COUNTEREXAMPLE] vocab-color-card black theme border opacity: ${opacity}`);
+      console.log(`\n[COUNTEREXAMPLE] vocab-color-card white theme border opacity: ${opacity}`);
       console.log(`Expected: ≥ 0.75, Actual: ${opacity}`);
       
       // This assertion will FAIL on unfixed code (opacity is 0.55)
@@ -161,7 +161,7 @@ describe('Bug Condition Exploration: Vocabulary Card Border Visibility', () => {
         '.vocab-color-card--blue',
         '.vocab-color-card--green',
         '.vocab-color-card--yellow',
-        '.vocab-color-card--black',
+        '.vocab-color-card--white',
         '.vocab-color-card--white',
         '.vocab-color-card--brown',
         '.vocab-color-card--gray',

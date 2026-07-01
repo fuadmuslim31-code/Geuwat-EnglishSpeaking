@@ -99,7 +99,7 @@ export const GestureTrackerWrapper = ({
           className={`rounded-lg px-4 py-2 font-semibold text-white transition-colors ${
             isActive
               ? 'bg-cyan-500 hover:bg-cyan-600'
-              : 'bg-slate-400 hover:bg-slate-500'
+              : 'bg-white hover:bg-white'
           }`}
         >
           {isActive ? 'Gesture ON' : 'Gesture OFF'}

@@ -27,7 +27,7 @@ export const SymbolVideoSection: React.FC<SymbolVideoSectionProps> = ({
   return (
     <div data-video-section className="w-full max-w-4xl mx-auto mt-6">
       <div
-        className="symbol-detail-collapsible-panel bg-black/90 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]"
+        className="symbol-detail-collapsible-panel bg-white/90 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]"
         style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
       >
         <div className="bg-white/5 px-4 py-2 flex justify-between items-center border-b border-white/40 hover:border-purple-500 transition-colors">

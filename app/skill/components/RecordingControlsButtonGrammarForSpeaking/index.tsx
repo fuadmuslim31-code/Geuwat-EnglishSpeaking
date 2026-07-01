@@ -109,7 +109,7 @@ const RecordingControlsButtonGrammarForSpeaking: React.FC<RecordingControlsButto
 
       {showControlDeck && (
         <div className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+104px)] md:bottom-10 left-1/2 transform -translate-x-1/2 z-[86] w-full max-w-lg px-3">
-          <div className="relative bg-[#050a10]/95 backdrop-blur-xl border border-cyber-cyan/40 rounded-2xl p-3 md:p-4 shadow-[0_0_50px_rgba(190,41,236,0.2)] overflow-hidden">
+          <div className="relative bg-white/95 backdrop-blur-xl border border-cyber-cyan/40 rounded-2xl p-3 md:p-4 shadow-[0_0_50px_rgba(190,41,236,0.2)] overflow-hidden">
             <button
               onClick={() => setShowControlDeck(false)}
               className="absolute top-2 right-2 z-10 w-8 h-8 bg-cyber-pink/20 border border-cyber-pink/50 rounded-full flex items-center justify-center hover:bg-cyber-pink/30 transition-colors"
@@ -151,7 +151,7 @@ const RecordingControlsButtonGrammarForSpeaking: React.FC<RecordingControlsButto
                 <button 
                   onClick={handlePlayRecording}
                   disabled={!recordedAudio}
-                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-800 disabled:text-gray-600 disabled:shadow-none disabled:bg-transparent border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan/10 hover:border-cyber-cyan hover:shadow-[0_0_15px_rgba(190,41,236,0.2)]"
+                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-white disabled:text-white disabled:shadow-none disabled:bg-transparent border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan/10 hover:border-cyber-cyan hover:shadow-[0_0_15px_rgba(190,41,236,0.2)]"
                 >
                   <Play size={18} className="ml-0.5 md:w-5 md:h-5" />
                 </button>
@@ -159,7 +159,7 @@ const RecordingControlsButtonGrammarForSpeaking: React.FC<RecordingControlsButto
                 {showHelp && (
                   <button 
                     onClick={() => setShowHelpPopup(true)}
-                    className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-800 disabled:text-gray-600 disabled:shadow-none disabled:bg-transparent border-cyber-pink/30 text-cyber-pink hover:bg-cyber-pink/10 hover:border-cyber-pink hover:shadow-[0_0_15px_rgba(255,0,255,0.2)]"
+                    className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-white disabled:text-white disabled:shadow-none disabled:bg-transparent border-cyber-pink/30 text-cyber-pink hover:bg-cyber-pink/10 hover:border-cyber-pink hover:shadow-[0_0_15px_rgba(255,0,255,0.2)]"
                   >
                     <HelpCircle size={18} className="md:w-5 md:h-5" />
                   </button>
@@ -168,7 +168,7 @@ const RecordingControlsButtonGrammarForSpeaking: React.FC<RecordingControlsButto
                 <button 
                   onClick={handleDownload}
                   disabled={!recordedAudio}
-                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-800 disabled:text-gray-600 disabled:shadow-none disabled:bg-transparent border-cyber-pink/30 text-cyber-pink hover:bg-cyber-pink/10 hover:border-cyber-pink hover:shadow-[0_0_15px_rgba(255,0,255,0.2)]"
+                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-white disabled:text-white disabled:shadow-none disabled:bg-transparent border-cyber-pink/30 text-cyber-pink hover:bg-cyber-pink/10 hover:border-cyber-pink hover:shadow-[0_0_15px_rgba(255,0,255,0.2)]"
                 >
                   <Download size={16} className="md:w-5 md:h-5" />
                 </button>
@@ -176,9 +176,9 @@ const RecordingControlsButtonGrammarForSpeaking: React.FC<RecordingControlsButto
                 <button 
                   onClick={() => setRecordedAudio(null)}
                   disabled={!recordedAudio}
-                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-800 disabled:text-gray-600 disabled:shadow-none disabled:bg-transparent border-cyber-pink/30 text-cyber-pink hover:bg-cyber-pink/10 hover:border-cyber-pink hover:shadow-[0_0_15px_rgba(255,0,255,0.2)]"
+                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl border bg-cyber-slate/50 backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-white disabled:text-white disabled:shadow-none disabled:bg-transparent border-cyber-pink/30 text-cyber-pink hover:bg-cyber-pink/10 hover:border-cyber-pink hover:shadow-[0_0_15px_rgba(255,0,255,0.2)]"
                 >
-                  <span className="text-[8px] md:text-[9px] font-mono font-bold tracking-wider opacity-70 disabled:text-gray-600">RESET</span>
+                  <span className="text-[8px] md:text-[9px] font-mono font-bold tracking-wider opacity-70 disabled:text-white">RESET</span>
                 </button>
               </div>
             </div>
@@ -195,14 +195,14 @@ const RecordingControlsButtonGrammarForSpeaking: React.FC<RecordingControlsButto
       {showHelp && showHelpPopup && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
           <div 
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-white/60 backdrop-blur-sm"
             onClick={() => setShowHelpPopup(false)}
           />
           
-          <div className="relative bg-[#0a0f1c] border border-cyber-cyan/40 rounded-2xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md max-h-[80vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(190,41,236,0.3)] mx-4 sm:mx-auto text-sm sm:text-[15px] leading-6 sm:leading-7">
+          <div className="relative bg-white border border-cyber-cyan/40 rounded-2xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md max-h-[80vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(190,41,236,0.3)] mx-4 sm:mx-auto text-sm sm:text-[15px] leading-6 sm:leading-7">
             <button
               onClick={() => setShowHelpPopup(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white hover:bg-red-500/20 p-2 rounded-lg transition-all duration-200"
+              className="absolute top-4 right-4 text-white hover:text-white hover:bg-red-500/20 p-2 rounded-lg transition-all duration-200"
               title="Tutup popup"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -215,7 +215,7 @@ const RecordingControlsButtonGrammarForSpeaking: React.FC<RecordingControlsButto
               <h3 className="text-xl font-bold text-white">Instruksi Perekaman Grammar Speaking</h3>
             </div>
             
-            <div className="space-y-3 text-gray-300">
+            <div className="space-y-3 text-white">
               <div className="flex items-start gap-3">
                 <span className="text-cyber-cyan font-bold w-5 text-right">1.</span>
                 <p className="flex-1">Klik tombol <span className="text-cyber-pink font-semibold">REC_ON</span> untuk memulai perekaman</p>

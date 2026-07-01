@@ -88,7 +88,7 @@ const getColorConfig = (color: 'cyan' | 'pink' | 'purple' | 'green') => {
       glow: 'shadow-neon-purple', 
       bg: 'bg-neon-purple',
       softBg: 'bg-purple-900/20',
-      hex: '#bc13fe'
+      hex: '#ffffff'
     };
     case 'green': return { 
       text: 'text-neon-green', 
@@ -202,24 +202,24 @@ function SkillMenuContent() {
       <div className="fixed inset-0 tech-scanline opacity-10 pointer-events-none z-0"></div>
       
       {/* Vignette */}
-      <div className="fixed inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000000_100%)] opacity-80 pointer-events-none z-0"></div>
+      <div className="fixed inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#ffffff_100%)] opacity-80 pointer-events-none z-0"></div>
 
       {/* --- HUD OVERLAY --- */}
       <div className="fixed inset-0 pointer-events-none z-50 p-4 hidden md:block">
           {/* Top Left Bracket */}
-          <div className="absolute top-8 left-8 w-16 h-16 border-t-2 border-l-2 border-gray-700 opacity-50 rounded-tl-lg"></div>
+          <div className="absolute top-8 left-8 w-16 h-16 border-t-2 border-l-2 border-white opacity-50 rounded-tl-lg"></div>
           {/* Top Right Bracket */}
-          <div className="absolute top-8 right-8 w-16 h-16 border-t-2 border-r-2 border-gray-700 opacity-50 rounded-tr-lg"></div>
+          <div className="absolute top-8 right-8 w-16 h-16 border-t-2 border-r-2 border-white opacity-50 rounded-tr-lg"></div>
           {/* Bottom Left Bracket */}
-          <div className="absolute bottom-8 left-8 w-16 h-16 border-b-2 border-l-2 border-gray-700 opacity-50 rounded-bl-lg"></div>
+          <div className="absolute bottom-8 left-8 w-16 h-16 border-b-2 border-l-2 border-white opacity-50 rounded-bl-lg"></div>
           {/* Bottom Right Bracket */}
-          <div className="absolute bottom-8 right-8 w-16 h-16 border-b-2 border-r-2 border-gray-700 opacity-50 rounded-br-lg"></div>
+          <div className="absolute bottom-8 right-8 w-16 h-16 border-b-2 border-r-2 border-white opacity-50 rounded-br-lg"></div>
           
           {/* Random Tech Decals removed */}
       </div>
 
       {/* --- HEADER --- */}
-      <header className="relative z-10 w-full p-4 md:p-6 flex justify-between items-center border-b border-gray-800/50 bg-black/20 backdrop-blur-sm">
+      <header className="relative z-10 w-full p-4 md:p-6 flex justify-between items-center border-b border-white/50 bg-white/20 backdrop-blur-sm">
         <BackButton to="/dashboard" />
         <div className="flex-1"></div>
       </header>
@@ -237,17 +237,17 @@ function SkillMenuContent() {
         
         {/* Main Title Area */}
         <div className="text-center mb-10 md:mb-16 relative">
-          <div className="inline-block border-b border-gray-800 pb-2 mb-2">
-            <span className="text-xs font-mono text-gray-500 tracking-[0.5em] uppercase">Skill Selection</span>
+          <div className="inline-block border-b border-white pb-2 mb-2">
+            <span className="text-xs font-mono text-white tracking-[0.5em] uppercase">Skill Selection</span>
           </div>
           <h1
-            className="text-3xl sm:text-4xl md:text-6xl font-black text-white font-display tracking-tight uppercase"
+            className="text-3xl sm:text-4xl md:text-6xl font-white text-white font-display tracking-tight uppercase"
             data-tour="skill-title"
           >
-            English<span className={`text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500`}>_Core</span>
+            English<span className={`text-transparent bg-clip-text bg-gradient-to-r from-white to-white`}>_Core</span>
           </h1>
           {/* Decorative lines under title */}
-          <div className="w-24 h-1 bg-gray-800 mx-auto mt-4 relative overflow-hidden">
+          <div className="w-24 h-1 bg-white mx-auto mt-4 relative overflow-hidden">
              <div className={`absolute top-0 left-0 w-full h-full ${activeConfig.color === 'cyan' ? 'bg-neon-cyan' : activeConfig.color === 'pink' ? 'bg-neon-pink' : activeConfig.color === 'green' ? 'bg-neon-green' : 'bg-neon-purple'} animate-scan`}></div>
           </div>
         </div>
@@ -262,7 +262,7 @@ function SkillMenuContent() {
               <div key={skill.type} className="relative flex flex-col items-center justify-center group z-20">
                 
                 {/* Mechanical Connection Line */}
-                <div className={`absolute -top-8 w-px h-8 bg-gradient-to-b from-transparent to-gray-700 transition-all duration-300 ${isActive ? 'bg-gradient-to-b ' + c.text : ''}`}></div>
+                <div className={`absolute -top-8 w-px h-8 bg-gradient-to-b from-transparent to-white transition-all duration-300 ${isActive ? 'bg-gradient-to-b ' + c.text : ''}`}></div>
 
                 <button
                   onClick={() => handleSkillClick(skill)}
@@ -284,13 +284,13 @@ function SkillMenuContent() {
                 >
                   {/* Rotating Outer Ring (Dashed) */}
                   <div 
-                      className={`absolute inset-0 rounded-full border border-dashed border-gray-700 opacity-60 transition-all duration-500
-                      ${isActive ? 'animate-spin-slow opacity-100 ' + c.border : 'group-hover:border-gray-500'}`}
+                      className={`absolute inset-0 rounded-full border border-dashed border-white opacity-60 transition-all duration-500
+                      ${isActive ? 'animate-spin-slow opacity-100 ' + c.border : 'group-hover:border-white'}`}
                   ></div>
 
                   {/* Counter Rotating Inner Ring */}
                   <div 
-                      className={`absolute inset-1 rounded-full border border-dotted border-gray-800 opacity-40 transition-all duration-500
+                      className={`absolute inset-1 rounded-full border border-dotted border-white opacity-40 transition-all duration-500
                       ${isActive ? 'animate-spin-reverse opacity-80 ' + c.border : ''}`}
                   ></div>
 
@@ -300,7 +300,7 @@ function SkillMenuContent() {
                       rounded-full bg-tech-panel border-2
                       flex items-center justify-center
                       transition-all duration-300
-                      ${isActive ? `scale-105 ${c.border} ${c.glow} ${c.text}` : 'border-gray-700 text-gray-600 hover:text-gray-300 hover:border-gray-500'}
+                      ${isActive ? `scale-105 ${c.border} ${c.glow} ${c.text}` : 'border-white text-white hover:text-white hover:border-white'}
                   `}>
                        {/* Core Glow */}
                        <div className={`absolute inset-0 rounded-full opacity-20 ${isActive ? c.bg : ''}`}></div>
@@ -322,7 +322,7 @@ function SkillMenuContent() {
                 </button>
 
                 {/* Label under button */}
-                <div className={`mt-2 text-[10px] tracking-[0.2em] font-mono uppercase transition-colors duration-300 ${isActive ? c.text : 'text-gray-700'}`}>
+                <div className={`mt-2 text-[10px] tracking-[0.2em] font-mono uppercase transition-colors duration-300 ${isActive ? c.text : 'text-white'}`}>
                     Sys.{skill.type}
                 </div>
 
@@ -335,7 +335,7 @@ function SkillMenuContent() {
         <div className="flex-1 w-full flex flex-col items-center relative">
              
              {/* Connection Line from buttons to content */}
-             <div className="absolute top-[-2rem] left-1/2 -translate-x-1/2 w-px h-8 bg-gray-800"></div>
+             <div className="absolute top-[-2rem] left-1/2 -translate-x-1/2 w-px h-8 bg-white"></div>
              
              {/* Content Area - Empty State */}
              <div
@@ -354,7 +354,7 @@ function SkillMenuContent() {
                <div className={`
                  relative overflow-hidden
                  clip-tech-panel
-                 bg-tech-panel border border-gray-800
+                 bg-tech-panel border border-white
                  px-10 py-6
                  transition-all duration-300
                  ${isExecuteReady ? 'skill-execute-card-glow' : ''}
@@ -380,7 +380,7 @@ function SkillMenuContent() {
                      />
                    ) : null}
 
-                   <div className={`p-3 rounded bg-black/50 border border-gray-700 ${!accessDenied && activeConfig.available ? `group-hover:${getColorConfig(activeConfig.color).border}` : ''} transition-colors`}>
+                   <div className={`p-3 rounded bg-white/50 border border-white ${!accessDenied && activeConfig.available ? `group-hover:${getColorConfig(activeConfig.color).border}` : ''} transition-colors`}>
                       {loading ? (
                         <Loader2 className={`animate-spin w-6 h-6 ${getColorConfig(activeConfig.color).text}`} />
                       ) : accessDenied ? (
@@ -388,24 +388,24 @@ function SkillMenuContent() {
                       ) : accessGranted ? (
                         <CheckCircle className={`w-6 h-6 text-green-400 animate-pulse`} />
                       ) : !activeConfig.available ? (
-                        <Lock className="w-6 h-6 text-gray-500" />
+                        <Lock className="w-6 h-6 text-white" />
                       ) : (
                         <Cpu className={`w-6 h-6 ${getColorConfig(activeConfig.color).text}`} />
                       )}
                    </div>
                    
                    <div className="flex flex-col">
-                       <span className={`text-[10px] font-mono tracking-[0.2em] uppercase ${isExecuteReady ? 'skill-status-active-glow' : 'text-gray-500'}`}>
+                       <span className={`text-[10px] font-mono tracking-[0.2em] uppercase ${isExecuteReady ? 'skill-status-active-glow' : 'text-white'}`}>
                            Status: {!activeConfig.available ? 'LOCKED' : accessGranted ? 'ACCESS GRANTED' : 'ACTIVE'}
                        </span>
-                       <span className={`text-xl font-display tracking-wide transition-colors duration-300 ${isExecuteReady ? 'skill-execute-text-glow' : ''} ${accessDenied ? 'text-red-500' : accessGranted ? 'text-green-400' : activeConfig.available ? getColorConfig(activeConfig.color).text : 'text-gray-500'}`}>
+                       <span className={`text-xl font-display tracking-wide transition-colors duration-300 ${isExecuteReady ? 'skill-execute-text-glow' : ''} ${accessDenied ? 'text-red-500' : accessGranted ? 'text-green-400' : activeConfig.available ? getColorConfig(activeConfig.color).text : 'text-white'}`}>
                            {loading ? "INITIALIZING..." : (accessDenied ? "ACCESS DENIED" : accessGranted ? "ACCESS GRANTED" : activeConfig.available ? "EXECUTE" : "UNAVAILABLE")}
                        </span>
                    </div>
 
                    {/* Corner Decorations */}
-                   <div className={`absolute top-0 right-0 w-3 h-3 border-t border-r ${accessDenied ? 'border-red-500' : accessGranted ? 'border-green-400' : activeConfig.available ? getColorConfig(activeConfig.color).border : 'border-gray-600'} opacity-50`}></div>
-                   <div className={`absolute bottom-0 left-0 w-3 h-3 border-b border-l ${accessDenied ? 'border-red-500' : accessGranted ? 'border-green-400' : activeConfig.available ? getColorConfig(activeConfig.color).border : 'border-gray-600'} opacity-50`}></div>
+                   <div className={`absolute top-0 right-0 w-3 h-3 border-t border-r ${accessDenied ? 'border-red-500' : accessGranted ? 'border-green-400' : activeConfig.available ? getColorConfig(activeConfig.color).border : 'border-white'} opacity-50`}></div>
+                   <div className={`absolute bottom-0 left-0 w-3 h-3 border-b border-l ${accessDenied ? 'border-red-500' : accessGranted ? 'border-green-400' : activeConfig.available ? getColorConfig(activeConfig.color).border : 'border-white'} opacity-50`}></div>
                </div>
              </div>
 

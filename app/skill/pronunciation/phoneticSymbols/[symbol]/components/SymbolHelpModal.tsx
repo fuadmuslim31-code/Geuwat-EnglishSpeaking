@@ -15,14 +15,14 @@ export const SymbolHelpModal: React.FC<SymbolHelpModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-white/60 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      <div className="relative bg-[#0a0f1c] border border-cyber-cyan/40 rounded-2xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md max-h-[80vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(190,41,236,0.3)] mx-4 sm:mx-auto">
+      <div className="relative bg-white border border-cyber-cyan/40 rounded-2xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md max-h-[80vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(190,41,236,0.3)] mx-4 sm:mx-auto">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white hover:bg-red-500/20 p-2 rounded-lg transition-all duration-200"
+          className="absolute top-4 right-4 text-white hover:text-white hover:bg-red-500/20 p-2 rounded-lg transition-all duration-200"
           title="Tutup popup"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -35,7 +35,7 @@ export const SymbolHelpModal: React.FC<SymbolHelpModalProps> = ({
           <h3 className="text-xl font-bold text-white">Instruksi Perekaman</h3>
         </div>
 
-        <div className="space-y-3 text-gray-300">
+        <div className="space-y-3 text-white">
           <div className="flex items-start">
             <span className="text-cyber-cyan font-bold mr-3">1.</span>
             <p>Klik tombol <span className="text-cyber-pink font-semibold">REC_ON</span> untuk memulai perekaman</p>
@@ -74,7 +74,7 @@ export const SymbolHelpModal: React.FC<SymbolHelpModalProps> = ({
             <p className="text-sm text-cyber-cyan">
               <strong>Gunakan prompt berikut:</strong>
             </p>
-            <div className="mt-2 p-2 bg-black/30 rounded text-xs text-gray-300 font-mono max-h-32 overflow-y-auto relative">
+            <div className="mt-2 p-2 bg-white/30 rounded text-xs text-white font-mono max-h-32 overflow-y-auto relative">
               &quot;Saya telah mengunggah rekaman audio. Saya ingin Anda bertindak sebagai penilai aksen bahasa Inggris profesional.
               1. Transkripsikan semua kata yang saya ucapkan dalam rekaman ini.
               2. Analisis setiap kata tersebut dengan fokus pada American Accent (General American). Nilai dan beri umpan balik pada pengucapan vokal dan konsonan.

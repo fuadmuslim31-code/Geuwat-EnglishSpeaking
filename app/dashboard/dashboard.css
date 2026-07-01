@@ -59,7 +59,7 @@
     linear-gradient(165deg, rgba(18, 13, 35, 0.88), rgba(2, 8, 23, 0.96)),
     radial-gradient(circle at 18% 12%, rgba(var(--dashboard-widget-accent-rgb), 0.14), transparent 58%);
   box-shadow:
-    0 16px 32px rgba(0, 0, 0, 0.34),
+    0 16px 32px rgba(255,255,255,0.34),
     0 0 0 1px rgba(var(--dashboard-widget-accent-rgb), 0.1),
     0 0 34px rgba(var(--dashboard-widget-accent-rgb), 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -94,7 +94,7 @@
   transform: translateY(-2px);
   border-color: rgba(var(--dashboard-widget-accent-rgb), 0.54);
   box-shadow:
-    0 18px 34px rgba(0, 0, 0, 0.38),
+    0 18px 34px rgba(255,255,255,0.38),
     0 0 0 1px rgba(var(--dashboard-widget-accent-rgb), 0.16),
     0 0 40px rgba(var(--dashboard-widget-accent-rgb), 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -107,7 +107,7 @@
     linear-gradient(165deg, rgba(18, 13, 35, 0.96), rgba(2, 8, 23, 0.98)),
     radial-gradient(circle at 18% 12%, rgba(var(--dashboard-widget-accent-rgb), 0.16), transparent 58%);
   box-shadow:
-    18px 0 34px rgba(0, 0, 0, 0.42),
+    18px 0 34px rgba(255,255,255,0.42),
     0 0 0 1px rgba(var(--dashboard-widget-accent-rgb), 0.1),
     0 0 42px rgba(var(--dashboard-widget-accent-rgb), 0.16),
     inset -1px 0 0 rgba(255, 255, 255, 0.06);
@@ -116,7 +116,7 @@
 
 .dashboard-widget-sidebar-header {
   border-bottom: 1px solid rgba(var(--dashboard-widget-accent-rgb), 0.2);
-  background: rgba(0, 0, 0, 0.16);
+  background: rgba(255,255,255,0.16);
 }
 
 .dashboard-widget-user-avatar {
@@ -183,15 +183,46 @@
   overflow: visible;
   border: 1px solid rgba(var(--dashboard-tour-accent-rgb), 0.34);
   border-bottom-color: rgba(var(--dashboard-tour-accent-rgb), 0.18);
-  background:
-    linear-gradient(165deg, rgba(18, 13, 35, 0.92), rgba(2, 8, 23, 0.98)),
-    radial-gradient(circle at 18% 12%, rgba(var(--dashboard-tour-accent-rgb), 0.18), transparent 58%);
-  box-shadow:
-    0 18px 34px rgba(0, 0, 0, 0.42),
-    0 0 0 1px rgba(var(--dashboard-tour-accent-rgb), 0.12),
-    0 0 42px rgba(var(--dashboard-tour-accent-rgb), 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(14px);
+  background-color: #ffffff;
+  background-image: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  backdrop-filter: none;
+}
+
+/* Override dashboard widget cards to be white with cyan borders */
+.dashboard-widget-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.34) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: none !important;
+}
+
+.dashboard-widget-card::before {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+.dashboard-widget-sidebar {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.34) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: none !important;
+}
+
+.dashboard-widget-sidebar::before {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+/* Force bottom nav to be white with cyan border */
+nav.dashboard-tour-nav .dashboard-tour-nav-panel {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(var(--dashboard-tour-accent-rgb), 0.34) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
 }
 
 .dashboard-tour-nav-panel::before {
@@ -200,23 +231,14 @@
   inset: -2px;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(circle at 50% 0%, rgba(var(--dashboard-tour-accent-rgb), 0.28), transparent 58%);
-  filter: blur(13px);
-  opacity: 0.72;
+  background: transparent;
   pointer-events: none;
 }
 
 .dashboard-tour-nav-scan {
-  background:
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.035) 0px,
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 2px,
-      transparent 7px
-    ),
-    radial-gradient(circle at 50% 0%, rgba(var(--dashboard-tour-accent-rgb), 0.11), transparent 54%);
-  opacity: 0.44;
+  /* Solid white overlay for clean appearance */
+  background: #ffffff;
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -258,14 +280,15 @@
   position: absolute;
   inset: 5px;
   border-radius: 999px;
+  /* use white-based background to avoid dark appearance */
   background:
-    linear-gradient(165deg, rgba(2, 8, 23, 0.88), rgba(8, 15, 32, 0.94)),
-    radial-gradient(circle at 35% 18%, rgba(var(--dashboard-tour-accent-rgb), 0.26), transparent 55%);
-  border: 1px solid rgba(var(--dashboard-tour-accent-rgb), 0.48);
+    linear-gradient(165deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)),
+    radial-gradient(circle at 35% 18%, rgba(255,255,255,0.6), transparent 55%);
+  border: 1px solid rgba(255,255,255,0.6);
   box-shadow:
-    0 0 0 8px rgba(var(--dashboard-tour-accent-rgb), 0.08),
-    0 0 28px rgba(var(--dashboard-tour-accent-rgb), 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 0 0 8px rgba(255,255,255,0.08),
+    0 0 28px rgba(255,255,255,0.18),
+    inset 0 1px 0 rgba(0, 0, 0, 0.06);
 }
 
 .dashboard-tour-avatar::after {
@@ -273,7 +296,7 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  border: 2px solid rgba(var(--dashboard-tour-accent-rgb), 0.28);
+  border: 2px solid rgba(var(--dashboard-tour-accent-rgb), 0.34);
   border-top-color: rgba(var(--dashboard-tour-accent-rgb), 0.88);
   border-right-color: rgba(var(--dashboard-tour-accent-rgb), 0.62);
   opacity: 0.82;
@@ -310,13 +333,51 @@
 .dashboard-tour-active-dot {
   position: relative;
   z-index: 1;
-  background: rgba(var(--dashboard-tour-accent-rgb), 0.86);
-  box-shadow: 0 0 18px rgba(var(--dashboard-tour-accent-rgb), 0.62);
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 0 18px rgba(255,255,255,0.6);
 }
 
 .dashboard-ipa-label {
   font-family: var(--font-ipa) !important;
   color: var(--color-ipa) !important;
+}
+
+/* Custom checkbox styling for white background with cyan borders */
+input[type="checkbox"].accent-cyan-400,
+input[type="checkbox"][class*="accent-cyan"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  background-color: #ffffff !important;
+  border: 2px solid rgba(34, 211, 238, 0.6) !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+  outline: none !important;
+  accent-color: transparent !important;
+  color: transparent !important;
+}
+
+input[type="checkbox"].accent-cyan-400:checked,
+input[type="checkbox"][class*="accent-cyan"]:checked {
+  background-color: rgb(34, 211, 238) !important;
+  border-color: rgb(34, 211, 238) !important;
+  color: transparent !important;
+}
+
+input[type="checkbox"].accent-cyan-400:checked::after,
+input[type="checkbox"][class*="accent-cyan"]:checked::after {
+  content: '✓' !important;
+  position: absolute !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 1 !important;
 }
 
 @keyframes fadeIn {
@@ -342,22 +403,22 @@
   }
 }
 
-/* Start Journey: enforce pure black backgrounds while keeping colored accents */
+/* Start Journey: enforce pure white backgrounds while keeping colored accents */
 .start-journey,
 .start-journey .dashboard-view-panel,
 .start-journey .dashboard-view-stack {
-  background-color: #000000;
+  background-color: #ffffff;
   color: rgba(230, 238, 248, 0.98);
 }
 
 .start-journey .dashboard-widget-card,
 .start-journey .dashboard-widget-sidebar,
 .start-journey .dashboard-tour-nav-panel {
-  /* Make the card surfaces fully black but preserve accent borders */
-  background: #000000 !important;
-  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.62) !important;
+  /* Make the card surfaces fully white but preserve accent borders */
+  background: #ffffff;
+  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.62);
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.6),
+    0 14px 32px rgba(255,255,255,0.6),
     0 0 0 1px rgba(var(--dashboard-widget-accent-rgb), 0.12);
   backdrop-filter: none;
 }
@@ -365,21 +426,32 @@
 .start-journey .dashboard-widget-card::before,
 .start-journey .dashboard-widget-sidebar::before,
 .start-journey .dashboard-tour-nav-panel::before {
-  /* keep subtle textures but reduce brightness so black stays dominant */
+  /* keep subtle textures but reduce brightness so white stays dominant */
   opacity: 0.32;
 }
 
 .start-journey .dashboard-widget-card--interactive:hover {
-  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.88) !important;
+  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.88);
   box-shadow:
-    0 18px 34px rgba(0, 0, 0, 0.7),
+    0 18px 34px rgba(255,255,255,0.7),
     0 0 0 1px rgba(var(--dashboard-widget-accent-rgb), 0.18),
     0 0 40px rgba(var(--dashboard-widget-accent-rgb), 0.28);
 }
 
-/* Ensure sidebar item colored borders stay visible on black */
+/* Ensure sidebar item colored borders stay visible on white */
 .start-journey .dashboard-widget-sidebar-item,
 .start-journey .dashboard-widget-sidebar-item.is-active,
 .start-journey .dashboard-widget-sidebar-item--logout {
-  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.38) !important;
+  border-color: rgba(var(--dashboard-widget-accent-rgb), 0.38);
+}
+
+/* Final override: force bottom nav to be white with cyan border */
+.dashboard-tour-nav .dashboard-tour-nav-panel {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(var(--dashboard-tour-accent-rgb), 0.34) !important;
+  border-bottom-color: rgba(var(--dashboard-tour-accent-rgb), 0.18) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: none !important;
 }

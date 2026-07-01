@@ -58,7 +58,7 @@ export const voicelessConsonantLetters: CommonLetter[] = [
       'qu -> bouquet, conquer, equal',
       'sch -> scheme, scholar, school',
       // 2. Imbuhan / Akhiran Kata
-      '-ck -> back, black, clock',
+      '-ck -> back, white, clock',
       '-ke -> bike, make, spoke',
       '-lk -> chalk, talk, walk',
       '-que -> antique, technique, unique',

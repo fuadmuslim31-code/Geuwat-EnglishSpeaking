@@ -41,3 +41,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --page-border: rgba(255, 255, 255, 0.1);
+}
+
+html {
+  background-color: var(--page-bg);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  color: #0f172a;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  border: 1px solid var(--page-border);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+main,
+[role='main'],
+.app-shell,
+.page-shell {
+  background-color: var(--page-bg);
+}
+
+/* Force white-based text utilities to black for the new light background theme */
+[class*="text-white"],
+[class*="text-slate-50"],
+[class*="text-gray-50"],
+[class*="text-zinc-50"],
+[class*="text-neutral-50"],
+[class*="text-stone-50"] {
+  color: #111827 !important;
+}

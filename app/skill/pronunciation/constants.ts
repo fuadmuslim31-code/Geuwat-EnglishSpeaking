@@ -59,7 +59,7 @@ export const TOPICS: Topic[] = [
     description:
       "Kuasai pola American /t/: Flap T ditulis /\u027E/ dan terdengar seperti 'd' lembut (butter), bukan /r/. Glottal stop ditulis /\u0294/ saat aliran udara dihentikan sejenak, sering muncul di speech casual (button).",
     icon: '/t/',
-    color: 'from-[#002868] to-[#0b4aa6]',
+    color: 'from-white to-white',
     bgImage: 'https://picsum.photos/id/50/1920/1080',
   },
   {
@@ -89,7 +89,7 @@ export const TOPICS: Topic[] = [
     description:
       'Latih pronunciation lewat membaca teks pendek dengan fokus pada rhythm, stress, dan clarity.',
     icon: 'TXT',
-    color: 'from-slate-500 to-gray-400',
+    color: 'from-white to-white',
     bgImage: 'https://picsum.photos/id/70/1920/1080',
   },
   {
@@ -99,7 +99,7 @@ export const TOPICS: Topic[] = [
     description:
       'Bacaan pendek untuk melatih flow, clarity, dan konsistensi bunyi saat membaca paragraf utuh.',
     icon: 'READ',
-    color: 'from-[#1E293B] to-slate-700',
+    color: 'from-white to-white',
     bgImage: 'https://picsum.photos/id/80/1920/1080',
   },
   {

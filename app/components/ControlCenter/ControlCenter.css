@@ -73,38 +73,38 @@ body.is-camera-full-page button[data-control-center-playstop="true"] {
 }
 
 /* IpaVisibilityToggle transparency */
-body.is-camera-full-page input[type="checkbox"].peer:not(:checked) + span.bg-\[\#1a1f24\] {
+body.is-camera-full-page input[type="checkbox"].peer:not(:checked) + span.bg-\[\#ffffff\] {
   background: transparent !important;
 }
 
 /* MediaPipeProvider control panel transparency */
-body.is-camera-full-page [data-hand-gesture-root] > div > div.bg-\[\#101314\] {
+body.is-camera-full-page [data-hand-gesture-root] > div > div.bg-\[\#ffffff\] {
   background: transparent !important;
 }
 
-body.is-camera-full-page [data-hand-gesture-root] > div > div.bg-\[\#101314\]\/30 {
+body.is-camera-full-page [data-hand-gesture-root] > div > div.bg-\[\#ffffff\]\/30 {
   background: transparent !important;
 }
 
 /* MediaPipeProvider settings modal transparency */
-body.is-camera-full-page [data-hand-gesture-root] .bg-black\/85 {
+body.is-camera-full-page [data-hand-gesture-root] .bg-white\/85 {
   background: transparent !important;
 }
 
-body.is-camera-full-page [data-hand-gesture-root] .bg-black\/30 {
+body.is-camera-full-page [data-hand-gesture-root] .bg-white\/30 {
   background: transparent !important;
 }
 
 /* MediaPipeProvider guide modal transparency */
-body.is-camera-full-page [data-hand-gesture-root] .bg-\[\#070b19\]\/90 {
+body.is-camera-full-page [data-hand-gesture-root] .bg-\[\#ffffff\]\/90 {
   background: transparent !important;
 }
 
-body.is-camera-full-page [data-hand-gesture-root] .bg-\[\#070b19\]\/40 {
+body.is-camera-full-page [data-hand-gesture-root] .bg-\[\#ffffff\]\/40 {
   background: transparent !important;
 }
 
 /* GlobalSfxButton transparency */
-body.is-camera-full-page button.bg-\[\#1a1f24\] {
+body.is-camera-full-page button.bg-\[\#ffffff\] {
   background: transparent !important;
 }

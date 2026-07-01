@@ -8,10 +8,10 @@
 .futuristic-portal-container,
 .symbol-detail-container {
   /* Cyber Theme Colors */
-  --dark-bg: #000000;
-  --dark-secondary: #1a1a1a;
-  --dark-tertiary: #2a2a2a;
-  --neon-purple: #9333ea;
+  --dark-bg: #ffffff;
+  --dark-secondary: #ffffff;
+  --dark-tertiary: #ffffff;
+  --neon-purple: #ffffff;
   --neon-violet: #d946ef;
   --accent-magenta: #ec4899;
   --cyber-cyan: #06b6d4;

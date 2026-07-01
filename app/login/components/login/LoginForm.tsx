@@ -88,8 +88,8 @@ export const LoginForm = () => {
         />
 
         <div className="space-y-6">
-          <div className="rounded-3xl border border-slate-700/70 bg-slate-950/70 px-6 py-6 text-center shadow-[0_0_30px_rgba(15,23,42,0.35)]">
-            <p className="text-sm leading-6 text-slate-300">
+          <div className="rounded-3xl border border-white/70 bg-white/70 px-6 py-6 text-center shadow-[0_0_30px_rgba(15,23,42,0.35)]">
+            <p className="text-sm leading-6 text-white">
               Masuk menggunakan akun Google Anda. Setelah berhasil, Anda akan diarahkan ke dashboard.
             </p>
           </div>
@@ -99,7 +99,7 @@ export const LoginForm = () => {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isGoogleLoading}
-              className="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/90 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 disabled:cursor-wait disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 disabled:cursor-wait disabled:opacity-60"
             >
               {isGoogleLoading ? (
                 <span className="flex items-center gap-2">

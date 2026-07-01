@@ -3,7 +3,7 @@
     radial-gradient(circle at 12% 8%, rgba(57, 255, 20, 0.2), transparent 36%),
     radial-gradient(circle at 84% 7%, rgba(0, 204, 102, 0.18), transparent 34%),
     radial-gradient(circle at 48% 100%, rgba(24, 95, 53, 0.26), transparent 56%),
-    #06110b;
+    #ffffff;
 }
 
 .vocab-color-card {
@@ -28,7 +28,7 @@
 
 .vocab-color-card .vocab-word {
   color: var(--word-color);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 2px rgba(255,255,255,0.45);
 }
 
 .vocab-color-card .vocab-ipa {
@@ -85,19 +85,19 @@
   --card-top: rgba(251, 231, 124, 0.96);
   --card-bottom: rgba(207, 170, 57, 0.95);
   --card-border: rgba(255, 240, 162, 0.95);
-  --word-color: #2c2607;
-  --ipa-color: #342d12;
-  --meaning-color: #312c12;
-  --text-color: #373423;
+  --word-color: #ffffff;
+  --ipa-color: #ffffff;
+  --meaning-color: #ffffff;
+  --text-color: #ffffff;
   --chip-border: rgba(131, 109, 28, 0.6);
   --chip-bg: rgba(255, 255, 255, 0.36);
-  --chip-text: #2b250b;
+  --chip-text: #ffffff;
   --btn-border: rgba(123, 96, 16, 0.66);
   --btn-bg: rgba(255, 255, 255, 0.5);
-  --btn-text: #342a08;
+  --btn-text: #ffffff;
 }
 
-.vocab-color-card--black {
+.vocab-color-card--white {
   --card-top: rgba(30, 33, 40, 0.97);
   --card-bottom: rgba(6, 8, 13, 0.98);
   --card-border: rgba(170, 180, 201, 0.55);
@@ -107,16 +107,16 @@
   --card-top: rgba(244, 251, 255, 0.97);
   --card-bottom: rgba(205, 225, 239, 0.96);
   --card-border: rgba(196, 224, 244, 0.94);
-  --word-color: #10263b;
-  --ipa-color: #18344f;
-  --meaning-color: #13314d;
-  --text-color: #193b58;
+  --word-color: #ffffff;
+  --ipa-color: #ffffff;
+  --meaning-color: #ffffff;
+  --text-color: #ffffff;
   --chip-border: rgba(89, 133, 166, 0.58);
   --chip-bg: rgba(255, 255, 255, 0.58);
-  --chip-text: #143350;
+  --chip-text: #ffffff;
   --btn-border: rgba(88, 131, 161, 0.72);
   --btn-bg: rgba(255, 255, 255, 0.7);
-  --btn-text: #14324c;
+  --btn-text: #ffffff;
 }
 
 .vocab-color-card--brown {
@@ -153,32 +153,32 @@
   --card-top: rgba(227, 188, 58, 0.95);
   --card-bottom: rgba(156, 122, 22, 0.95);
   --card-border: rgba(255, 230, 152, 0.9);
-  --word-color: #2d2304;
-  --ipa-color: #3a300f;
-  --meaning-color: #382e0f;
-  --text-color: #3f3517;
+  --word-color: #ffffff;
+  --ipa-color: #ffffff;
+  --meaning-color: #ffffff;
+  --text-color: #ffffff;
   --chip-border: rgba(134, 101, 17, 0.56);
   --chip-bg: rgba(255, 255, 255, 0.35);
-  --chip-text: #322605;
+  --chip-text: #ffffff;
   --btn-border: rgba(123, 92, 12, 0.7);
   --btn-bg: rgba(255, 255, 255, 0.5);
-  --btn-text: #362806;
+  --btn-text: #ffffff;
 }
 
 .vocab-color-card--silver {
   --card-top: rgba(214, 224, 232, 0.96);
   --card-bottom: rgba(162, 179, 194, 0.95);
   --card-border: rgba(231, 241, 255, 0.9);
-  --word-color: #13283f;
-  --ipa-color: #1e3955;
-  --meaning-color: #1a3552;
-  --text-color: #214064;
+  --word-color: #ffffff;
+  --ipa-color: #ffffff;
+  --meaning-color: #ffffff;
+  --text-color: #ffffff;
   --chip-border: rgba(95, 128, 154, 0.62);
   --chip-bg: rgba(255, 255, 255, 0.55);
-  --chip-text: #193650;
+  --chip-text: #ffffff;
   --btn-border: rgba(96, 128, 156, 0.72);
   --btn-bg: rgba(255, 255, 255, 0.68);
-  --btn-text: #1a3550;
+  --btn-text: #ffffff;
 }
 
 .vocab-color-card--navy {
@@ -191,16 +191,16 @@
   --card-top: rgba(231, 213, 176, 0.96);
   --card-bottom: rgba(187, 166, 128, 0.95);
   --card-border: rgba(249, 235, 205, 0.92);
-  --word-color: #2a220f;
-  --ipa-color: #392f18;
-  --meaning-color: #372d17;
-  --text-color: #413721;
+  --word-color: #ffffff;
+  --ipa-color: #ffffff;
+  --meaning-color: #ffffff;
+  --text-color: #ffffff;
   --chip-border: rgba(124, 100, 51, 0.58);
   --chip-bg: rgba(255, 255, 255, 0.38);
-  --chip-text: #312712;
+  --chip-text: #ffffff;
   --btn-border: rgba(118, 94, 45, 0.68);
   --btn-bg: rgba(255, 255, 255, 0.52);
-  --btn-text: #302511;
+  --btn-text: #ffffff;
 }
 
 .vocab-color-card--maroon {
@@ -225,16 +225,16 @@
   --card-top: rgba(255, 248, 214, 0.96);
   --card-bottom: rgba(230, 212, 163, 0.95);
   --card-border: rgba(255, 244, 192, 0.92);
-  --word-color: #2e240c;
-  --ipa-color: #3c3115;
-  --meaning-color: #3a2f14;
-  --text-color: #463a1b;
+  --word-color: #ffffff;
+  --ipa-color: #ffffff;
+  --meaning-color: #ffffff;
+  --text-color: #ffffff;
   --chip-border: rgba(134, 108, 42, 0.58);
   --chip-bg: rgba(255, 255, 255, 0.42);
-  --chip-text: #33280e;
+  --chip-text: #ffffff;
   --btn-border: rgba(122, 96, 30, 0.68);
   --btn-bg: rgba(255, 255, 255, 0.56);
-  --btn-text: #35290e;
+  --btn-text: #ffffff;
 }
 
 .vocab-color-card--olive {

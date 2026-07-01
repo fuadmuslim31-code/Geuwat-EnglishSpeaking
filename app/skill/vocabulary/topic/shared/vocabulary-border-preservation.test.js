@@ -178,8 +178,8 @@ describe('Preservation Property Tests: Vocabulary Card Border Visibility', () =>
       expect(rgba.b).toBe(255);
     });
 
-    test('vocab-color-card black theme border RGB values should remain (170, 180, 201)', () => {
-      const borderColor = extractCSSVariable(vocabularyColorCss, '.vocab-color-card--black', '--card-border');
+    test('vocab-color-card white theme border RGB values should remain (170, 180, 201)', () => {
+      const borderColor = extractCSSVariable(vocabularyColorCss, '.vocab-color-card--white', '--card-border');
       expect(borderColor).not.toBeNull();
       
       const rgba = extractRGBA(borderColor);
@@ -401,7 +401,7 @@ describe('Preservation Property Tests: Vocabulary Card Border Visibility', () =>
         { selector: '.vocab-color-card--blue', expectedRGB: { r: 156, g: 199, b: 255 } },
         { selector: '.vocab-color-card--green', expectedRGB: { r: 156, g: 255, b: 190 } },
         { selector: '.vocab-color-card--yellow', expectedRGB: { r: 255, g: 240, b: 162 } },
-        { selector: '.vocab-color-card--black', expectedRGB: { r: 170, g: 180, b: 201 } },
+        { selector: '.vocab-color-card--white', expectedRGB: { r: 170, g: 180, b: 201 } },
         { selector: '.vocab-color-card--white', expectedRGB: { r: 196, g: 224, b: 244 } },
         { selector: '.vocab-color-card--brown', expectedRGB: { r: 236, g: 192, b: 160 } },
         { selector: '.vocab-color-card--gray', expectedRGB: { r: 209, g: 220, b: 235 } },

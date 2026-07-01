@@ -437,7 +437,7 @@ const SymbolDetailPage: React.FC = () => {
         {/* Practice Section */}
         <div className="w-full max-w-4xl mx-auto mt-6">
           <div 
-            className="symbol-detail-collapsible-panel bg-black/85 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(168,85,247,0.15)] hover:shadow-[0_0_24px_rgba(168,85,247,0.25)]"
+            className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(168,85,247,0.15)] hover:shadow-[0_0_24px_rgba(168,85,247,0.25)]"
             style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
           >
             <button
@@ -459,7 +459,7 @@ const SymbolDetailPage: React.FC = () => {
               </span>
             </button>
             {isPracticeOpen && (
-              <div className="p-3 md:p-5 text-[11px] md:text-sm text-gray-200 leading-relaxed">
+              <div className="p-3 md:p-5 text-[11px] md:text-sm text-white leading-relaxed">
                 <p>
                   <strong>Mission:</strong>
                   <br />
@@ -492,7 +492,7 @@ const SymbolDetailPage: React.FC = () => {
         {/* Symbol Navigation Grid (Separate Section, below video) */}
         {symbolNavGroups.length > 0 && (
           <div className="w-full max-w-4xl mx-auto mt-6">
-            <div className="relative border border-white/60 hover:border-purple-500 transition-colors rounded-lg bg-black/40 p-3 md:p-4">
+            <div className="relative border border-white/60 hover:border-purple-500 transition-colors rounded-lg bg-white/40 p-3 md:p-4">
               <div className="mb-2.5 flex flex-col items-center justify-center gap-1 text-center pt-4">
                 <h4 className="font-mono text-[10px] md:text-xs tracking-wider text-white uppercase">
                   {getBaseGroup(symbolData.category)?.toUpperCase()} Symbols
@@ -520,7 +520,7 @@ const SymbolDetailPage: React.FC = () => {
                             className={`h-10 md:h-11 min-w-[42px] px-3 rounded-lg border transition-colors text-center flex items-center justify-center font-semibold tracking-wide shadow-[0_0_10px_rgba(168,85,247,0.12)] ${
                               active
                                 ? 'border-purple-300 bg-purple-800/35 text-white cursor-default'
-                                : 'border-purple-500/35 bg-black/45 text-purple-200 hover:bg-purple-900/30 hover:border-purple-400'
+                                : 'border-purple-500/35 bg-white/45 text-purple-200 hover:bg-purple-900/30 hover:border-purple-400'
                             }`}
                             data-ipa
                           >

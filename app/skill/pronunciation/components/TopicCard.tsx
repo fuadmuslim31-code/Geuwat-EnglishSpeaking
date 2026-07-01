@@ -38,10 +38,10 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic, isActive, onClick, style }
         pronunciation-topic-card-body
         w-full h-full rounded-xl overflow-hidden relative border border-white/10
         transition-all duration-500
-        ${isActive ? 'bg-black shadow-2xl shadow-purple-900/50 scale-105' : 'bg-slate-800 grayscale'}
+        ${isActive ? 'bg-white shadow-2xl shadow-purple-900/50 scale-105' : 'bg-white grayscale'}
       `}>
         {/* Tech Grid Pattern Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-90 z-10"></div>
         <div className="absolute inset-0 opacity-20">
           <div className={`w-full h-full bg-[linear-gradient(0deg,transparent_24%,rgba(147,51,234,.1)_25%,rgba(147,51,234,.1)_26%,transparent_27%,transparent_74%,rgba(147,51,234,.1)_75%,rgba(147,51,234,.1)_76%,rgba(147,51,234,.1)_77%,transparent),linear-gradient(90deg,transparent_24%,rgba(147,51,234,.1)_25%,rgba(147,51,234,.1)_26%,transparent_27%,transparent_74%,rgba(147,51,234,.1)_75%,rgba(147,51,234,.1)_76%,rgba(147,51,234,.1)_77%,transparent)] bg-[length:30px_30px]`}></div>
         </div>
@@ -60,8 +60,8 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic, isActive, onClick, style }
           </div>
 <h3 className={`orbitron-card-title 
             font-display font-bold uppercase tracking-wider
-            ${isActive ? 'text-[10px] sm:text-sm md:text-base lg:text-lg text-white' : 'text-[10px] text-gray-400'}
-            ${isDisabled ? 'text-gray-500' : ''}
+            ${isActive ? 'text-[10px] sm:text-sm md:text-base lg:text-lg text-white' : 'text-[10px] text-white'}
+            ${isDisabled ? 'text-white' : ''}
           `}>
             {topic.title}
             {isDisabled && (
@@ -93,8 +93,8 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic, isActive, onClick, style }
         {/* Inactive Tech Elements */}
         {!isActive && (
           <>
-            <div className="absolute top-2 right-2 w-1 h-1 bg-gray-600 opacity-40"></div>
-            <div className="absolute bottom-2 left-2 w-1 h-1 bg-gray-600 opacity-40"></div>
+            <div className="absolute top-2 right-2 w-1 h-1 bg-white opacity-40"></div>
+            <div className="absolute bottom-2 left-2 w-1 h-1 bg-white opacity-40"></div>
           </>
         )}
       </div>

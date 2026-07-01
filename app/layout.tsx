@@ -51,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${notoSans.variable} ${orbitron.variable}`}>
-      <body className="font-sans antialiased bg-black text-slate-200">
+      <body className="font-sans antialiased bg-white text-slate-900">
         <AudioAccentProvider>
           <AppClientShell>{children}</AppClientShell>
         </AudioAccentProvider>

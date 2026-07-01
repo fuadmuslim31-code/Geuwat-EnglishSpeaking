@@ -339,7 +339,7 @@ When adding new styles:
 2. Define with Tailwind utilities:
    ```css
    .new-layout {
-     @apply min-h-screen bg-black text-white;
+     @apply min-h-screen bg-white text-white;
    }
    ```
 3. Add @import to `globals.css`

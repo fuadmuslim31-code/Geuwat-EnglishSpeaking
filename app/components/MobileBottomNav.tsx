@@ -187,7 +187,7 @@ export default function MobileBottomNav() {
       <button
         type="button"
         onClick={toggleNavVisibility}
-        className={`fixed left-1/2 z-[90] -translate-x-1/2 bg-[#101314]/50 backdrop-blur-md border border-b-0 border-white/10 p-2 sm:p-3 rounded-t-lg text-cyan-400 hover:text-cyan-300 transition-all duration-300 shadow-[0_-4px_10px_rgba(0,0,0,0.3)] group ${
+        className={`fixed left-1/2 z-[90] -translate-x-1/2 bg-white/50 backdrop-blur-md border border-b-0 border-white/10 p-2 sm:p-3 rounded-t-lg text-cyan-400 hover:text-cyan-300 transition-all duration-300 shadow-[0_-4px_10px_rgba(255,255,255,0.3)] group ${
           isNavVisible
             ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+110px)]'
             : 'bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]'
@@ -205,14 +205,14 @@ export default function MobileBottomNav() {
 
       {menuOpen ? (
         <div
-          className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] bg-white/70 backdrop-blur-sm"
           onClick={() => setMenuOpen(false)}
         />
       ) : null}
 
       {menuOpen ? (
         <aside
-          className="fixed inset-x-0 bottom-0 z-[95] rounded-t-2xl border-t border-white/10 bg-black/95 backdrop-blur-xl transition-all duration-300 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]"
+          className="fixed inset-x-0 bottom-0 z-[95] rounded-t-2xl border-t border-white/10 bg-white/95 backdrop-blur-xl transition-all duration-300 shadow-[0_-10px_30px_rgba(255,255,255,0.5)]"
           role="dialog"
           aria-label="Menu"
         >
@@ -221,7 +221,7 @@ export default function MobileBottomNav() {
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className={`inline-flex items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white ${
+              className={`inline-flex items-center justify-center rounded-lg text-white hover:bg-white/10 hover:text-white ${
                 isPronunciationPage ? 'h-8 w-8' : 'h-10 w-10'
               }`}
               aria-label="Close menu"
@@ -234,7 +234,7 @@ export default function MobileBottomNav() {
             <button
               type="button"
               onClick={() => goDashboardView('dashboard')}
-              className={`flex items-center text-left text-slate-200 bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
+              className={`flex items-center text-left text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
                 isPronunciationPage
                   ? 'gap-2 rounded-lg px-3 py-2 text-xs font-medium'
                   : 'gap-3 rounded-xl px-4 py-3 text-sm'
@@ -246,7 +246,7 @@ export default function MobileBottomNav() {
             <button
               type="button"
               onClick={() => goDashboardView('progress')}
-              className={`flex items-center text-left text-slate-200 bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
+              className={`flex items-center text-left text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
                 isPronunciationPage
                   ? 'gap-2 rounded-lg px-3 py-2 text-xs font-medium'
                   : 'gap-3 rounded-xl px-4 py-3 text-sm'
@@ -258,7 +258,7 @@ export default function MobileBottomNav() {
             <button
               type="button"
               onClick={() => router.push('/skill')}
-              className={`flex items-center text-left text-slate-200 bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
+              className={`flex items-center text-left text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
                 isPronunciationPage
                   ? 'gap-2 rounded-lg px-3 py-2 text-xs font-medium'
                   : 'gap-3 rounded-xl px-4 py-3 text-sm'
@@ -270,7 +270,7 @@ export default function MobileBottomNav() {
             <button
               type="button"
               onClick={() => goDashboardView('settings')}
-              className={`flex items-center text-left text-slate-200 bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
+              className={`flex items-center text-left text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
                 isPronunciationPage
                   ? 'gap-2 rounded-lg px-3 py-2 text-xs font-medium'
                   : 'gap-3 rounded-xl px-4 py-3 text-sm'
@@ -282,7 +282,7 @@ export default function MobileBottomNav() {
             <button
               type="button"
               onClick={() => goDashboardView('help-support')}
-              className={`col-span-2 flex items-center text-left text-slate-200 bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
+              className={`col-span-2 flex items-center text-left text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-all ${
                 isPronunciationPage
                   ? 'gap-2 rounded-lg px-3 py-2 text-xs font-medium'
                   : 'gap-3 rounded-xl px-4 py-3 text-sm'

@@ -11,7 +11,7 @@ import {
 
 const dashboardPanelLoading = (label: string) => (
   <div className="flex h-64 items-center justify-center">
-    <div className="text-slate-400">{label}</div>
+    <div className="text-white">{label}</div>
   </div>
 )
 
@@ -96,7 +96,7 @@ export default function DashboardChrome({
   }
 
   return (
-    <div className="dashboard-layout font-sans flex overflow-hidden" data-tour="dashboard-layout">
+    <div className="dashboard-layout font-sans flex overflow-hidden bg-white" data-tour="dashboard-layout">
       <div data-tour="dashboard-sidebar">
         <DashboardSidebar
           isOpen={isSidebarOpen}
@@ -108,13 +108,10 @@ export default function DashboardChrome({
         />
       </div>
 
-      <main className="flex-1 flex flex-col min-h-screen md:h-screen overflow-hidden relative">
-        <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-purple-900/20 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-900/10 rounded-full blur-[100px] pointer-events-none" />
-
+      <main className="flex-1 flex flex-col min-h-screen md:h-screen overflow-hidden relative bg-white">
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto p-4 pb-28 md:p-8 md:pb-32 lg:p-12 lg:pb-36 scroll-smooth"
+          className="flex-1 overflow-y-auto p-4 pb-28 md:p-8 md:pb-32 lg:p-12 lg:pb-36 scroll-smooth bg-white"
         >
           <div className="max-w-7xl mx-auto relative z-10">
             <div className="dashboard-view-stack" data-tour="dashboard-view-stack">

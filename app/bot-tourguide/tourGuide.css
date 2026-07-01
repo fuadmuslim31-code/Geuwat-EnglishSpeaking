@@ -1,17 +1,18 @@
 :root {
   /* Accent follows current page via SkillThemeSync (`--geuwat-nav-accent-rgb`). */
   --tg-accent-rgb: var(--geuwat-nav-accent-rgb, 170, 96, 255);
-  --tg-bg: rgba(14, 8, 34, 0.95);
-  --tg-bg-soft: rgba(25, 16, 49, 0.78);
-  --tg-bg-elevated: rgba(35, 22, 66, 0.86);
-  --tg-bg-input: rgba(10, 6, 24, 0.86);
-  --tg-border: rgba(var(--tg-accent-rgb), 0.42);
-  --tg-border-strong: rgba(var(--tg-accent-rgb), 0.92);
-  --tg-text-main: #f5ecff;
-  --tg-text-muted: rgba(218, 204, 255, 0.82);
-  --tg-text-subtle: rgba(214, 195, 255, 0.88);
-  --tg-glow-soft: 0 0 18px rgba(var(--tg-accent-rgb), 0.22);
-  --tg-glow-strong: 0 0 28px rgba(var(--tg-accent-rgb), 0.36);
+  /* Light theme variables */
+  --tg-bg: rgba(255, 255, 255, 0.98);
+  --tg-bg-soft: rgba(255, 255, 255, 0.95);
+  --tg-bg-elevated: rgba(255, 255, 255, 0.96);
+  --tg-bg-input: rgba(255, 255, 255, 0.98);
+  --tg-border: rgba(11,18,32,0.06);
+  --tg-border-strong: rgba(11,18,32,0.12);
+  --tg-text-main: #0b1220;
+  --tg-text-muted: rgba(11,18,32,0.64);
+  --tg-text-subtle: rgba(34,46,60,0.54);
+  --tg-glow-soft: 0 6px 20px rgba(var(--tg-accent-rgb), 0.08);
+  --tg-glow-strong: 0 8px 30px rgba(var(--tg-accent-rgb), 0.12);
   --tg-radius-sm: 8px;
   --tg-radius-md: 10px;
   --tg-radius-lg: 14px;
@@ -107,42 +108,23 @@
   isolation: isolate;
   border: 1px solid var(--tg-border);
   border-radius: var(--tg-radius-lg);
-  background:
-    linear-gradient(165deg, rgba(18, 13, 35, 0.96), rgba(10, 7, 27, 0.98)),
-    radial-gradient(
-      circle at 18% 12%,
-      rgba(var(--tg-accent-rgb), 0.16),
-      transparent 58%
-    );
+  background: var(--tg-bg);
   box-shadow:
-    0 18px 34px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(var(--tg-accent-rgb), 0.14),
-    0 0 42px rgba(var(--tg-accent-rgb), 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 24px rgba(11,18,32,0.06),
+    0 0 0 1px var(--tg-border),
     var(--tg-glow-soft);
   padding: 12px;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
 }
 
 .tg-panel::before {
+  /* subtle translucent layer for depth */
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background:
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.035) 0px,
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 2px,
-      transparent 6px
-    ),
-    radial-gradient(
-      circle at 30% 20%,
-      rgba(var(--tg-accent-rgb), 0.09),
-      transparent 55%
-    );
-  opacity: 0.35;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+  opacity: 1;
   pointer-events: none;
   z-index: -1;
 }
@@ -154,11 +136,11 @@
   border-radius: calc(var(--tg-radius-lg) + 2px);
   background: radial-gradient(
     circle at 20% 10%,
-    rgba(var(--tg-accent-rgb), 0.28),
+    rgba(var(--tg-accent-rgb), 0.06),
     transparent 60%
   );
-  filter: blur(12px);
-  opacity: 0.8;
+  filter: blur(8px);
+  opacity: 0.6;
   pointer-events: none;
   z-index: -2;
 }
@@ -169,8 +151,8 @@
   gap: 10px;
   margin-bottom: 12px;
   padding: 10px 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid rgba(11,18,32,0.04);
+  background: rgba(255,255,255,0.02);
   border-radius: calc(var(--tg-radius-lg) - 4px);
 }
 
@@ -231,7 +213,7 @@
   height: 30px;
   width: 44px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(255,255,255,0.22);
   color: var(--tg-text-main);
   border-radius: var(--tg-radius-sm);
   padding: 0;
@@ -257,7 +239,7 @@
   transform: translateY(-1px);
   border-color: rgba(var(--tg-accent-rgb), 0.8);
   box-shadow: var(--tg-glow-soft);
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(255,255,255,0.28);
 }
 
 /* External Mode Selector on the left-center (Half-Circle Shape) */
@@ -286,11 +268,11 @@
   height: 88px;
   border-radius: 44px 0 0 44px; /* Curved left, flat right */
   background: var(--tg-bg);
-  border: 2px solid rgba(var(--tg-accent-rgb), 0.85);
+  border: 1px solid rgba(var(--tg-accent-rgb), 0.12);
   border-right: none; /* Blends directly into the panel border */
   box-shadow:
-    -4px 0 16px rgba(var(--tg-accent-rgb), 0.45),
-    inset 2px 0 10px rgba(var(--tg-accent-rgb), 0.25);
+    -2px 0 8px rgba(var(--tg-accent-rgb), 0.12),
+    inset 1px 0 6px rgba(var(--tg-accent-rgb), 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -310,9 +292,9 @@
   position: absolute;
   inset: -6px 0 -6px -6px; /* Outer ring matches top, left, bottom spacing */
   border-radius: 50px 0 0 50px;
-  border: 1.5px solid rgba(var(--tg-accent-rgb), 0.42);
+  border: 1px solid rgba(var(--tg-accent-rgb), 0.18);
   border-right: none;
-  opacity: 0.82;
+  opacity: 0.9;
   pointer-events: none;
   transition:
     inset 180ms ease,
@@ -325,21 +307,18 @@
 }
 
 .tg-mode-outer-circle:hover {
-  border-color: rgba(var(--tg-accent-rgb), 1);
+  border-color: rgba(var(--tg-accent-rgb), 0.28);
   box-shadow:
-    -6px 0 24px rgba(var(--tg-accent-rgb), 0.68),
-    inset 2px 0 12px rgba(var(--tg-accent-rgb), 0.38);
+    -4px 0 12px rgba(var(--tg-accent-rgb), 0.18),
+    inset 1px 0 6px rgba(var(--tg-accent-rgb), 0.08);
 }
 
 .tg-mode-outer-text {
   font-size: 10px;
   font-weight: 800;
-  color: #fff;
+  color: var(--tg-text-main);
   letter-spacing: 0.1em;
-  text-shadow: 0 0 8px rgba(var(--tg-accent-rgb), 0.62);
-  transform: rotate(
-    -90deg
-  ); /* Rotates the entire word 90 degrees counterclockwise */
+  transform: rotate(-90deg); /* Rotates the entire word 90 degrees counterclockwise */
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
@@ -351,17 +330,17 @@
   left: 40px; /* Position to the right of the button, overlaying the panel */
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(15, 10, 30, 0.95);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(var(--tg-accent-rgb), 0.4);
+  background: var(--tg-bg-soft);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(var(--tg-accent-rgb), 0.12);
   border-radius: var(--tg-radius-md);
   padding: 8px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.5),
-    0 0 12px rgba(var(--tg-accent-rgb), 0.2);
+    0 6px 18px rgba(11,18,32,0.06),
+    0 0 8px rgba(var(--tg-accent-rgb), 0.06);
   z-index: 1300;
   white-space: nowrap;
   animation: fadeInMenu 150ms ease-out forwards;
@@ -381,7 +360,7 @@
 .tg-mode-picker-option {
   background: transparent;
   border: none;
-  color: #fff;
+  color: var(--tg-text-main);
   padding: 10px 14px;
   border-radius: var(--tg-radius-sm);
   text-align: left;
@@ -394,12 +373,12 @@
 }
 
 .tg-mode-picker-option:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(11,18,32,0.04);
 }
 
 .tg-mode-picker-option.is-selected {
-  background: rgba(var(--tg-accent-rgb), 0.4);
-  color: #fff;
+  background: rgba(var(--tg-accent-rgb), 0.12);
+  color: var(--tg-text-main);
 }
 
 .tg-flashcard-picker {
@@ -464,14 +443,14 @@
 }
 
 .tg-flashcard-custom-select .custom-select-menu {
-  background: rgba(10, 5, 26, 0.75);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(var(--tg-accent-rgb), 0.3);
+  background: var(--tg-bg-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(var(--tg-accent-rgb), 0.12);
   box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    0 8px 20px rgba(11,18,32,0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
 
 .tg-flashcard-custom-select .custom-select-option {
@@ -486,9 +465,9 @@
 .tg-flashcard-select {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgba(var(--tg-accent-rgb), 0.38);
+  border: 1px solid rgba(var(--tg-accent-rgb), 0.12);
   border-radius: var(--tg-radius-sm);
-  background: rgba(22, 11, 47, 0.88);
+  background: var(--tg-bg-soft);
   color: var(--tg-text-main);
   font-size: 12px;
   font-weight: 600;
@@ -506,12 +485,8 @@
 
 .tg-flashcard-open-button {
   border: 1px solid rgba(var(--tg-accent-rgb), 0.6);
-  background: linear-gradient(
-    90deg,
-    rgba(var(--tg-accent-rgb), 0.62),
-    rgba(var(--tg-accent-rgb), 0.3)
-  );
-  color: #fff;
+  background: linear-gradient(90deg, rgba(var(--tg-accent-rgb), 0.28), rgba(var(--tg-accent-rgb), 0.16));
+  color: var(--tg-text-main);
   border-radius: var(--tg-radius-md);
   padding: 8px 12px;
   font-size: 12px;
@@ -537,9 +512,9 @@
   gap: 8px;
   margin-top: 10px;
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(11,18,32,0.04);
   border-radius: var(--tg-radius-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--tg-bg-soft);
   position: sticky;
   bottom: 0;
   z-index: 10;
@@ -548,7 +523,7 @@
 .tg-input {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(11,18,32,0.06);
   background: var(--tg-bg-input);
   color: var(--tg-text-main);
   border-radius: var(--tg-radius-md);
@@ -568,11 +543,7 @@
 .tg-send-button {
   width: 44px;
   border: 1px solid rgba(var(--tg-accent-rgb), 0.42);
-  background: linear-gradient(
-    90deg,
-    rgba(var(--tg-accent-rgb), 0.62),
-    rgba(var(--tg-accent-rgb), 0.3)
-  );
+  background: linear-gradient(90deg, rgba(var(--tg-accent-rgb), 0.62), rgba(var(--tg-accent-rgb), 0.3));
   color: #fff;
   border-radius: var(--tg-radius-md);
   padding: 0;
@@ -602,13 +573,13 @@
   margin-top: 10px;
   padding: 10px;
   border-radius: var(--tg-radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(11,18,32,0.04);
   border-left: 3px solid rgba(var(--tg-accent-rgb), 0.75);
-  background: rgba(0, 0, 0, 0.22);
-  color: #efe6ff;
+  background: var(--tg-bg-soft);
+  color: var(--tg-text-main);
   font-size: 12px;
   line-height: 1.45;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
   font-style: italic;
   position: relative;
 }
@@ -667,7 +638,7 @@
   padding: 9px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--tg-radius-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(255,255,255,0.18);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -703,31 +674,31 @@
 }
 
 .tg-meta-chip--qa {
-  border-color: rgba(var(--tg-accent-rgb), 0.45);
-  background: rgba(44, 24, 92, 0.88);
-  color: #f3e9ff;
+  border-color: rgba(var(--tg-accent-rgb), 0.18);
+  background: rgba(var(--tg-accent-rgb), 0.06);
+  color: var(--tg-text-main);
   justify-self: start;
   width: fit-content;
 }
 
 .tg-meta-chip--nav-strong {
-  border-color: rgba(98, 206, 166, 0.66);
-  background: rgba(10, 74, 55, 0.88);
-  color: #dfffee;
+  border-color: rgba(98, 206, 166, 0.3);
+  background: rgba(98, 206, 166, 0.06);
+  color: var(--tg-text-main);
 }
 
 .tg-meta-chip--nav-ambiguous {
-  border-color: rgba(255, 186, 107, 0.72);
-  background: rgba(112, 62, 11, 0.88);
-  color: #fff3df;
+  border-color: rgba(255, 186, 107, 0.32);
+  background: rgba(255, 186, 107, 0.06);
+  color: var(--tg-text-main);
 }
 
 .tg-meta-chip--nav-weak {
-  border-color: rgba(var(--tg-accent-rgb), 0.52);
+  border-color: rgba(var(--tg-accent-rgb), 0.12);
   background: linear-gradient(
     90deg,
-    rgba(var(--tg-accent-rgb), 0.16),
-    rgba(0, 0, 0, 0.18)
+    rgba(var(--tg-accent-rgb), 0.06),
+    rgba(255,255,255,0.02)
   );
   color: var(--tg-text-main);
   border-radius: 10px;
@@ -735,8 +706,8 @@
   width: 100%;
   padding: 7px 12px;
   box-shadow:
-    0 0 0 1px rgba(var(--tg-accent-rgb), 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 0 0 1px rgba(var(--tg-accent-rgb), 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
 
 .tg-meta-chip--nav-weak::before {
@@ -773,10 +744,10 @@
 .tg-clarify-wrap {
   margin-top: 10px;
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(11,18,32,0.04);
   border-radius: var(--tg-radius-md);
-  background: rgba(20, 11, 45, 0.82);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: var(--tg-bg-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
 
 .tg-clarify-title {
@@ -886,8 +857,8 @@
 .tg-suggestion-chip {
   border: 1px solid rgba(var(--tg-accent-rgb), 0.28);
   border-radius: 999px;
-  background: rgba(20, 11, 45, 0.86);
-  color: #d9c9ff;
+  background: rgba(255,255,255,0.92);
+  color: var(--tg-text-main);
   font-size: 11px;
   padding: 5px 9px;
   cursor: pointer;
@@ -909,9 +880,9 @@
   position: fixed;
   inset: 0;
   z-index: 1400;
-  background: rgba(5, 3, 12, 0.74);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -931,7 +902,7 @@
       transparent 52%
     );
   box-shadow:
-    0 24px 56px rgba(0, 0, 0, 0.55),
+    0 24px 56px rgba(255,255,255,0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     var(--tg-glow-soft);
   display: flex;
@@ -1253,7 +1224,7 @@ body.is-camera-full-page .tg-confirm-chip-wrap,
 body.is-camera-full-page .tg-source-list,
 body.is-camera-full-page .tg-action-list,
 body.is-camera-full-page .tg-suggestion-wrap {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(255,255,255,0.25);
   backdrop-filter: blur(4px);
 }
 
@@ -1263,5 +1234,5 @@ body.is-camera-full-page .tg-flashcard-select {
 }
 
 body.is-camera-full-page .tg-reply {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(255,255,255,0.35);
 }

@@ -66,7 +66,7 @@ export const GearInputRow: React.FC<GearInputRowProps> = ({
               <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 ${isRight ? 'bg-pink-500' : 'bg-purple-500'} rounded-full blur-sm ${isRight ? 'shadow-pink-500/50' : 'shadow-purple-500/50'} shadow-2xl`}></div>
             </div>
           </div>
-          <div className={`relative flex items-center bg-[#050505] backdrop-blur-md rounded-xl z-10 overflow-hidden ${containerShadowClass}`}>
+          <div className={`relative flex items-center bg-white backdrop-blur-md rounded-xl z-10 overflow-hidden ${containerShadowClass}`}>
             <div className={`absolute inset-0 opacity-40 ${innerGlowClass}`}></div>
             <input 
               placeholder={placeholder}

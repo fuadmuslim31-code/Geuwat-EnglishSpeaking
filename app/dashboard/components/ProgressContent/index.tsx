@@ -1225,9 +1225,9 @@ const ProgressContent: React.FC = () => {
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div>
           <h2 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-wider">
-            VIEW <span className="text-purple-500">PROGRESS</span>
+            VIEW <span className="text-cyan-500">PROGRESS</span>
           </h2>
-          <p className="text-slate-400 mt-1 font-mono text-xs sm:text-sm">
+          <p className="text-white mt-1 font-mono text-xs sm:text-sm">
             Track your English language skills and set your proficiency levels.
           </p>
         </div>
@@ -1236,10 +1236,10 @@ const ProgressContent: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-1 gap-4 sm:gap-6">
         
         {/* Skills Overview */}
-        <div className="bg-black/50 border border-slate-800 rounded-2xl p-3 sm:p-4 md:p-5 backdrop-blur-sm flex flex-col items-center justify-center min-h-[240px] sm:min-h-[260px] md:min-h-[340px] relative overflow-hidden">
+        <div className="bg-white border border-cyan-500/20 rounded-2xl p-3 sm:p-4 md:p-5 flex flex-col items-center justify-center min-h-[240px] sm:min-h-[260px] md:min-h-[340px] relative overflow-hidden">
           <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
           
-          <h3 className="text-sm sm:text-base md:text-lg font-bold text-slate-200 mb-2 md:mb-3 w-full text-left flex items-center gap-2 z-10 font-display">
+          <h3 className="text-sm sm:text-base md:text-lg font-bold text-white mb-2 md:mb-3 w-full text-left flex items-center gap-2 z-10 font-display">
             <BarChart3 className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-cyan-400" /> 
             <span className="text-xs sm:text-sm md:text-base">Skills Overview</span>
           </h3>
@@ -1259,18 +1259,18 @@ const ProgressContent: React.FC = () => {
                     <div 
                       className={`flex items-center gap-2 md:gap-3 p-2 sm:p-2.5 md:p-3 rounded-lg transition-all duration-200 ${
                         isDisabled
-                          ? 'bg-black/50 border border-slate-700/30 cursor-not-allowed opacity-60'
+                          ? 'bg-white border border-cyan-500/20 cursor-not-allowed opacity-60'
                           : isGrammar
-                            ? 'bg-slate-800/30 border border-slate-700/50 hover:bg-slate-800/50 hover:border-cyan-500/50'
+                            ? 'bg-white border border-cyan-500/20 hover:border-cyan-500/50'
                           : isSelected 
                             ? 'bg-purple-600/20 border border-purple-500/50 cursor-pointer' 
-                            : 'bg-slate-800/30 border border-slate-700/50 hover:bg-slate-800/50 hover:border-slate-600/50 cursor-pointer'
+                            : 'bg-white border border-cyan-500/20 hover:border-cyan-500/50 cursor-pointer'
                       }`}
                       onClick={() => !isDisabled && !isGrammar && setSelectedSkill(isSelected ? null : skill.id)}
                     >
                       {(() => {
                         const Icon = isDisabled ? Lock : skill.icon;
-                        return <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 ${isDisabled ? 'text-slate-500' : 'text-purple-400'}`} />;
+                        return <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 ${isDisabled ? 'text-white' : 'text-cyan-400'}`} />;
                       })()}
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-col sm:flex-row sm:items-center gap-1 md:gap-2">
@@ -1285,11 +1285,11 @@ const ProgressContent: React.FC = () => {
                             <div className="text-xs sm:text-sm md:text-base font-semibold text-white truncate font-display">{skill.name}</div>
                           )}
                         {isDisabled && (
-                          <span className="text-[11px] sm:text-xs text-slate-400 ml-0 sm:ml-2">(Locked)</span>
+                          <span className="text-[11px] sm:text-xs text-white ml-0 sm:ml-2">(Locked)</span>
                         )}
                         </div>
                         {!isGrammar ? (
-                          <div className="flex-1 bg-slate-800/50 rounded-full h-1.5 md:h-2 relative overflow-hidden mt-1">
+                          <div className="flex-1 bg-white border border-cyan-500/20 rounded-full h-1.5 md:h-2 relative overflow-hidden mt-1">
                             <div 
                               className="h-full bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full transition-all duration-500"
                               style={{ width: `${displayPercentage ?? 0}%` }}
@@ -1332,10 +1332,10 @@ const ProgressContent: React.FC = () => {
                                 className={`
                                   relative py-1.5 md:py-2 px-2 md:px-3 rounded-lg font-display font-semibold text-[11px] sm:text-xs md:text-sm transition-all duration-200 border w-full
                                   ${isTopicLocked
-                                    ? 'bg-black/50 border-slate-700/40 text-slate-500 cursor-not-allowed opacity-70'
+                                    ? 'bg-white border border-cyan-500/20 text-white cursor-not-allowed opacity-70'
                                     : isSelected 
                                     ? 'bg-cyan-600 border-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)] scale-105 z-10' 
-                                    : 'bg-slate-800/50 border-slate-600/50 text-slate-300 hover:border-cyan-500/50 hover:bg-slate-700/50 hover:text-cyan-200'
+                                    : 'bg-white border border-cyan-500/20 text-white hover:border-cyan-500/50 hover:text-cyan-200'
                                   }
                                 `}
                               >
@@ -1343,7 +1343,7 @@ const ProgressContent: React.FC = () => {
                                   <div className="flex items-center justify-between w-full gap-2">
                                     <span className="text-[10px] sm:text-xs md:text-sm truncate">{topic.name}</span>
                                     {isTopicLocked ? (
-                                      <span className="text-[10px] sm:text-xs text-slate-500 shrink-0">(Locked)</span>
+                                      <span className="text-[10px] sm:text-xs text-white shrink-0">(Locked)</span>
                                     ) : (
                                       <span className="text-[10px] sm:text-xs text-cyan-300 font-semibold shrink-0">
                                         {topic.percentage}%
@@ -1351,7 +1351,7 @@ const ProgressContent: React.FC = () => {
                                     )}
                                   </div>
                                   {!isTopicLocked ? (
-                                    <div className="bg-black/40 rounded-full h-1.5 md:h-2 relative overflow-hidden">
+                                    <div className="bg-white border border-cyan-500/20 rounded-full h-1.5 md:h-2 relative overflow-hidden">
                                       <div
                                         className="h-full bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full transition-all duration-500"
                                         style={{ width: `${topic.percentage}%` }}
@@ -1360,7 +1360,7 @@ const ProgressContent: React.FC = () => {
                                   ) : null}
                                 </div>
                                 {isSelected && (
-                                  <div className="absolute -top-1 -right-1 w-2 h-2 md:w-2.5 md:h-2.5 bg-cyan-400 rounded-full border-2 border-slate-900 shadow-[0_0_8px_#22d3ee]">
+                                  <div className="absolute -top-1 -right-1 w-2 h-2 md:w-2.5 md:h-2.5 bg-cyan-400 rounded-full border-2 border-white shadow-[0_0_8px_#22d3ee]">
                                   </div>
                                 )}
                               </button>
@@ -1368,7 +1368,7 @@ const ProgressContent: React.FC = () => {
                               {/* Progress bar chart below button when expanded */}
                               {isExpanded && !isTopicLocked && (
                                 <div className="pl-2 md:pl-4 pr-1 md:pr-2 animate-fade-in">
-                                  <div className="bg-slate-800/30 rounded-lg p-2 md:p-3">
+                                  <div className="bg-white border border-cyan-500/20 rounded-lg p-2 md:p-3">
                                     {skill.id === 'pronunciation' ? (
                                       <div className="space-y-2">
                                         {topic.id !== 'tongue-twister' && topic.id !== 'text-practice' && topic.id !== 'reading-text' && (
@@ -1378,7 +1378,7 @@ const ProgressContent: React.FC = () => {
                                               <button
                                                 type="button"
                                                 onClick={() => openPopup(topic.practicePopup)}
-                                                className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
+                                                className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
                                                 aria-haspopup="dialog"
                                                 title="Show details"
                                               >
@@ -1387,17 +1387,17 @@ const ProgressContent: React.FC = () => {
                                             ) : topic.practiceHref ? (
                                               <Link
                                                 href={topic.practiceHref}
-                                                className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
+                                                className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
                                                 title="Open practice page"
                                               >
                                                 Practice Progress
                                               </Link>
                                             ) : (
-                                              <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px]">
+                                              <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px]">
                                                 Practice Progress
                                               </div>
                                             )}
-                                            <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                            <div className="flex-1 bg-white border border-cyan-500/20 rounded-full h-2 md:h-3 relative overflow-hidden">
                                               <div
                                                 className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-700"
                                                 style={{ width: `${topic.practicePercentage ?? topic.percentage}%` }}
@@ -1415,7 +1415,7 @@ const ProgressContent: React.FC = () => {
                                               <button
                                                 type="button"
                                                 onClick={() => openPopup(topic.lessonPopup)}
-                                                className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                                className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                                 aria-haspopup="dialog"
                                                 title="Show details"
                                               >
@@ -1424,17 +1424,17 @@ const ProgressContent: React.FC = () => {
                                             ) : topic.practiceHref ? (
                                               <Link
                                                 href={topic.practiceHref}
-                                                className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                                className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                                 title="Open lesson page"
                                               >
                                                 Lesson Progress
                                               </Link>
                                             ) : (
-                                              <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px]">
+                                              <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px]">
                                                 Lesson Progress
                                               </div>
                                             )}
-                                            <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                            <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                                               <div
                                                 className="h-full bg-gradient-to-r from-emerald-500 to-green-400 rounded-full transition-all duration-700"
                                                 style={{ width: `${topic.lessonPercentage ?? 0}%` }}
@@ -1452,7 +1452,7 @@ const ProgressContent: React.FC = () => {
                                               <button
                                                 type="button"
                                                 onClick={() => openPopup(topic.lessonPopup)}
-                                                className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                                className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                                 aria-haspopup="dialog"
                                                 title="Show details"
                                               >
@@ -1461,17 +1461,17 @@ const ProgressContent: React.FC = () => {
                                             ) : topic.practiceHref ? (
                                               <Link
                                                 href={topic.practiceHref}
-                                                className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                                className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                                 title="Open lesson page"
                                               >
                                                 Lesson Progress
                                               </Link>
                                             ) : (
-                                              <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px]">
+                                              <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px]">
                                                 Lesson Progress
                                               </div>
                                             )}
-                                            <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                            <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                                               <div
                                                 className="h-full bg-gradient-to-r from-emerald-500 to-green-400 rounded-full transition-all duration-700"
                                                 style={{ width: `${topic.lessonPercentage ?? 0}%` }}
@@ -1489,17 +1489,17 @@ const ProgressContent: React.FC = () => {
                                           {topic.practiceHref ? (
                                             <Link
                                               href={topic.practiceHref}
-                                              className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
+                                              className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
                                               title="Open practice page"
                                             >
                                               Practice Progress
                                             </Link>
                                           ) : (
-                                            <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px]">
+                                            <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px]">
                                               Practice Progress
                                             </div>
                                           )}
-                                          <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                          <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                                             <div
                                               className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-700"
                                               style={{ width: `${topic.practicePercentage ?? topic.percentage}%` }}
@@ -1515,7 +1515,7 @@ const ProgressContent: React.FC = () => {
                                             <button
                                               type="button"
                                               onClick={() => openPopup(topic.lessonPopup)}
-                                              className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                              className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                               aria-haspopup="dialog"
                                               title="Show details"
                                             >
@@ -1524,17 +1524,17 @@ const ProgressContent: React.FC = () => {
                                           ) : topic.practiceHref ? (
                                             <Link
                                               href={topic.practiceHref}
-                                              className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                              className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                               title="Open lesson page"
                                             >
                                               Learning Progress
                                             </Link>
                                           ) : (
-                                            <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px]">
+                                            <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px]">
                                               Learning Progress
                                             </div>
                                           )}
-                                          <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                          <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                                             <div
                                               className="h-full bg-gradient-to-r from-emerald-500 to-green-400 rounded-full transition-all duration-700"
                                               style={{ width: `${topic.lessonPercentage ?? 0}%` }}
@@ -1553,7 +1553,7 @@ const ProgressContent: React.FC = () => {
                                             <button
                                               type="button"
                                               onClick={() => openPopup(topic.lessonPopup)}
-                                              className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                              className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                               aria-haspopup="dialog"
                                               title="Show details"
                                             >
@@ -1562,17 +1562,17 @@ const ProgressContent: React.FC = () => {
                                           ) : topic.practiceHref ? (
                                             <Link
                                               href={topic.practiceHref}
-                                              className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
+                                              className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-emerald-200 hover:decoration-emerald-300/80 transition-colors"
                                               title="Open lesson page"
                                             >
                                               Lesson Progress
                                             </Link>
                                           ) : (
-                                            <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px]">
+                                            <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px]">
                                               Lesson Progress
                                             </div>
                                           )}
-                                          <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                          <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                                             <div
                                               className="h-full bg-gradient-to-r from-emerald-500 to-green-400 rounded-full transition-all duration-700"
                                               style={{ width: `${topic.lessonPercentage ?? 0}%` }}
@@ -1588,7 +1588,7 @@ const ProgressContent: React.FC = () => {
                                             <button
                                               type="button"
                                               onClick={() => openPopup(topic.practicePopup)}
-                                              className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
+                                              className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
                                               aria-haspopup="dialog"
                                               title="Show details"
                                             >
@@ -1597,17 +1597,17 @@ const ProgressContent: React.FC = () => {
                                           ) : topic.practiceHref ? (
                                             <Link
                                               href={topic.practiceHref}
-                                              className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
+                                              className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px] inline-block text-left underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors"
                                               title="Open practice page"
                                             >
                                               Practice Progress
                                             </Link>
                                           ) : (
-                                            <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider min-w-[92px]">
+                                            <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider min-w-[92px]">
                                               Practice Progress
                                             </div>
                                           )}
-                                          <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                          <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                                             <div
                                               className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-700"
                                               style={{ width: `${topic.practicePercentage ?? 0}%` }}
@@ -1620,8 +1620,8 @@ const ProgressContent: React.FC = () => {
                                       </div>
                                     ) : (
                                       <div className="flex items-center gap-2 md:gap-3">
-                                        <div className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider">Progress</div>
-                                        <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                                        <div className="text-[10px] sm:text-xs text-white font-semibold uppercase tracking-wider">Progress</div>
+                                        <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                                           <div
                                             className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-700"
                                             style={{ width: `${topic.percentage}%` }}
@@ -1645,38 +1645,38 @@ const ProgressContent: React.FC = () => {
           </div>
           
           {/* Background Grid Decoration */}
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_70%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,white_40%,transparent_70%)] pointer-events-none" />
         </div>
       </div>
 
       {/* Learning Calendar */}
       <div className="max-w-[280px] sm:max-w-[320px] mx-auto space-y-3">
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-700 bg-slate-950/70 p-3">
+        <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/70 p-3">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={goToPreviousMonth}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500 hover:text-cyan-300 transition"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white text-white hover:border-cyan-500 hover:text-cyan-300 transition"
             aria-label="Previous month"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.32em] text-slate-400">calendar</p>
-            <h3 className="text-sm sm:text-base font-semibold text-slate-100">{calendarMonthName}</h3>
+            <p className="text-xs uppercase tracking-[0.32em] text-cyan-600">calendar</p>
+            <h3 className="text-sm sm:text-base font-semibold text-cyan-900">{calendarMonthName}</h3>
           </div>
           <button
             type="button"
             onClick={goToNextMonth}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500 hover:text-cyan-300 transition"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white text-white hover:border-cyan-500 hover:text-cyan-300 transition"
             aria-label="Next month"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
-        <div className="grid grid-cols-7 gap-2 text-[10px] uppercase tracking-[0.16em] text-slate-400 sm:text-[11px]">
+        <div className="grid grid-cols-7 gap-2 text-[10px] uppercase tracking-[0.16em] text-cyan-700 sm:text-[11px]">
           {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((weekday) => (
-            <div key={weekday} className="flex h-8 items-center justify-center rounded-lg bg-slate-900/70 font-semibold text-slate-400 sm:text-[11px]">
+            <div key={weekday} className="flex h-8 items-center justify-center rounded-lg bg-white font-semibold text-cyan-800 sm:text-[11px]">
               {weekday}
             </div>
           ))}
@@ -1686,9 +1686,9 @@ const ProgressContent: React.FC = () => {
             <div
               key={index}
               className={`
-                aspect-square flex items-center justify-center rounded-2xl border border-slate-700
+                aspect-square flex items-center justify-center rounded-2xl border border-cyan-500/20
                 ${day.isToday ? 'border-cyan-400 bg-cyan-500/10 text-cyan-200 shadow-[0_0_15px_rgba(34,211,238,0.35)]' : ''}
-                ${!day.isToday ? (day.hasActivity ? 'bg-amber-500/15 text-amber-200 border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)]' : day.isCurrentMonth ? 'bg-slate-800 text-slate-100' : 'bg-slate-900/50 text-slate-500') : ''}
+                ${!day.isToday ? (day.hasActivity ? 'bg-amber-500/15 text-amber-200 border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)]' : day.isCurrentMonth ? 'bg-white text-cyan-900' : 'bg-white/50 text-cyan-700') : ''}
               `}
             >
               <span className="font-semibold leading-none">{day.date}</span>
@@ -1698,11 +1698,11 @@ const ProgressContent: React.FC = () => {
       </div>
     </div>
 
-      <section className="rounded-xl border border-cyan-500/25 bg-black/50 p-3 sm:p-4 backdrop-blur-sm">
+      <section className="rounded-xl border border-cyan-500/25 bg-white p-3 sm:p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <h3 className="font-display text-sm sm:text-base font-bold text-cyan-200">Transfer Memory</h3>
-            <p className="mt-1 text-[11px] sm:text-xs text-slate-400">
+            <p className="mt-1 text-[11px] sm:text-xs text-white">
               Export progress memory to CSV or import it on a new device.
             </p>
           </div>
@@ -1735,31 +1735,31 @@ const ProgressContent: React.FC = () => {
           </div>
         </div>
         {transferStatus ? (
-          <p className="mt-3 text-[11px] sm:text-xs text-slate-300">{transferStatus}</p>
+          <p className="mt-3 text-[11px] sm:text-xs text-white">{transferStatus}</p>
         ) : null}
       </section>
 
       {/* Skill Progress Summary */}
       <div className="grid grid-cols-1 gap-3 sm:gap-4">
-        <div className="bg-black/50 border border-cyan-500/20 p-3 sm:p-4 rounded-xl backdrop-blur-sm text-center max-w-xs sm:max-w-sm mx-auto">
-          <div className="text-[11px] sm:text-xs text-slate-400 font-mono">Pronunciation Average</div>
+        <div className="bg-white border border-cyan-500/20 p-3 sm:p-4 rounded-xl text-center max-w-xs sm:max-w-sm mx-auto">
+          <div className="text-[11px] sm:text-xs text-white font-mono">Pronunciation Average</div>
           <div className="text-lg sm:text-xl font-mono text-cyan-400">{pronunciationAverage.toFixed(1)}%</div>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <div className="bg-black/50 border border-green-500/20 p-3 sm:p-4 rounded-xl backdrop-blur-sm text-center">
+          <div className="bg-white border border-cyan-500/20 p-3 sm:p-4 rounded-xl text-center">
             <div className="flex flex-col gap-1 items-center">
               <span className="text-green-400 text-xs sm:text-sm">Strongest Topic</span>
               <div className="text-base sm:text-lg font-bold text-white">{strongestPronunciationTopic.name}</div>
-              <div className="text-[11px] sm:text-xs text-slate-400">{strongestPronunciationTopic.percentage}% Complete</div>
+              <div className="text-[11px] sm:text-xs text-white">{strongestPronunciationTopic.percentage}% Complete</div>
             </div>
           </div>
           
-          <div className="bg-black/50 border border-purple-500/20 p-3 sm:p-4 rounded-xl backdrop-blur-sm text-center">
+          <div className="bg-white border border-cyan-500/20 p-3 sm:p-4 rounded-xl text-center">
             <div className="flex flex-col gap-1 items-center">
               <span className="text-purple-400 text-xs sm:text-sm">Needs Focus Topic</span>
               <div className="text-base sm:text-lg font-bold text-white">{weakestPronunciationTopic.name}</div>
-              <div className="text-[11px] sm:text-xs text-slate-400">{weakestPronunciationTopic.percentage}% Complete</div>
+              <div className="text-[11px] sm:text-xs text-white">{weakestPronunciationTopic.percentage}% Complete</div>
             </div>
           </div>
         </div>
@@ -1767,27 +1767,27 @@ const ProgressContent: React.FC = () => {
 
       {practicePopup ? (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={closePracticePopup} />
+          <div className="absolute inset-0 bg-white/70 backdrop-blur-sm" onClick={closePracticePopup} />
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="practice-popup-title"
-            className="relative w-full max-w-lg rounded-2xl border border-slate-700/60 bg-black/90 shadow-[0_30px_120px_rgba(0,0,0,0.55)] overflow-hidden"
+            className="relative w-full max-w-lg rounded-2xl border border-white/60 bg-white/90 shadow-[0_30px_120px_rgba(255,255,255,0.55)] overflow-hidden"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3 p-4 border-b border-slate-700/50">
+            <div className="flex items-start justify-between gap-3 p-4 border-b border-white/50">
               <div className="min-w-0">
                 <div id="practice-popup-title" className="text-sm sm:text-base font-display font-bold text-white truncate">
                   {practicePopup.data.title}
                 </div>
-                <div className="text-[11px] sm:text-xs text-slate-400 font-mono">
+                <div className="text-[11px] sm:text-xs text-white font-mono">
                   Details (avg {practicePopup.data.average}%)
                 </div>
               </div>
               <button
                 type="button"
                 onClick={closePracticePopup}
-                className="shrink-0 px-2 py-1 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition-colors text-sm"
+                className="shrink-0 px-2 py-1 rounded-md text-white hover:text-white hover:bg-white/70 transition-colors text-sm"
                 aria-label="Close"
               >
                 X
@@ -1795,27 +1795,27 @@ const ProgressContent: React.FC = () => {
             </div>
 
             {practicePopup.data.groups.length > 1 ? (
-              <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-slate-700/40">
+              <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/40">
                 <button
                   type="button"
                   onClick={() => navigatePracticePopup(-1)}
-                  className="px-2 py-1 rounded-md border border-slate-700/60 bg-black/40 text-slate-200 hover:bg-slate-800/60 transition-colors text-xs"
+                  className="px-2 py-1 rounded-md border border-white/60 bg-white/40 text-white hover:bg-white/60 transition-colors text-xs"
                   aria-label="Previous category"
                 >
                   Prev
                 </button>
                 <div className="flex flex-col items-center min-w-0">
-                  <div className="text-xs sm:text-sm text-slate-200 font-semibold truncate max-w-[220px]">
+                  <div className="text-xs sm:text-sm text-white font-semibold truncate max-w-[220px]">
                     {practicePopup.data.groups[practicePopup.activeGroupIndex]?.title ?? ''}
                   </div>
-                  <div className="text-[11px] text-slate-400 font-mono">
+                  <div className="text-[11px] text-white font-mono">
                     {practicePopup.activeGroupIndex + 1}/{practicePopup.data.groups.length}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => navigatePracticePopup(1)}
-                  className="px-2 py-1 rounded-md border border-slate-700/60 bg-black/40 text-slate-200 hover:bg-slate-800/60 transition-colors text-xs"
+                  className="px-2 py-1 rounded-md border border-white/60 bg-white/40 text-white hover:bg-white/60 transition-colors text-xs"
                   aria-label="Next category"
                 >
                   Next
@@ -1841,7 +1841,7 @@ const ProgressContent: React.FC = () => {
                                 (group.labelVariant === 'symbol'
                                   ? 'dashboard-ipa-label w-[64px] text-base sm:text-lg '
                                   : 'w-[160px] text-[11px] sm:text-xs font-semibold leading-tight ') +
-                                ' block text-slate-200 underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors'
+                                ' block text-white underline underline-offset-2 decoration-slate-600/60 hover:text-cyan-200 hover:decoration-cyan-300/80 transition-colors'
                               }
                               title="Open page"
                             >
@@ -1851,14 +1851,14 @@ const ProgressContent: React.FC = () => {
                             <div
                               className={
                                 group.labelVariant === 'symbol'
-                                  ? 'dashboard-ipa-label w-[64px] text-base sm:text-lg text-slate-200'
-                                  : 'w-[160px] text-[11px] sm:text-xs text-slate-200 font-semibold leading-tight'
+                                  ? 'dashboard-ipa-label w-[64px] text-base sm:text-lg text-white'
+                                  : 'w-[160px] text-[11px] sm:text-xs text-white font-semibold leading-tight'
                               }
                             >
                               {item.label}
                             </div>
                           )}
-                          <div className="flex-1 bg-slate-700/50 rounded-full h-2 md:h-3 relative overflow-hidden">
+                          <div className="flex-1 bg-white/50 rounded-full h-2 md:h-3 relative overflow-hidden">
                             <div
                               className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-700"
                               style={{ width: `${item.percentage}%` }}

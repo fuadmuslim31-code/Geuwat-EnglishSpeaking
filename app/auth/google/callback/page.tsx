@@ -36,10 +36,10 @@ export default function GoogleCallbackPage() {
   }, [router])
 
   return (
-    <div className="min-h-screen bg-black text-slate-200 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-xl rounded-3xl border border-slate-700/80 bg-slate-950/95 p-8 text-center shadow-[0_0_30px_rgba(0,0,0,0.35)]">
+    <div className="min-h-screen bg-white text-white flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-xl rounded-3xl border border-white/80 bg-white/95 p-8 text-center shadow-[0_0_30px_rgba(255,255,255,0.35)]">
         <h1 className="text-2xl font-semibold text-white">Masuk dengan Google</h1>
-        <p className="mt-4 text-sm leading-relaxed text-slate-300">{message}</p>
+        <p className="mt-4 text-sm leading-relaxed text-white">{message}</p>
 
         {status === 'loading' && (
           <div className="mt-8 flex items-center justify-center">
@@ -52,7 +52,7 @@ export default function GoogleCallbackPage() {
             <button
               type="button"
               onClick={() => router.replace('/login')}
-              className="inline-flex items-center justify-center rounded-2xl bg-amber-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-300"
+              className="inline-flex items-center justify-center rounded-2xl bg-amber-400 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-300"
             >
               Kembali ke Login
             </button>

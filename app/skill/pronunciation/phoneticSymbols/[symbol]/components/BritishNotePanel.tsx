@@ -38,13 +38,13 @@ export const BritishNotePanel: React.FC<BritishNotePanelProps> = ({
   return (
     <div id="britishNote" className="w-full max-w-4xl mx-auto mt-2 mb-2">
       <div
-        className="symbol-detail-collapsible-panel bg-black/80 border border-amber-400/40 rounded-lg overflow-hidden shadow-[0_0_24px_rgba(251,191,36,0.18)]"
+        className="symbol-detail-collapsible-panel bg-white/80 border border-amber-400/40 rounded-lg overflow-hidden shadow-[0_0_24px_rgba(251,191,36,0.18)]"
         style={{ '--panel-glow-rgb': '251, 191, 36' } as React.CSSProperties}
       >
         <div className="bg-amber-400/10 px-4 py-2 border-b border-amber-400/30 flex justify-between items-center">
           <span className="font-display text-[10px] md:text-xs text-amber-300 tracking-wider">CATATAN (UK vs US)</span>
         </div>
-        <div className="p-3 md:p-4 text-xs md:text-sm text-gray-200">
+        <div className="p-3 md:p-4 text-xs md:text-sm text-white">
           <p className="mb-3">{britishNote.description}</p>
           <div className="space-y-2">
             {britishNote.items.map((item, itemIndex) => {

@@ -48,6 +48,19 @@ describe('StartJourney Phase 2', () => {
     jest.useRealTimers()
   })
 
+  it('renders a single white primary submit button for the mission form', () => {
+    const { container } = render(<StartJourney />)
+
+    const submitButtons = screen.getAllByRole('button', { name: /enter/i })
+    const missionFormCard = container.querySelector('[data-tour="dashboard-mission-form"]')
+
+    expect(submitButtons).toHaveLength(1)
+    expect(submitButtons[0]).toHaveClass('bg-white')
+    expect(submitButtons[0]).toHaveClass('text-cyan-600')
+    expect(missionFormCard).toHaveClass('bg-white')
+    expect(missionFormCard).toHaveStyle({ backgroundColor: 'rgb(255, 255, 255)' })
+  })
+
   it('opens the Phase 2 popup from Latihan Terarah', async () => {
     await renderGeneratedPlan()
 

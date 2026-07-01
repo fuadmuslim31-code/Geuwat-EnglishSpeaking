@@ -37,7 +37,7 @@ export default function RequireActive({ children }: RequireActiveProps) {
   const withConnectivityHint = (content: React.ReactNode) => (
     <>
       {showNonBlockingConnectivityHint && (
-        <div className="fixed left-1/2 top-2 z-[998] -translate-x-1/2 rounded-full border border-amber-300/70 bg-amber-500/90 px-3 py-1 text-[11px] font-semibold text-slate-900 shadow-lg">
+        <div className="fixed left-1/2 top-2 z-[998] -translate-x-1/2 rounded-full border border-amber-300/70 bg-amber-500/90 px-3 py-1 text-[11px] font-semibold text-white shadow-lg">
           {nonBlockingHintText}
         </div>
       )}
@@ -64,14 +64,14 @@ export default function RequireActive({ children }: RequireActiveProps) {
   if (!hasSession) {
     if (authIssue) {
       return (
-        <div className="flex items-center justify-center min-h-screen bg-black text-slate-300">
+        <div className="flex items-center justify-center min-h-screen bg-white text-white">
           <div className="text-center space-y-3">
             <div>Gagal memuat sesi.</div>
             <div className="text-xs text-amber-300">{authIssue}</div>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-300"
+              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-300"
             >
               Coba lagi
             </button>
@@ -80,7 +80,7 @@ export default function RequireActive({ children }: RequireActiveProps) {
       )
     }
     return (
-      <div className="flex items-center justify-center min-h-screen bg-black text-slate-300">
+      <div className="flex items-center justify-center min-h-screen bg-white text-white">
         <div className="text-center space-y-3">
           <div>Sesi tidak ditemukan.</div>
           {connectionHint && <div className="text-xs text-amber-300">{connectionHint}</div>}
@@ -88,14 +88,14 @@ export default function RequireActive({ children }: RequireActiveProps) {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center rounded-full bg-slate-700 px-4 py-2 text-xs font-semibold text-slate-100 hover:bg-slate-600"
+              className="inline-flex items-center justify-center rounded-full bg-white px-4 py-2 text-xs font-semibold text-white hover:bg-white"
             >
               Refresh
             </button>
             <button
               type="button"
               onClick={() => router.replace('/login')}
-              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-300"
+              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-300"
             >
               Ke Login
             </button>
@@ -112,14 +112,14 @@ export default function RequireActive({ children }: RequireActiveProps) {
   if (!user) {
     if (authIssue) {
       return (
-        <div className="flex items-center justify-center min-h-screen bg-black text-slate-300">
+        <div className="flex items-center justify-center min-h-screen bg-white text-white">
           <div className="text-center space-y-3">
             <div>Gagal memuat data akun.</div>
             <div className="text-xs text-amber-300">{authIssue}</div>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-300"
+              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-300"
             >
               Coba lagi
             </button>

@@ -94,7 +94,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
   useEffect(() => {
     const updateTriggerStyle = () => {
       const isCameraFullPage = document.body.classList.contains('is-camera-full-page');
-      const backgroundColor = isCameraFullPage ? 'rgba(22, 11, 47, 0.4)' : 'rgba(0, 0, 0, 0.85)';
+      const backgroundColor = isCameraFullPage ? 'rgba(22, 11, 47, 0.4)' : 'rgba(255,255,255,0.85)';
       setTriggerStyle({ backgroundColor });
     };
 

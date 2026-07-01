@@ -1,7 +1,7 @@
 .progress-modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(255,255,255,0.6);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -12,7 +12,7 @@
 }
 
 .progress-modal {
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
   padding: 2rem;
@@ -20,8 +20,8 @@
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 
-              0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 25px -5px rgba(255,255,255,0.3), 
+              0 10px 10px -5px rgba(255,255,255,0.2);
   animation: slideUp 0.3s ease-out;
 }
 
@@ -90,7 +90,7 @@
 
 .progress-modal__option:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 16px rgba(255,255,255,0.2);
 }
 
 .progress-modal__option--green {

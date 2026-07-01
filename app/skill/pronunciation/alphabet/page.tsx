@@ -633,7 +633,7 @@ const AlphabetPage: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl mb-3 sm:mb-4">
             <span className="highlight">English</span> Alphabet
           </h2>
-          <p className="text-slate-400 text-xs sm:text-sm md:text-base max-w-2xl mx-auto">
+          <p className="text-white text-xs sm:text-sm md:text-base max-w-2xl mx-auto">
             Kuasai dasar-dasar pengucapan bahasa Inggris dengan pembelajaran alfabet interaktif
           </p>
         </div>
@@ -851,7 +851,7 @@ const AlphabetPage: React.FC = () => {
                     <div
                       key={countryEntry.name}
                       id={`practice-country-${countryEntry.name.replace(/\s+/g, '-')}`}
-                      className={`bg-[#101414] border rounded-lg p-6 transition-all duration-300 group flex flex-col gap-4 relative overflow-hidden ${
+                      className={`bg-white border rounded-lg p-6 transition-all duration-300 group flex flex-col gap-4 relative overflow-hidden ${
                         isPlaying
                           ? 'border-cyan-300 shadow-[0_0_12px_rgba(0,240,255,0.25)]'
                           : 'border-white/15 hover:border-cyan-300/70'
@@ -884,7 +884,7 @@ const AlphabetPage: React.FC = () => {
                         <div className="flex flex-col gap-3 border-t border-white/10 pt-4 relative z-10 w-full overflow-hidden">
                           <div className="flex flex-col gap-2">
                             <span className="font-mono text-xs text-white/40 uppercase tracking-widest">IPA kata</span>
-                            <div className="bg-black/30 border border-white/15 rounded px-3 py-2">
+                            <div className="bg-white/30 border border-white/15 rounded px-3 py-2">
                               <span className="font-sans text-base text-cyan-200">
                                 {countryEntry.ipa}
                               </span>

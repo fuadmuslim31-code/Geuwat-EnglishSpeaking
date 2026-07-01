@@ -53,12 +53,12 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-[200] bg-white/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
       style={{ zIndex }}
     >
       <div
-        className="w-full max-w-[96vw] sm:max-w-6xl bg-black border border-green-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-[0_0_30px_rgba(34,197,94,0.2)]"
+        className="w-full max-w-[96vw] sm:max-w-6xl bg-white border border-green-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-[0_0_30px_rgba(34,197,94,0.2)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
@@ -66,21 +66,21 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
             <h3 className="text-xl sm:text-2xl font-display font-bold text-white">
               Vocabulary Roadmap
             </h3>
-            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+            <p className="text-white text-xs sm:text-sm mt-1">
               Estimasi dibuat untuk belajar 30 menit per hari.
             </p>
-            <p className="text-slate-300 text-xs sm:text-sm mt-2">
+            <p className="text-white text-xs sm:text-sm mt-2">
               Progress:{' '}
               <span className="text-green-300 font-semibold">
                 {completedCount}/{VOCABULARY_ROADMAP_ITEMS.length}
               </span>{' '}
               topik selesai
-              <span className="text-slate-500"> | Total kata: {VOCABULARY_ROADMAP_TOTAL_WORDS}</span>
-              <span className="text-slate-500"> | Total estimasi: {VOCABULARY_ROADMAP_TOTAL_DAYS} hari</span>
+              <span className="text-white"> | Total kata: {VOCABULARY_ROADMAP_TOTAL_WORDS}</span>
+              <span className="text-white"> | Total estimasi: {VOCABULARY_ROADMAP_TOTAL_DAYS} hari</span>
             </p>
           </div>
           <button
-            className="text-slate-400 hover:text-white transition-colors text-sm"
+            className="text-white hover:text-white transition-colors text-sm"
             onClick={onClose}
             type="button"
             aria-label="Close"
@@ -90,11 +90,11 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
         </div>
 
         <div
-          className="geuwat-table-scroll border border-slate-700/60 rounded-xl max-h-[56vh]"
+          className="geuwat-table-scroll border border-white/60 rounded-xl max-h-[56vh]"
           style={{ overflowY: 'auto' }}
         >
           <table className="min-w-full geuwat-table-responsive text-xs sm:text-sm">
-            <thead className="bg-black/70 text-slate-200 sticky top-0">
+            <thead className="bg-white/70 text-white sticky top-0">
               <tr>
                 <th className="px-3 sm:px-4 py-3 text-left font-semibold">No</th>
                 <th className="px-3 sm:px-4 py-3 text-left font-semibold">Topik</th>
@@ -106,7 +106,7 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
             </thead>
             <tbody>
               {VOCABULARY_ROADMAP_ITEMS.map((item, index) => (
-                <tr key={item.id} className="border-t border-slate-800/70 text-slate-200">
+                <tr key={item.id} className="border-t border-white/70 text-white">
                   <td className="px-3 sm:px-4 py-3">{index + 1}</td>
                   <td className="px-3 sm:px-4 py-3">
                     <Link
@@ -117,9 +117,9 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
                       {item.title}
                     </Link>
                   </td>
-                  <td className="px-3 sm:px-4 py-3 text-slate-300">{item.focus}</td>
-                  <td className="px-3 sm:px-4 py-3 text-slate-300">{item.wordCount}</td>
-                  <td className="px-3 sm:px-4 py-3 text-slate-300">
+                  <td className="px-3 sm:px-4 py-3 text-white">{item.focus}</td>
+                  <td className="px-3 sm:px-4 py-3 text-white">{item.wordCount}</td>
+                  <td className="px-3 sm:px-4 py-3 text-white">
                     {item.estimatedDays} hari ({item.estimatedDays * 30} menit)
                   </td>
                   <td className="px-3 sm:px-4 py-3">
@@ -130,7 +130,7 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
                         onChange={() => toggleChecked(item.id)}
                         className="h-4 w-4 accent-green-400"
                       />
-                      <span className="text-slate-300">Sudah</span>
+                      <span className="text-white">Sudah</span>
                     </label>
                   </td>
                 </tr>
@@ -139,8 +139,8 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
           </table>
         </div>
 
-        <div className="mt-4 rounded-lg border border-slate-700/60 bg-black/50 p-3 text-[11px] sm:text-xs text-slate-300 space-y-1">
-          <p className="font-semibold text-slate-200">Catatan</p>
+        <div className="mt-4 rounded-lg border border-white/60 bg-white/50 p-3 text-[11px] sm:text-xs text-white space-y-1">
+          <p className="font-semibold text-white">Catatan</p>
           <p>1. Estimasi ini baseline untuk 30 menit per hari dengan pola belajar + review.</p>
           <p>2. Estimasi bisa berubah sesuai konsistensi latihan harian yang terbentuk.</p>
           <p>3. Semakin konsisten latihan, semakin cepat terbiasa dan akuisisi vocabulary makin stabil.</p>
@@ -150,13 +150,13 @@ const VocabularyRoadmapModal: React.FC<VocabularyRoadmapModalProps> = ({
         <div className="mt-5 sm:mt-6 flex justify-end gap-2">
           <Link
             href="/skill/vocabulary"
-            className="px-3 sm:px-4 py-2 rounded-lg bg-green-500/20 border border-green-500/40 text-green-200 hover:bg-green-500/30 transition-colors text-xs sm:text-sm"
+            className="px-3 sm:px-4 py-2 rounded-lg bg-white border border-cyan-500/20 text-cyan-600 hover:bg-cyan-50 transition-colors text-xs sm:text-sm"
             onClick={onClose}
           >
             Go to Vocabulary
           </Link>
           <button
-            className="px-3 sm:px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-200 hover:bg-purple-500/30 transition-colors text-xs sm:text-sm"
+            className="px-3 sm:px-4 py-2 rounded-lg bg-white border border-cyan-500/20 text-cyan-600 hover:bg-cyan-50 transition-colors text-xs sm:text-sm"
             onClick={onClose}
             type="button"
           >

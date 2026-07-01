@@ -15,7 +15,7 @@ export const SymbolTipsPanel: React.FC<SymbolTipsPanelProps> = ({
   return (
     <div className="w-full max-w-4xl mx-auto mt-6">
       <div
-        className="symbol-detail-collapsible-panel bg-black/85 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(168,85,247,0.15)] hover:shadow-[0_0_24px_rgba(168,85,247,0.25)]"
+        className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(168,85,247,0.15)] hover:shadow-[0_0_24px_rgba(168,85,247,0.25)]"
         style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
       >
         <button
@@ -37,7 +37,7 @@ export const SymbolTipsPanel: React.FC<SymbolTipsPanelProps> = ({
           </span>
         </button>
         {isTipsOpen && (
-          <div className="p-3 md:p-5 text-[11px] md:text-sm text-gray-200 leading-relaxed">
+          <div className="p-3 md:p-5 text-[11px] md:text-sm text-white leading-relaxed">
             {tips.length > 0 ? (
               <div className="space-y-2">
                 {tips.map((tip, index) => (
@@ -48,7 +48,7 @@ export const SymbolTipsPanel: React.FC<SymbolTipsPanelProps> = ({
                 ))}
               </div>
             ) : (
-              <p className="text-gray-400">No pronunciation tips available.</p>
+              <p className="text-white">No pronunciation tips available.</p>
             )}
           </div>
         )}
