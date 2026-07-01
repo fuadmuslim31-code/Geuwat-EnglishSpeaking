@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AlertTriangle, Camera, Hand, LoaderCircle, Settings, ZoomIn, ZoomOut, Gamepad2, Info, ChevronRight, ChevronLeft } from 'lucide-react'
-import GlobalSfxButton from './GlobalSfxButton'
 import { usePathname } from 'next/navigation'
 import {
   useHandGestureTracking,
@@ -317,8 +316,6 @@ export default function MediaPipeProvider() {
               <Camera className="h-4 w-4 sm:h-5 sm:w-5" />
             )}
           </button>
-
-          <GlobalSfxButton />
 
           <Link 
             href="/skill/game-links"

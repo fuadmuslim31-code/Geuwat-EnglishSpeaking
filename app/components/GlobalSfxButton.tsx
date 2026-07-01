@@ -5,7 +5,11 @@ import { useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import { audioManager } from '../../lib/audio/audioManager'
 
-export default function GlobalSfxButton() {
+type GlobalSfxButtonProps = {
+  onToggle?: (enabled: boolean) => void
+}
+
+export default function GlobalSfxButton({ onToggle }: GlobalSfxButtonProps) {
   const pathname = usePathname()
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(!!audioManager.enabled)
 
@@ -17,11 +21,13 @@ export default function GlobalSfxButton() {
     if (sfxEnabled) {
       audioManager.disable()
       setSfxEnabled(false)
+      onToggle?.(false)
     } else {
       audioManager.enable()
       try { await audioManager.resume() } catch {}
       try { audioManager.playTap() } catch {}
       setSfxEnabled(true)
+      onToggle?.(true)
     }
   }
 
