@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react';
-import { BookOpen, Mic, Volume2, MessageCircle, BarChart3, Lock, Download, Upload } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { BookOpen, Mic, Volume2, MessageCircle, BarChart3, Lock, Download, Upload, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { VOCABULARY_TOPICS } from '../../../skill/vocabulary/topic/data/topics';
 import { SPEAKING_GOALS } from '../../../skill/speaking/data/goals';
@@ -252,6 +252,28 @@ const ProgressContent: React.FC = () => {
         activeGroupIndex: number;
       }
   >(null);
+  const [calendarMonth, setCalendarMonth] = useState(() => new Date().getMonth());
+  const [calendarYear, setCalendarYear] = useState(() => new Date().getFullYear());
+
+  const goToPreviousMonth = useCallback(() => {
+    setCalendarMonth((currentMonth) => {
+      if (currentMonth === 0) {
+        setCalendarYear((currentYear) => currentYear - 1)
+        return 11
+      }
+      return currentMonth - 1
+    })
+  }, [])
+
+  const goToNextMonth = useCallback(() => {
+    setCalendarMonth((currentMonth) => {
+      if (currentMonth === 11) {
+        setCalendarYear((currentYear) => currentYear + 1)
+        return 0
+      }
+      return currentMonth + 1
+    })
+  }, [])
 
   const readLocalStorageObject = <T,>(key: string, fallback: T): T => {
     try {
@@ -298,7 +320,7 @@ const ProgressContent: React.FC = () => {
 
   const closePracticePopup = () => setPracticePopup(null);
 
-  const navigatePracticePopup = (direction: -1 | 1) => {
+  const navigatePracticePopup = useCallback((direction: -1 | 1) => {
     setPracticePopup((prev) => {
       if (!prev) return prev;
       const totalGroups = prev.data.groups.length;
@@ -307,7 +329,33 @@ const ProgressContent: React.FC = () => {
       const nextIndex = (prev.activeGroupIndex + direction + totalGroups) % totalGroups;
       return { ...prev, activeGroupIndex: nextIndex };
     });
-  };
+  }, []);
+
+  useEffect(() => {
+    const handleGestureNext = () => {
+      if (practicePopup && practicePopup.data.groups.length > 1) {
+        navigatePracticePopup(1);
+        return;
+      }
+      goToNextMonth();
+    };
+
+    const handleGesturePrev = () => {
+      if (practicePopup && practicePopup.data.groups.length > 1) {
+        navigatePracticePopup(-1);
+        return;
+      }
+      goToPreviousMonth();
+    };
+
+    window.addEventListener('app:gesture:navigate-next', handleGestureNext as EventListener);
+    window.addEventListener('app:gesture:navigate-prev', handleGesturePrev as EventListener);
+
+    return () => {
+      window.removeEventListener('app:gesture:navigate-next', handleGestureNext as EventListener);
+      window.removeEventListener('app:gesture:navigate-prev', handleGesturePrev as EventListener);
+    };
+  }, [practicePopup, goToNextMonth, goToPreviousMonth, navigatePracticePopup]);
 
   const exportTransferMemory = () => {
     try {
@@ -1037,6 +1085,59 @@ const ProgressContent: React.FC = () => {
     });
   };
 
+  // Calendar logic
+  const calendarMonthName = new Date(calendarYear, calendarMonth, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
+  
+  const getDaysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate();
+  const getFirstDayOfMonth = (year: number, month: number) => new Date(year, month, 1).getDay();
+  
+  const generateCalendarDays = () => {
+    const daysInMonth = getDaysInMonth(calendarYear, calendarMonth);
+    const firstDay = getFirstDayOfMonth(calendarYear, calendarMonth);
+    const daysInPrevMonth = getDaysInMonth(calendarYear, calendarMonth === 0 ? 11 : calendarMonth - 1);
+    
+    const today = new Date();
+    const isCurrentMonth = today.getFullYear() === calendarYear && today.getMonth() === calendarMonth;
+    const todayDate = today.getDate();
+    
+    const days: Array<{ date: number; isCurrentMonth: boolean; isToday: boolean; hasActivity: boolean }> = [];
+    
+    // Previous month days
+    for (let i = firstDay - 1; i >= 0; i--) {
+      days.push({
+        date: daysInPrevMonth - i,
+        isCurrentMonth: false,
+        isToday: false,
+        hasActivity: false,
+      });
+    }
+    
+    // Current month days
+    for (let i = 1; i <= daysInMonth; i++) {
+      days.push({
+        date: i,
+        isCurrentMonth: true,
+        isToday: isCurrentMonth && i === todayDate,
+        hasActivity: false, // Could be enhanced to track actual activity
+      });
+    }
+    
+    // Next month days
+    const remainingDays = 42 - days.length; // 6 rows × 7 days
+    for (let i = 1; i <= remainingDays; i++) {
+      days.push({
+        date: i,
+        isCurrentMonth: false,
+        isToday: false,
+        hasActivity: false,
+      });
+    }
+    
+    return days;
+  };
+  
+  const calendarDays = generateCalendarDays();
+
   return (
     <div className="space-y-6 sm:space-y-8 animate-fade-in">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
@@ -1465,6 +1566,49 @@ const ProgressContent: React.FC = () => {
           <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_70%)] pointer-events-none" />
         </div>
       </div>
+
+      {/* Learning Calendar */}
+      <div className="max-w-[280px] sm:max-w-[320px] mx-auto space-y-3">
+        <div className="flex flex-col gap-3 rounded-2xl border border-slate-700 bg-slate-950/70 p-3">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={goToPreviousMonth}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500 hover:text-cyan-300 transition"
+            aria-label="Previous month"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <div className="text-center">
+            <p className="text-xs uppercase tracking-[0.32em] text-slate-400">calendar</p>
+            <h3 className="text-sm sm:text-base font-semibold text-slate-100">{calendarMonthName}</h3>
+          </div>
+          <button
+            type="button"
+            onClick={goToNextMonth}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500 hover:text-cyan-300 transition"
+            aria-label="Next month"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="grid grid-cols-7 gap-2 text-[11px] sm:text-[13px]">
+          {calendarDays.map((day, index) => (
+            <div
+              key={index}
+              className={`
+                aspect-square flex items-center justify-center rounded-2xl border border-slate-700
+                ${day.isCurrentMonth ? 'bg-slate-800 text-slate-100' : 'bg-slate-900/50 text-slate-500'}
+                ${day.isToday ? 'border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.35)]' : ''}
+                ${day.hasActivity ? 'bg-cyan-500/15 text-cyan-200' : ''}
+              `}
+            >
+              <span className="font-semibold leading-none">{day.date}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
 
       <section className="rounded-xl border border-cyan-500/25 bg-black/50 p-3 sm:p-4 backdrop-blur-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

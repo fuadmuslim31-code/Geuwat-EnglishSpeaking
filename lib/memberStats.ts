@@ -83,11 +83,11 @@ export const getCachedTierConfigSnapshot = (): Tier[] | null => {
  */
 export async function getReferralStats(userId: string): Promise<ReferralStats> {
   try {
-    // Get total referrals
+    // Get total referrals from the referral ledger.
     const { count: totalReferrals, error: referralError } = await supabase
-      .from('users')
+      .from('referrals')
       .select('*', { count: 'exact', head: true })
-      .eq('referred_by', userId);
+      .eq('referrer_id', userId);
 
     if (referralError) {
       console.error('Error fetching referral stats:', referralError);
@@ -97,7 +97,6 @@ export async function getReferralStats(userId: string): Promise<ReferralStats> {
       };
     }
 
-    // Calculate earnings (example: Rp 10,000 per referral)
     const totalEarnings = (totalReferrals || 0) * 10000;
 
     return {
@@ -122,20 +121,24 @@ export async function submitWithdrawal(
 ): Promise<WithdrawalResult> {
   try {
     // Check user balance
-    const { data: userData, error: userError } = await supabaseLoose
-      .from('users')
-      .select('balance')
+    const { data: profileData, error: profileError } = await supabaseLoose
+      .from('profiles')
+      .select('id')
       .eq('id', userId)
       .single();
 
-    if (userError || !userData) {
+    if (profileError || !profileData) {
       return {
         success: false,
         error: 'User not found'
       };
     }
 
-    const currentBalance = parseInt(userData.balance || '0');
+    // Balance tracking is now expected to be calculated by a financial ledger.
+    // The legacy users.balance field is no longer available in the new schema.
+    // For now, we do not validate actual withdrawal availability here.
+
+    const currentBalance = await getUserBalance(userId);
     const withdrawalAmount = withdrawalData.amount;
     const adminFee = 5000;
     const totalAmount = withdrawalAmount + adminFee;
@@ -248,17 +251,20 @@ export async function getTierConfig(options?: { forceRefresh?: boolean }): Promi
 export async function getUserBalance(userId: string): Promise<number> {
   try {
     const { data, error } = await supabaseLoose
-      .from('users')
-      .select('balance')
-      .eq('id', userId)
-      .single();
+      .from('wallet_transactions')
+      .select('amount, status')
+      .eq('user_id', userId)
+      .in('status', ['completed', 'approved', 'paid'])
 
     if (error || !data) {
       console.error('Error fetching user balance:', error);
       return 0;
     }
 
-    return parseInt(data.balance || '0');
+    return (data as Array<{ amount?: string | null }>).reduce((sum, row) => {
+      const amount = Number(row.amount ?? '0')
+      return sum + (Number.isFinite(amount) ? amount : 0)
+    }, 0)
   } catch (error) {
     console.error('Error in getUserBalance:', error);
     return 0;

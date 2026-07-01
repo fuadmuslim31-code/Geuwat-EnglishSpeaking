@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './defining-vs-non-defining-relative-clauses.css';
+import './defining-vs-non-defining.css';
 import '../../topic-layout.css';
 
 const CORE_ITEMS = [

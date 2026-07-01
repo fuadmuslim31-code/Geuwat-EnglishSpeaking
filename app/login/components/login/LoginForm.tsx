@@ -1,169 +1,58 @@
 'use client'
 
-import React from 'react'
-import { useRouter } from 'next/navigation'
-import { signIn } from '@/lib/auth'
-import { supabaseLoose } from '@/lib/supabase'
-import { getDeviceId } from '@/lib/device'
-import { NOTIFICATIONS_VIEW_ID, saveDashboardView } from '@/app/dashboard/dashboardView'
+import { useState } from 'react'
+import { signInWithGoogle } from '@/lib/auth'
 import { FormBackground } from './ui/FormBackground'
 import { LoginHeader } from './ui/LoginHeader'
-import { GearInputRow } from './form/GearInputRow'
-import { LoginButton } from './form/LoginButton'
 import { LoginErrorPopup } from './form/LoginErrorPopup'
 import { useHaptic } from '@/lib/haptic/useHaptic'
 import { useAudio } from '@/lib/audio/useAudio'
 
-interface LoginFormProps {
-  onLogin?: () => void
-}
-
-export const LoginForm: React.FC<LoginFormProps> = ({ onLogin }) => {
-  const router = useRouter()
+export const LoginForm = () => {
   const { triggerHaptic } = useHaptic()
   const { triggerCyberError } = useAudio()
   
-  const [isLoading, setIsLoading] = React.useState(false)
-  const [formData, setFormData] = React.useState({
-    email: '',
-    password: '',
-  })
-  const [activationState, setActivationState] = React.useState({
-    emailActive: false,
-    passwordActive: false,
-  })
-  const [showErrorPopup, setShowErrorPopup] = React.useState(false)
-  const [errorMessage, setErrorMessage] = React.useState('')
-  const [retryCount, setRetryCount] = React.useState(0)
-  const [showForgotPassword, setShowForgotPassword] = React.useState(false)
+  const [showErrorPopup, setShowErrorPopup] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
 
-  // Computed properties
-  const isFullyActive = activationState.emailActive && activationState.passwordActive
-  const isPartiallyActive = activationState.emailActive || activationState.passwordActive
-
-  // Handlers
-  const toggleEmailGear = () => {
-    setActivationState((prev) => ({ ...prev, emailActive: !prev.emailActive }))
-  }
-
-  const togglePasswordGear = () => {
-    setActivationState((prev) => ({
-      ...prev,
-      passwordActive: !prev.passwordActive,
-    }))
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+  const isFullyActive = false
+  const isPartiallyActive = false
 
   const closeErrorPopup = () => {
     setShowErrorPopup(false)
     setErrorMessage('')
-    setShowForgotPassword(false)
   }
 
-  const handleSubmit = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault()
-
-    if (!isFullyActive) {
-      triggerHaptic('error')
-      setErrorMessage('Silakan aktifkan kedua roda gigi keamanan terlebih dahulu!')
-      setShowErrorPopup(true)
-      return
-    }
-
-    setIsLoading(true)
+  const handleGoogleSignIn = async () => {
+    setIsGoogleLoading(true)
+    setShowErrorPopup(false)
+    setErrorMessage('')
 
     try {
-      // Use real Supabase authentication
-      const result = await signIn(formData.email, formData.password)
-      
-      if (!result.success) {
-        console.error('❌ Supabase auth error:', result.error)
+      const result = await signInWithGoogle()
+
+      if (result.error) {
+        console.error('❌ Google auth error:', result.error)
         triggerHaptic('error')
         triggerCyberError()
-        
-        // Handle different error types with appropriate messages
-        let displayMessage = ''
-        let shouldShowForgotPassword = false
-        let shouldRetry = false
-        
-        if (result.errorType === 'credentials') {
-          displayMessage = 'Email atau kata sandi salah. Silakan periksa kembali.'
-          shouldShowForgotPassword = true
-        } else if (result.errorType === 'network') {
-          displayMessage = 'Koneksi internet bermasalah. Periksa koneksi Anda dan coba lagi.'
-          shouldRetry = retryCount < 1
-        } else {
-          displayMessage = `Gagal login: ${result.error}`
-        }
-        
-        setErrorMessage(displayMessage)
-        setShowForgotPassword(shouldShowForgotPassword)
+        setErrorMessage('Gagal masuk dengan Google. Silakan coba lagi.')
         setShowErrorPopup(true)
-        setIsLoading(false)
-        
-        // Auto-retry for network errors
-        if (shouldRetry) {
-          setRetryCount((prev) => prev + 1)
-          setTimeout(() => {
-            handleSubmit()
-          }, 1200)
-        }
         return
       }
 
-      const deviceId = getDeviceId()
-      if (deviceId) {
-        const deviceLabel = /Mobi|Android/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop'
-        const { error: deviceError } = await supabaseLoose.rpc('register_device', {
-          p_device_id: deviceId,
-          p_label: deviceLabel,
-          p_user_agent: navigator.userAgent,
-          p_ip: null,
-        })
-
-        if (deviceError) {
-          if (deviceError.message?.includes('MAX_DEVICE_REACHED')) {
-            const userId = result.userId
-            if (userId) {
-              const { data: recheckDeviceRaw } = await supabaseLoose
-                .from('devices')
-                .select('id, revoked')
-                .eq('user_id', userId)
-                .eq('device_id', deviceId)
-                .maybeSingle()
-              const recheckDevice = recheckDeviceRaw as { id: string; revoked: boolean } | null
-
-              if (!recheckDevice || recheckDevice.revoked) {
-                router.push('/device-pairing')
-                return
-              }
-            } else {
-              router.push('/device-pairing')
-              return
-            }
-          }
-          console.warn('Device registration error:', deviceError.message)
-        }
+      if (result.url) {
+        window.location.assign(result.url)
       }
-
-      console.log('✅ Login successful')
-      triggerHaptic('success')
-      onLogin?.()
-      saveDashboardView(NOTIFICATIONS_VIEW_ID)
-      router.push('/dashboard')
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Terjadi kesalahan saat masuk.'
-      console.error('❌ Unexpected login error:', err)
+      const message = err instanceof Error ? err.message : 'Terjadi kesalahan saat menggunakan Google Auth.'
+      console.error('❌ Unexpected Google auth error:', err)
       triggerHaptic('error')
       triggerCyberError()
       setErrorMessage(message)
       setShowErrorPopup(true)
     } finally {
-      setIsLoading(false)
+      setIsGoogleLoading(false)
     }
   }
 
@@ -177,17 +66,15 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLogin }) => {
         isOpen={showErrorPopup}
         errorMessage={errorMessage}
         onClose={closeErrorPopup}
-        showForgotPassword={showForgotPassword}
       />
       {showErrorPopup && (
         <div className="mt-3 text-center">
           <button
             type="button"
-            onClick={() => handleSubmit()}
-            disabled={isLoading}
-            className="inline-flex items-center justify-center rounded-full border border-amber-400/60 px-4 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-400/10 disabled:opacity-50"
+            onClick={closeErrorPopup}
+            className="inline-flex items-center justify-center rounded-full border border-amber-400/60 px-4 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-400/10"
           >
-            Coba lagi
+            Tutup
           </button>
         </div>
       )}
@@ -200,42 +87,39 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLogin }) => {
           isPartiallyActive={isPartiallyActive}
         />
 
-        <form onSubmit={handleSubmit} className="space-y-8">
-          {/* Email Field - Right Gear (Pink/Fuchsia Theme) */}
-          <GearInputRow
-            variant="right"
-            type="email"
-            name="email"
-            placeholder="Alamat Email"
-            value={formData.email}
-            isActive={activationState.emailActive}
-            onToggle={toggleEmailGear}
-            onChange={handleChange}
-            // Explicit Styling
-            gearColorClass="text-fuchsia-500"
-            containerShadowClass="shadow-fuchsia-500/5"
-            innerGlowClass="bg-fuchsia-500/5"
-          />
+        <div className="space-y-6">
+          <div className="rounded-3xl border border-slate-700/70 bg-slate-950/70 px-6 py-6 text-center shadow-[0_0_30px_rgba(15,23,42,0.35)]">
+            <p className="text-sm leading-6 text-slate-300">
+              Masuk menggunakan akun Google Anda. Setelah berhasil, Anda akan diarahkan ke dashboard.
+            </p>
+          </div>
 
-          {/* Password Field - Left Gear (Purple/Violet Theme) */}
-          <GearInputRow
-            variant="left"
-            type="password"
-            name="password"
-            placeholder="Kata Sandi"
-            value={formData.password}
-            isActive={activationState.passwordActive}
-            onToggle={togglePasswordGear}
-            onChange={handleChange}
-            // Explicit Styling
-            gearColorClass="text-violet-500"
-            containerShadowClass="shadow-violet-500/5"
-            innerGlowClass="bg-violet-500/5"
-          />
-
-          {/* Submit Action */}
-          <LoginButton isLoading={isLoading} isEnabled={isFullyActive} />
-        </form>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={handleGoogleSignIn}
+              disabled={isGoogleLoading}
+              className="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/90 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 disabled:cursor-wait disabled:opacity-60"
+            >
+              {isGoogleLoading ? (
+                <span className="flex items-center gap-2">
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
+                  Memuat...
+                </span>
+              ) : (
+                <>
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.64 9.2045C17.64 8.5645 17.584 7.951 17.476 7.3575H9V10.8425H13.84C13.6925 11.8755 13.097 12.7125 12.1545 13.3095V15.567H14.9515C16.7215 14.031 17.64 11.778 17.64 9.2045Z" fill="#4285F4"/>
+                    <path d="M9 18C11.43 18 13.45 17.1555 14.9515 15.567L12.1545 13.3095C11.3655 13.8775 10.3255 14.1825 9 14.1825C6.6555 14.1825 4.66125 12.7135 3.8565 10.6705H1.0035V12.981C2.5005 15.9955 5.502 18 9 18Z" fill="#34A853"/>
+                    <path d="M3.8565 10.6705C3.702 10.1425 3.6255 9.579 3.6255 9C3.6255 8.421 3.702 7.8575 3.8565 7.3295V5.019H1.0035C0.3675 6.37725 0 7.8825 0 9.0005C0 10.1185 0.3675 11.6235 1.0035 12.981L3.8565 10.6705Z" fill="#FBBC05"/>
+                    <path d="M9 3.8175C10.3205 3.8175 11.4805 4.2835 12.318 5.1645L14.994 2.4885C13.4395 1.0155 11.43 0 9 0C5.502 0 2.5005 2.00475 1.0035 5.019L3.8565 7.3295C4.66125 5.286 6.6555 3.8175 9 3.8175Z" fill="#EA4335"/>
+                  </svg>
+                  Masuk dengan Google
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   )

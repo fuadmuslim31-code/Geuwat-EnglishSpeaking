@@ -1,10 +1,11 @@
-'use client'
+﻿'use client'
 
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { clearStoredUser, getStoredUser } from '@/lib/auth'
 import { getDeviceId } from '@/lib/device'
-import type { User } from '@/types/database'
+import type { Profile, User, UserSubscription } from '@/types/database'
 
 type SessionHealth = 'healthy' | 'degraded'
 type DegradedReason = 'network' | 'auth' | 'data'
@@ -48,22 +49,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [sessionHealth, setSessionHealth] = useState<SessionHealth>('healthy')
   const [degradedReason, setDegradedReason] = useState<DegradedReason | null>(null)
 
-  const userRef = React.useRef<User | null>(null)
-  const hasSessionRef = React.useRef(false)
-  const idleTimerRef = React.useRef<number | null>(null)
-  const absoluteTimerRef = React.useRef<number | null>(null)
-  const offlineDebounceRef = React.useRef<number | null>(null)
-  const userFetchRef = React.useRef<{ userId: string; promise: Promise<User | null> } | null>(null)
-  const deviceCheckInFlightRef = React.useRef<Promise<void> | null>(null)
-  const lastVerifiedSessionUserIdRef = React.useRef<string | null>(null)
-  const lastActivityRef = React.useRef<number>(Date.now())
-  const lastActivityPersistedAtRef = React.useRef<number>(0)
-  const sessionHealthRef = React.useRef<SessionHealth>('healthy')
-  const degradedReasonRef = React.useRef<DegradedReason | null>(null)
-  const manualSignOutRef = React.useRef(false)
+  const userRef = useRef<User | null>(null)
+  const hasSessionRef = useRef(false)
+  const idleTimerRef = useRef<number | null>(null)
+  const absoluteTimerRef = useRef<number | null>(null)
+  const offlineDebounceRef = useRef<number | null>(null)
+  const userFetchRef = useRef<{ userId: string; promise: Promise<User | null> } | null>(null)
+  const deviceCheckInFlightRef = useRef<Promise<void> | null>(null)
+  const logoutInProgressRef = useRef(false)
+  const lastVerifiedSessionUserIdRef = useRef<string | null>(null)
+  const lastActivityRef = useRef<number>(Date.now())
+  const lastActivityPersistedAtRef = useRef<number>(0)
+  const sessionHealthRef = useRef<SessionHealth>('healthy')
+  const degradedReasonRef = useRef<DegradedReason | null>(null)
+  const manualSignOutRef = useRef(false)
   const isDev = process.env.NODE_ENV === 'development'
 
-  // Auto sign-out timer dimatikan agar sesi belajar tidak terputus.
   const autoSessionTimeoutEnabled = false
   const idleTimeoutMs = 15 * 60 * 1000
   const absoluteTimeoutMs = 24 * 60 * 60 * 1000
@@ -157,12 +158,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       currentUserId: userRef.current?.id ?? null,
     })
 
-    // Keep a safe user snapshot when cache still belongs to active session.
     if (hasMatchingCache && cachedUser) {
       setUserSafe(cachedUser)
       setAuthIssue(null)
     } else {
-      // Prevent stale cross-account state if session changed but profile row not ready yet.
       setUserSafe(null)
       setAuthIssue('Data akun belum siap. Coba refresh halaman.')
     }
@@ -227,13 +226,60 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const fetchUserData = async (userId: string): Promise<User | null> => {
-    const { data: userData, error } = await supabase
-      .from('users')
-      .select('id, email, fullname, whatsapp, tier, balance, referral_code, role, status, created_at, subscription_expires_at')
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('id, email, full_name, avatar_url, updated_at')
       .eq('id', userId)
-      .single()
-    if (error || !userData) return null
-    return userData as User
+      .single() as { data: Profile | null; error: unknown }
+
+    const { data: subscription } = await supabase
+      .from('user_subscriptions')
+      .select('status, end_date')
+      .eq('user_id', userId)
+      .single() as { data: UserSubscription | null; error: unknown }
+
+    if (profileError || !profile) return null
+
+    const subscriptionData = subscription ?? null
+
+    const normalizeSubscriptionStatus = (status: string | null, endDate: string | null) => {
+      const normalized = typeof status === 'string' ? status.toLowerCase() : ''
+      const inactiveStatuses = new Set(['inactive', 'suspend', 'ban', 'unpaid', 'expired', 'free'])
+
+      if (inactiveStatuses.has(normalized)) {
+        return 'inactive'
+      }
+
+      if (endDate) {
+        const expiry = new Date(endDate)
+        if (!Number.isNaN(expiry.getTime()) && expiry.getTime() <= Date.now()) {
+          return 'inactive'
+        }
+      }
+
+      return 'active'
+    }
+
+    return {
+      id: profile.id,
+      email: profile.email ?? '',
+      fullname: profile.full_name ?? '',
+      avatar_url: profile.avatar_url ?? null,
+      whatsapp: null,
+      role: 'member',
+      status: normalizeSubscriptionStatus(subscriptionData?.status ?? null, subscriptionData?.end_date ?? null),
+      tier: 'Rookie',
+      tier_period: null,
+      referral_code: '',
+      referred_by: null,
+      membership_start: null,
+      subscription_expires_at: subscriptionData?.end_date ?? null,
+      balance: '0',
+      referral_period: new Date().toISOString().slice(0, 7),
+      monthly_referral_count: 0,
+      created_at: profile.updated_at ?? new Date().toISOString(),
+      updated_at: profile.updated_at ?? null,
+    } as User
   }
 
   const fetchUserDataDedup = async (userId: string) => {
@@ -254,6 +300,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const finalizeLogout = (reason: string) => {
     logAuthDebug('session:final-logout', { reason })
+    logoutInProgressRef.current = true
     setHasSessionSafe(false)
     setUserSafe(null)
     setSessionHealthSafe('healthy')
@@ -262,7 +309,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     lastVerifiedSessionUserIdRef.current = null
     localStorage.removeItem('auth_session_start')
     localStorage.removeItem('auth_last_activity')
+    clearStoredUser(false)
     setCachedUser(null)
+    logoutInProgressRef.current = false
   }
 
   const handleSessionRecovered = (sessionUser: { id: string }) => {
@@ -284,8 +333,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return false
     }
 
-    // Security: never treat cached profile/localStorage as an authenticated session.
-    // If Supabase session is missing, we log out and require a fresh login.
     const cachedUser = getCachedUser()
     const currentUser = userRef.current
     const hadUser = !!cachedUser || !!currentUser
@@ -300,7 +347,197 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return false
   }
 
-  // This effect intentionally runs once to wire auth listeners and timers.
+  const verifyDeviceAccess = async (sessionUserId: string, reason: 'initial' | 'auth-change') => {
+    const currentPath = typeof window !== 'undefined' ? window.location.pathname : ''
+    if (currentPath !== '/dashboard') {
+      logAuthDebug('verifyDeviceAccess:skip-non-dashboard', { reason, currentPath })
+      return
+    }
+
+    if (lastVerifiedSessionUserIdRef.current === sessionUserId) {
+      logAuthDebug('verifyDeviceAccess:skip-already-verified', { reason, sessionUserId })
+      return
+    }
+
+    if (deviceCheckInFlightRef.current) {
+      logAuthDebug('verifyDeviceAccess:skip-in-flight', { reason, sessionUserId })
+      return deviceCheckInFlightRef.current
+    }
+
+    const runCheck = async () => {
+      logAuthDebug('verifyDeviceAccess:start', { reason, sessionUserId })
+      const deviceId = getDeviceId()
+      if (!deviceId) {
+        logAuthDebug('verifyDeviceAccess:no-device-id -> pairing redirect')
+        router.replace('/device-pairing')
+        return
+      }
+
+      const { data, error } = await (supabase as any)
+        .from('devices')
+        .select('id, revoked')
+        .eq('user_id', sessionUserId)
+        .eq('device_id', deviceId)
+        .maybeSingle()
+
+      if (error) {
+        console.warn('Device check error:', (error as Error).message)
+        logAuthDebug('verifyDeviceAccess:error', { message: (error as Error).message })
+
+        if ((error as Error).message.includes('Invalid API key')) {
+          setAuthIssue('Kunci Supabase publik tidak valid. Periksa NEXT_PUBLIC_SUPABASE_ANON_KEY.')
+          setNotice('Kunci Supabase publik tidak valid. Silakan perbaiki konfigurasi env.')
+          setSessionHealthSafe('degraded', 'auth')
+        }
+
+        return
+      }
+
+      if (!data) {
+        const { error: registerError } = await (supabase as any).rpc('register_device', {
+          p_device_id: deviceId,
+          p_label: /Mobi|Android/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+          p_user_agent: navigator.userAgent,
+          p_ip: null,
+        })
+
+        if (registerError) {
+          if (registerError.message?.includes('MAX_DEVICE_REACHED')) {
+            const { data: recheckDevice } = await (supabase as any)
+              .from('devices')
+              .select('id, revoked')
+              .eq('user_id', sessionUserId)
+              .eq('device_id', deviceId)
+              .maybeSingle()
+
+            if (!recheckDevice || recheckDevice.revoked) {
+              logAuthDebug('verifyDeviceAccess:final-redirect-pairing', { reason, sessionUserId })
+              router.replace('/device-pairing')
+              return
+            }
+
+            lastVerifiedSessionUserIdRef.current = sessionUserId
+            logAuthDebug('verifyDeviceAccess:recheck-success', { reason, sessionUserId })
+            return
+          }
+
+          console.warn('Device register error:', (registerError as Error).message)
+          logAuthDebug('verifyDeviceAccess:register-error-no-redirect', {
+            reason,
+            message: (registerError as Error).message,
+          })
+          return
+        }
+
+        lastVerifiedSessionUserIdRef.current = sessionUserId
+        logAuthDebug('verifyDeviceAccess:register-success', { reason, sessionUserId })
+        return
+      }
+
+      if (data?.revoked) {
+        finalizeLogout('verifyDeviceAccess:revoked')
+        logAuthDebug('verifyDeviceAccess:revoked -> pairing redirect')
+        router.replace('/device-pairing')
+        return
+      }
+
+      lastVerifiedSessionUserIdRef.current = sessionUserId
+      logAuthDebug('verifyDeviceAccess:success', { reason, sessionUserId })
+    }
+
+    const checkPromise = runCheck().finally(() => {
+      deviceCheckInFlightRef.current = null
+    })
+    deviceCheckInFlightRef.current = checkPromise
+    return checkPromise
+  }
+
+  const loadStoredSession = async () => {
+    try {
+      if (typeof window !== 'undefined' && !navigator.onLine) {
+        setSessionHealthSafe('degraded', 'network')
+        setNotice('Koneksi tidak stabil. Mode belajar tetap berjalan.')
+        logAuthDebug('loadStoredSession:offline-start')
+      }
+
+      const storedUser = getStoredUser()
+      if (!storedUser) {
+        const hadUser = !!userRef.current
+        if (hadUser) {
+          handleSessionLoss({
+            source: 'initial-session',
+            reason: 'stored-user-missing',
+            sessionUser: null,
+          })
+        } else {
+          logAuthDebug('loadStoredSession:no-stored-user')
+          if (!logoutInProgressRef.current) {
+            finalizeLogout('initial-no-user')
+          }
+        }
+        setLoading(false)
+        return
+      }
+
+      handleSessionRecovered(storedUser)
+      setHasSessionSafe(true)
+      if (typeof window === 'undefined' || navigator.onLine) {
+        setSessionHealthSafe('healthy')
+      }
+
+      const cachedUser = getCachedUser()
+      if (cachedUser?.id === storedUser.id) {
+        setUserSafe(cachedUser)
+      } else {
+        setUserSafe(storedUser)
+      }
+
+      void verifyDeviceAccess(storedUser.id, 'initial')
+      if (!cachedUser || cachedUser.id !== storedUser.id || !isCachedUserFresh()) {
+        try {
+          const userData = await fetchUserDataDedup(storedUser.id)
+          if (!userData) {
+            handleMissingUserData(storedUser.id, cachedUser, 'session-check')
+          } else {
+            setUserSafe(userData)
+            setCachedUser(userData)
+            setAuthIssue(null)
+          }
+        } catch (error) {
+          console.error('Error fetching user data on session check:', error)
+          if (!cachedUser || cachedUser.id !== storedUser.id) {
+            setUserSafe(null)
+          }
+          setAuthIssue('Gagal memuat data akun. Coba refresh halaman.')
+          setSessionHealthSafe('degraded', 'data')
+        }
+      }
+
+      const lastActivityStored = Number(localStorage.getItem('auth_last_activity')) || Date.now()
+      lastActivityRef.current = lastActivityStored
+      startSessionTimers()
+    } catch (error) {
+      if (isAbortLikeError(error)) {
+        logAuthDebug('loadStoredSession:aborted')
+        return
+      }
+
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+      if (errorMessage) {
+        console.error('Authentication error:', error)
+        logAuthDebug('loadStoredSession:error', { errorMessage })
+      }
+      handleSessionLoss({
+        source: 'initial-session',
+        reason: 'exception',
+        sessionUser: null,
+      })
+      setAuthIssue((prev) => prev ?? 'Terjadi kendala koneksi. Coba refresh halaman.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   useEffect(() => {
     const handleOnline = () => {
       clearOfflineDebounce()
@@ -319,8 +556,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }, OFFLINE_DEBOUNCE_MS)
     }
 
-    window.addEventListener('online', handleOnline)
-    window.addEventListener('offline', handleOffline)
     const activityEvents: Array<keyof WindowEventMap> = ['mousedown', 'keydown', 'touchstart']
     activityEvents.forEach((event) => window.addEventListener(event, bumpActivity, { passive: true }))
 
@@ -343,367 +578,53 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     document.addEventListener('visibilitychange', handleVisibilityChange)
     window.addEventListener('pagehide', handleLifecycleFlush, { passive: true })
     window.addEventListener('beforeunload', handleLifecycleFlush)
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+    window.addEventListener('auth-storage-change', loadStoredSession)
 
-    const verifyDeviceAccess = async (sessionUserId: string, reason: 'initial' | 'auth-change') => {
-      const currentPath = typeof window !== 'undefined' ? window.location.pathname : ''
-      // Only enforce automatic device check on dashboard load/refresh.
-      if (currentPath !== '/dashboard') {
-        logAuthDebug('verifyDeviceAccess:skip-non-dashboard', { reason, currentPath })
-        return
-      }
-
-      if (lastVerifiedSessionUserIdRef.current === sessionUserId) {
-        logAuthDebug('verifyDeviceAccess:skip-already-verified', { reason, sessionUserId })
-        return
-      }
-
-      if (deviceCheckInFlightRef.current) {
-        logAuthDebug('verifyDeviceAccess:skip-in-flight', { reason, sessionUserId })
-        return deviceCheckInFlightRef.current
-      }
-
-      const runCheck = async () => {
-        logAuthDebug('verifyDeviceAccess:start', { reason, sessionUserId })
-        const deviceId = getDeviceId()
-        if (!deviceId) {
-          logAuthDebug('verifyDeviceAccess:no-device-id -> pairing redirect')
-          router.replace('/device-pairing')
-          return
-        }
-
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const { data, error } = await (supabase as any)
-          .from('devices')
-          .select('id, revoked')
-          .eq('user_id', sessionUserId)
-          .eq('device_id', deviceId)
-          .maybeSingle()
-
-        if (error) {
-          console.warn('Device check error:', error.message)
-          logAuthDebug('verifyDeviceAccess:error', { message: error.message })
-          return
-        }
-
-        if (!data) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const { error: registerError } = await (supabase as any).rpc('register_device', {
-            p_device_id: deviceId,
-            p_label: /Mobi|Android/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
-            p_user_agent: navigator.userAgent,
-            p_ip: null,
-          })
-
-          if (registerError) {
-            if (registerError.message?.includes('MAX_DEVICE_REACHED')) {
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              const { data: recheckDevice } = await (supabase as any)
-                .from('devices')
-                .select('id, revoked')
-                .eq('user_id', sessionUserId)
-                .eq('device_id', deviceId)
-                .maybeSingle()
-
-              if (!recheckDevice || recheckDevice.revoked) {
-                logAuthDebug('verifyDeviceAccess:final-redirect-pairing', { reason, sessionUserId })
-                router.replace('/device-pairing')
-                return
-              }
-
-              lastVerifiedSessionUserIdRef.current = sessionUserId
-              logAuthDebug('verifyDeviceAccess:recheck-success', { reason, sessionUserId })
-              return
-            }
-
-            console.warn('Device register error:', registerError.message)
-            logAuthDebug('verifyDeviceAccess:register-error-no-redirect', {
-              reason,
-              message: registerError.message,
-            })
-            return
-          }
-
-          lastVerifiedSessionUserIdRef.current = sessionUserId
-          logAuthDebug('verifyDeviceAccess:register-success', { reason, sessionUserId })
-          return
-        }
-
-        if (data?.revoked) {
-          await supabase.auth.signOut()
-          lastVerifiedSessionUserIdRef.current = null
-          logAuthDebug('verifyDeviceAccess:revoked -> pairing redirect')
-          router.replace('/device-pairing')
-          return
-        }
-
-        lastVerifiedSessionUserIdRef.current = sessionUserId
-        logAuthDebug('verifyDeviceAccess:success', { reason, sessionUserId })
-      }
-
-      const checkPromise = runCheck().finally(() => {
-        deviceCheckInFlightRef.current = null
-      })
-      deviceCheckInFlightRef.current = checkPromise
-      return checkPromise
-    }
-
-    const getSession = async () => {
-      try {
-        if (typeof window !== 'undefined' && !navigator.onLine) {
-          setSessionHealthSafe('degraded', 'network')
-          setNotice('Koneksi tidak stabil. Mode belajar tetap berjalan.')
-          logAuthDebug('getSession:offline-start')
-        }
-
-        const { data: { session } } = await supabase.auth.getSession() as {
-          data: { session: { user: { id: string } } | null }
-        }
-        const sessionUser = session?.user || null
-
-        if (!sessionUser) {
-          handleSessionLoss({
-            source: 'initial-session',
-            reason: 'session-null',
-            sessionUser,
-          })
-          return
-        }
-
-        handleSessionRecovered(sessionUser)
-        setHasSessionSafe(true)
-        if (typeof window === 'undefined' || navigator.onLine) {
-          setSessionHealthSafe('healthy')
-        }
-
-        const cachedUser = getCachedUser()
-        if (cachedUser?.id === sessionUser.id) {
-          setUserSafe(cachedUser)
-        }
-
-        void verifyDeviceAccess(sessionUser.id, 'initial')
-        if (!cachedUser || cachedUser.id !== sessionUser.id || !isCachedUserFresh()) {
-          ;(async () => {
-            try {
-              const userData = await fetchUserDataDedup(sessionUser.id)
-              if (!userData) {
-                handleMissingUserData(sessionUser.id, cachedUser, 'session-check')
-                return
-              }
-              setUserSafe(userData)
-              setCachedUser(userData)
-              setAuthIssue(null)
-            } catch (error) {
-              console.error('Error fetching user data on session check:', error)
-              if (!cachedUser || cachedUser.id !== sessionUser.id) {
-                setUserSafe(null)
-              }
-              setAuthIssue('Gagal memuat data akun. Coba refresh halaman.')
-              setSessionHealthSafe('degraded', 'data')
-            }
-          })()
-        }
-
-        const lastActivityStored = Number(localStorage.getItem('auth_last_activity')) || Date.now()
-        lastActivityRef.current = lastActivityStored
-        startSessionTimers()
-      } catch (error) {
-        if (isAbortLikeError(error)) {
-          logAuthDebug('getSession:aborted')
-          return
-        }
-
-        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-        if (errorMessage) {
-          console.error('Authentication error:', error)
-          logAuthDebug('getSession:error', { errorMessage })
-        }
-        handleSessionLoss({
-          source: 'initial-session',
-          reason: 'exception',
-          sessionUser: null,
-        })
-        setAuthIssue((prev) => prev ?? 'Terjadi kendala koneksi. Coba refresh halaman.')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    void getSession()
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      const sessionUser = session?.user || null
-      logAuthDebug('auth:event', event, { hasSession: !!sessionUser })
-      setLoading(false)
-
-      if (event === 'INITIAL_SESSION' && !sessionUser) {
-        // Initial null session is already handled by getSession() on mount.
-        logAuthDebug('auth:initial-session-null:skip-duplicate')
-        return
-      }
-
-      if (event === 'TOKEN_REFRESHED') {
-        logAuthDebug('auth:token-refreshed -> skip heavy checks')
-        return
-      }
-
-      if (event === 'SIGNED_OUT' || !sessionUser) {
-        handleSessionLoss({
-          source: 'auth-change',
-          reason: `event:${event}`,
-          sessionUser: null,
-        })
-        return
-      }
-
-      handleSessionRecovered(sessionUser)
-      setHasSessionSafe(true)
-      const cachedUser = getCachedUser()
-      if (cachedUser?.id === sessionUser.id) {
-        setUserSafe(cachedUser)
-      }
-
-      // Device access check intentionally runs only on initial page load/refresh.
-      // It is skipped on auth change events to avoid reset-like behavior while learning.
-
-      try {
-        if (!cachedUser || cachedUser.id !== sessionUser.id || !isCachedUserFresh()) {
-          const userData = await fetchUserDataDedup(sessionUser.id)
-          if (!userData) {
-            handleMissingUserData(sessionUser.id, cachedUser, 'auth-change')
-            return
-          }
-          setUserSafe(userData)
-          setCachedUser(userData)
-          setAuthIssue(null)
-          if (typeof window === 'undefined' || navigator.onLine) {
-            setSessionHealthSafe('healthy')
-          }
-        }
-      } catch (error) {
-        console.error('Error fetching user data on auth change:', error)
-        if (!cachedUser || cachedUser.id !== sessionUser.id) {
-          setUserSafe(null)
-        }
-        setAuthIssue('Gagal memuat data akun. Coba refresh halaman.')
-        setSessionHealthSafe('degraded', 'data')
-      }
-
-      const lastActivityStored = Number(localStorage.getItem('auth_last_activity')) || Date.now()
-      lastActivityRef.current = lastActivityStored
-      startSessionTimers()
-    })
+    void loadStoredSession()
 
     return () => {
-      subscription.unsubscribe()
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
       activityEvents.forEach((event) => window.removeEventListener(event, bumpActivity))
       document.removeEventListener('visibilitychange', handleVisibilityChange)
       window.removeEventListener('pagehide', handleLifecycleFlush)
       window.removeEventListener('beforeunload', handleLifecycleFlush)
+      window.removeEventListener('auth-storage-change', loadStoredSession)
       clearSessionTimers()
       clearOfflineDebounce()
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const signUp = async (email: string, password: string, userData: Partial<User>) => {
-    try {
-      const { data: authData, error: authError } = await supabase.auth.signUp({
-        email,
-        password,
-      })
-
-      if (authError) {
-        return { success: false, error: authError.message }
-      }
-
-      if (authData.user) {
-        const { error: userError } = await supabase
-          .from('users')
-          .insert({
-            email: userData.email || email,
-            fullname: userData.fullname || '',
-            whatsapp: userData.whatsapp || null,
-            role: 'member',
-            status: 'unpaid',
-            tier: 'Rookie',
-            tier_period: null,
-            membership_start: null,
-            subscription_expires_at: null,
-            referred_by: userData.referred_by || null,
-            balance: '0',
-            referral_period: new Date().toISOString().slice(0, 7),
-            monthly_referral_count: 0,
-          } as never)
-
-        if (userError) {
-          console.error('Error creating user record:', userError)
-          return { success: false, error: 'Failed to create user record' }
-        }
-
-        return { success: true }
-      }
-
-      return { success: false, error: 'Unknown error occurred' }
-    } catch (error) {
-      console.error('Sign up error:', error)
-      return { success: false, error: 'An unexpected error occurred' }
+    return {
+      success: false,
+      error: 'Signup dengan email dan password tidak didukung. Gunakan Google.',
     }
   }
 
   const signIn = async (email: string, password: string) => {
-    try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      })
-
-      if (error) {
-        return { success: false, error: error.message }
-      }
-
-      if (data.user) {
-        manualSignOutRef.current = false
-        const now = Date.now()
-        localStorage.setItem('auth_session_start', String(now))
-        localStorage.setItem('auth_last_activity', String(now))
-        lastActivityRef.current = now
-        startSessionTimers()
-        return { success: true }
-      }
-
-      return { success: false, error: 'Unknown error occurred' }
-    } catch (error) {
-      console.error('Sign in error:', error)
-      return { success: false, error: 'An unexpected error occurred' }
+    return {
+      success: false,
+      error: 'Login dengan email dan password tidak didukung. Gunakan Google.',
     }
   }
 
   const signOut = async () => {
     try {
       manualSignOutRef.current = true
-      logAuthDebug('session:manual-signout')
       clearSessionTimers()
       clearOfflineDebounce()
-      setUserSafe(null)
-      setHasSessionSafe(false)
-      setSessionHealthSafe('healthy')
-      setNotice(null)
-      setAuthIssue(null)
-      localStorage.removeItem('auth_session_start')
-      localStorage.removeItem('auth_last_activity')
-      localStorage.removeItem(CACHED_USER_KEY)
-      localStorage.removeItem(CACHED_USER_AT_KEY)
-      await supabase.auth.signOut()
-      manualSignOutRef.current = false
+      finalizeLogout('manual-signout')
     } catch (error) {
       console.error('Sign out error:', error)
+    } finally {
       manualSignOutRef.current = false
     }
   }
 
-  const value = {
+  const value: AuthContextType = {
     user,
     hasSession,
     loading,
@@ -726,3 +647,4 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     </AuthContext.Provider>
   )
 }
+

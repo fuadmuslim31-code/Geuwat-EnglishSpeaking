@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './pronouns-subject-object-possessive-reflexive.css';
+import './pronouns-reflexive.css';
 import '../../topic-layout.css';
 
 const PRONOUN_SETS = [

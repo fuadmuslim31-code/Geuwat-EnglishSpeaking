@@ -7,14 +7,12 @@ interface LoginErrorPopupProps {
   isOpen: boolean
   errorMessage: string
   onClose: () => void
-  showForgotPassword?: boolean
 }
 
 export const LoginErrorPopup: React.FC<LoginErrorPopupProps> = ({
   isOpen,
   errorMessage,
   onClose,
-  showForgotPassword = false,
 }) => {
   if (!isOpen) return null
 
@@ -36,7 +34,7 @@ export const LoginErrorPopup: React.FC<LoginErrorPopupProps> = ({
           <div className="space-y-1">
             <h3 className="text-xl font-bold text-white tracking-wide">Login Failed</h3>
             <p className="text-slate-400 text-sm leading-relaxed">
-              {errorMessage || 'Incorrect email or password.'}
+              {errorMessage || 'Terjadi kesalahan saat masuk. Silakan coba lagi.'}
             </p>
           </div>
 
@@ -49,14 +47,6 @@ export const LoginErrorPopup: React.FC<LoginErrorPopupProps> = ({
               <RotateCcw className="w-4 h-4" />
               <span>Coba Lagi</span>
             </button>
-            {showForgotPassword && (
-              <a
-                href="/forgot-password"
-                className="block text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4"
-              >
-                Lupa kata sandi?
-              </a>
-            )}
           </div>
         </div>
       </div>

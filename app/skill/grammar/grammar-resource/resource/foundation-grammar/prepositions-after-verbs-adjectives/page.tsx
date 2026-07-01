@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './prepositions-after-verbs-and-adjectives-depend-on-interested-in-good-at.css';
+import './prepositions-after-verbs-adjectives.css';
 import '../../topic-layout.css';
 
 const VERB_PREP = [

@@ -27,6 +27,30 @@ export interface Database {
         Insert: Omit<Database['public']['Tables']['users']['Row'], 'id' | 'created_at' | 'referral_code'>
         Update: Partial<Database['public']['Tables']['users']['Insert']>
       }
+      profiles: {
+        Row: {
+          id: string
+          email: string | null
+          full_name: string | null
+          avatar_url: string | null
+          updated_at: string | null
+        }
+        Insert: Omit<Database['public']['Tables']['profiles']['Row'], 'id'>
+        Update: Partial<Database['public']['Tables']['profiles']['Insert']>
+      }
+      user_subscriptions: {
+        Row: {
+          id: number
+          user_id: string
+          status: string
+          start_date: string
+          end_date: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: Omit<Database['public']['Tables']['user_subscriptions']['Row'], 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Database['public']['Tables']['user_subscriptions']['Insert']>
+      }
       tiers: {
         Row: {
           id: string
@@ -265,9 +289,29 @@ export interface Database {
 }
 
 // Export commonly used types
-export type User = Database['public']['Tables']['users']['Row']
+export type User = {
+  id: string
+  email: string | null
+  fullname: string | null
+  avatar_url: string | null
+  updated_at: string | null
+  status?: string
+  tier?: 'Rookie' | 'Pro' | 'Legend'
+  whatsapp?: string | null
+  role?: 'member' | 'admin'
+  balance?: string | null
+  referral_code?: string | null
+  subscription_expires_at?: string | null
+  created_at?: string
+}
 export type UserInsert = Database['public']['Tables']['users']['Insert']
 export type UserUpdate = Database['public']['Tables']['users']['Update']
+export type Profile = Database['public']['Tables']['profiles']['Row']
+export type ProfileInsert = Database['public']['Tables']['profiles']['Insert']
+export type ProfileUpdate = Database['public']['Tables']['profiles']['Update']
+export type UserSubscription = Database['public']['Tables']['user_subscriptions']['Row']
+export type UserSubscriptionInsert = Database['public']['Tables']['user_subscriptions']['Insert']
+export type UserSubscriptionUpdate = Database['public']['Tables']['user_subscriptions']['Update']
 
 export type Tier = Database['public']['Tables']['tiers']['Row']
 export type TierInsert = Database['public']['Tables']['tiers']['Insert']

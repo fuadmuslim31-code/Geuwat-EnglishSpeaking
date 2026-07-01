@@ -1,5 +1,5 @@
-﻿import BackButton from '../../../../../components/BackButton';
-import './stative-vs-dynamic-verbs-simple-vs-continuous-meaning.css';
+import BackButton from '../../../../../components/BackButton';
+import './stative-vs-dynamic-verbs.css';
 import '../../topic-layout.css';
 
 const VERB_TYPES = [

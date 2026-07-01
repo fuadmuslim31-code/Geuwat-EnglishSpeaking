@@ -366,8 +366,7 @@ const StartJourney: React.FC = () => {
               className="flex-1 bg-black/40 border border-cyan-500/30 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-300 focus:shadow-[0_0_15px_rgba(34,211,238,0.22)] transition-all text-sm sm:text-base"
             />
             <button
-              type="button"
-              onClick={handleGenerate}
+              type="submit"
               disabled={loading}
               data-tour="dashboard-mission-enter"
               className="bg-cyan-500/90 hover:bg-cyan-400 disabled:bg-slate-800 disabled:cursor-not-allowed text-slate-950 disabled:text-slate-400 px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg font-display font-bold flex items-center justify-center gap-2 transition-all hover:shadow-[0_0_20px_rgba(34,211,238,0.38)] text-sm sm:text-base"

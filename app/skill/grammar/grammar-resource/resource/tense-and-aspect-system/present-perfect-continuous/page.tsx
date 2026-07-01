@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './present-perfect-continuous-duration-from-past-to-present.css';
+import './present-perfect-continuous.css';
 import '../../topic-layout.css';
 
 const USE_CASES = [

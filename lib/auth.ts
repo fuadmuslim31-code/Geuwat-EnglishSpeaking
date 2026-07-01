@@ -1,133 +1,122 @@
-import { supabase, supabaseLoose } from './supabase'
 import type { User } from '@/types/database'
 
-// Sign up function
-export async function signUp(email: string, password: string, userData: Partial<User>) {
-  try {
-    // Create auth user
-    const { data: authData, error: authError } = await supabase.auth.signUp({
-      email,
-      password,
-    })
+const GOOGLE_OAUTH_ENDPOINT = 'https://accounts.google.com/o/oauth2/v2/auth'
+const GOOGLE_AUTH_SCOPES = ['openid', 'email', 'profile'].join(' ')
+const AUTH_USER_STORAGE_KEY = 'auth_current_user'
 
-    if (authError) {
-      return { success: false, error: authError.message }
-    }
-
-    if (authData.user) {
-      // Create user record in our users table
-      const { error: userError } = await supabaseLoose
-        .from('users')
-        .insert({
-          email: userData.email || email,
-          fullname: userData.fullname || '',
-          whatsapp: userData.whatsapp || null,
-          role: 'member',
-          status: 'unpaid',
-          tier: 'Rookie',
-          referral_code: generateReferralCode(),
-          referred_by: userData.referred_by || null,
-          balance: '0',
-          referral_period: new Date().toISOString().slice(0, 7),
-          monthly_referral_count: 0,
-          tier_period: null,
-          membership_start: null,
-          subscription_expires_at: null,
-          updated_at: null,
-        })
-
-      if (userError) {
-        console.error('Error creating user record:', userError)
-        return { success: false, error: 'Failed to create user record' }
-      }
-
-      return { success: true }
-    }
-
-    return { success: false, error: 'Unknown error occurred' }
-  } catch (error) {
-    console.error('Sign up error:', error)
-    return { success: false, error: 'An unexpected error occurred' }
-  }
+type GoogleAuthResult = {
+  url: string | null
+  error: Error | null
 }
 
-// Sign in function
-export async function signIn(email: string, password: string) {
+function dispatchAuthStorageChange() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event('auth-storage-change'))
+}
+
+function getGoogleClientId(): string {
+  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
+  if (!clientId) {
+    throw new Error('Missing NEXT_PUBLIC_GOOGLE_CLIENT_ID environment variable')
+  }
+  return clientId
+}
+
+export function getGoogleAuthUrl(): string {
+  const clientId = getGoogleClientId()
+  const redirectUri = typeof window !== 'undefined'
+    ? `${window.location.origin}/auth/google/callback`
+    : ''
+
+  const params = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    response_type: 'token',
+    scope: GOOGLE_AUTH_SCOPES,
+    prompt: 'select_account',
+  })
+
+  return `${GOOGLE_OAUTH_ENDPOINT}?${params.toString()}`
+}
+
+export async function signInWithGoogle(): Promise<GoogleAuthResult> {
   try {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
-
-    if (error) {
-      // Categorize error types
-      const errorMessage = error.message.toLowerCase()
-      
-      // Check for network/connection errors
-      if (
-        errorMessage.includes('fetch') ||
-        errorMessage.includes('network') ||
-        errorMessage.includes('timeout') ||
-        errorMessage.includes('connection') ||
-        error.status === 0
-      ) {
-        return { 
-          success: false, 
-          error: error.message,
-          errorType: 'network' as const
-        }
-      }
-      
-      // Check for invalid credentials
-      if (
-        errorMessage.includes('invalid login credentials') ||
-        errorMessage.includes('invalid email or password') ||
-        error.status === 400
-      ) {
-        return { 
-          success: false, 
-          error: error.message,
-          errorType: 'credentials' as const
-        }
-      }
-      
-      // Other errors
-      return { 
-        success: false, 
-        error: error.message,
-        errorType: 'unknown' as const
-      }
-    }
-
-    if (data.user) {
-      return { success: true, userId: data.user.id }
-    }
-
-    return { success: false, error: 'Unknown error occurred', errorType: 'unknown' as const }
+    return { url: getGoogleAuthUrl(), error: null }
   } catch (error) {
-    console.error('Sign in error:', error)
-    
-    // Check if it's a network error
-    if (error instanceof TypeError && error.message.includes('fetch')) {
-      return { 
-        success: false, 
-        error: 'Koneksi internet bermasalah. Periksa koneksi Anda.',
-        errorType: 'network' as const
-      }
-    }
-    
-    return { 
-      success: false, 
-      error: 'Terjadi kesalahan yang tidak terduga',
-      errorType: 'unknown' as const
+    console.error('Google sign in error:', error)
+    return {
+      url: null,
+      error: error instanceof Error ? error : new Error('Unknown Google auth error'),
     }
   }
 }
 
-// Sign out function
+export async function authenticateWithGoogleToken(accessToken: string): Promise<{ success: boolean; error?: string; user?: User }> {
+  try {
+    const response = await fetch('/api/auth/google', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ accessToken }),
+    })
+
+    if (!response.ok) {
+      const errorBody = await response.json().catch(() => null)
+      return {
+        success: false,
+        error: errorBody?.error || 'Google authentication failed.',
+      }
+    }
+
+    const payload = await response.json()
+    if (!payload.success || !payload.user) {
+      return {
+        success: false,
+        error: payload.error || 'Invalid response from auth server.',
+      }
+    }
+
+    storeCurrentUser(payload.user)
+    return { success: true, user: payload.user }
+  } catch (error) {
+    console.error('authenticateWithGoogleToken error:', error)
+    return { success: false, error: 'Terjadi kesalahan saat autentikasi Google.' }
+  }
+}
+
+export function storeCurrentUser(user: User) {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(user))
+    dispatchAuthStorageChange()
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getStoredUser(): User | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(AUTH_USER_STORAGE_KEY)
+    if (!raw) return null
+    return JSON.parse(raw) as User
+  } catch {
+    return null
+  }
+}
+
+export function clearStoredUser(broadcast = true) {
+  if (typeof window === 'undefined') return
+  window.localStorage.removeItem(AUTH_USER_STORAGE_KEY)
+  if (broadcast) {
+    dispatchAuthStorageChange()
+  }
+}
+
 export async function signOut() {
   try {
-    await supabase.auth.signOut()
+    clearStoredUser()
     return { success: true }
   } catch (error) {
     console.error('Sign out error:', error)
@@ -135,35 +124,6 @@ export async function signOut() {
   }
 }
 
-// Get current user
 export async function getCurrentUser() {
-  try {
-    const { data: { session } } = await supabase.auth.getSession()
-    
-    if (session?.user) {
-      // Fetch user data from our users table
-      const { data: userData } = await supabase
-        .from('users')
-        .select('*')
-        .eq('id', session.user.id)
-        .single()
-      
-      return userData
-    }
-    
-    return null
-  } catch (error) {
-    console.error('Error getting current user:', error)
-    return null
-  }
-}
-
-// Helper function to generate referral code
-function generateReferralCode(): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-  let result = ''
-  for (let i = 0; i < 8; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length))
-  }
-  return result
+  return getStoredUser()
 }

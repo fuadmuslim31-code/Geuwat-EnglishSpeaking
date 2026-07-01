@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { useAuth } from '@/contexts/MemberAuthContext'
 import { supabase } from '@/lib/supabase'
 
 type ApprovePairingRpcResponse = {
@@ -8,6 +9,7 @@ type ApprovePairingRpcResponse = {
 }
 
 export default function DeviceApproveContent() {
+  const { signOut } = useAuth()
   const [code, setCode] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [error, setError] = useState<string | null>(null)
@@ -35,7 +37,7 @@ export default function DeviceApproveContent() {
     }
 
     setStatus('success')
-    await supabase.auth.signOut()
+    await signOut()
     window.location.replace('/login')
   }
 

@@ -11,7 +11,7 @@ type ApprovePairingRpcResponse = {
 
 export default function DeviceApprovePage() {
   const router = useRouter()
-  const { hasSession, loading } = useAuth()
+  const { hasSession, loading, signOut } = useAuth()
   const [code, setCode] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [error, setError] = useState<string | null>(null)
@@ -45,7 +45,7 @@ export default function DeviceApprovePage() {
     }
 
     setStatus('success')
-    await supabase.auth.signOut()
+    await signOut()
     router.replace('/login')
   }
 

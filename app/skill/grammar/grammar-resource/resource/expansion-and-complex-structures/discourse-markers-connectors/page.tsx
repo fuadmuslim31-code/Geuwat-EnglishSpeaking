@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './discourse-markers-and-connectors-however-although-therefore-moreover.css';
+import './discourse-markers.css';
 import '../../topic-layout.css';
 
 const MARKER_GROUPS = [

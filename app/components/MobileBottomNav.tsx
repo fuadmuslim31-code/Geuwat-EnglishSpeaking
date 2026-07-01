@@ -99,12 +99,23 @@ export default function MobileBottomNav() {
   }
 
   React.useEffect(() => {
-    let lastScrollY = window.scrollY;
+    let lastScrollY = 0;
     let ticking = false;
 
-    const updateScrollDirection = () => {
-      const scrollY = window.scrollY;
+    const getScrollTop = (target: EventTarget | null) => {
+      if (target instanceof Window) {
+        return target.scrollY;
+      }
+      if (target instanceof Document) {
+        return window.scrollY;
+      }
+      if (target instanceof Element) {
+        return target.scrollTop;
+      }
+      return window.scrollY;
+    };
 
+    const updateScrollDirection = (scrollY: number) => {
       if (Math.abs(scrollY - lastScrollY) < 10) {
         ticking = false;
         return;
@@ -120,27 +131,25 @@ export default function MobileBottomNav() {
       ticking = false;
     };
 
-    const onScroll = () => {
+    const onScroll = (event: Event) => {
       if (!ticking) {
-        window.requestAnimationFrame(updateScrollDirection);
+        const scrollY = getScrollTop(event.target);
+        window.requestAnimationFrame(() => updateScrollDirection(scrollY));
         ticking = true;
       }
     };
 
     let touchStartY = 0;
     const onTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
+      touchStartY = e.touches[0]?.clientY ?? touchStartY;
     };
     
     const onTouchMove = (e: TouchEvent) => {
-      // If we are at the top of the page, always show
-      if (window.scrollY < 50) return;
-      
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const touchY = e.touches[0].clientY;
+          const touchY = e.touches[0]?.clientY ?? touchStartY;
           const diff = touchStartY - touchY;
-          // Diff > 0 means finger moved up (scrolling down)
+
           if (Math.abs(diff) > 20) {
             setIsNavVisible(diff < 0);
             touchStartY = touchY;
@@ -151,12 +160,18 @@ export default function MobileBottomNav() {
       }
     };
 
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
+    document.addEventListener('touchmove', onTouchMove, { passive: true, capture: true });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: true });
 
     return () => {
+      document.removeEventListener('scroll', onScroll, true);
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('touchstart', onTouchStart, true);
+      document.removeEventListener('touchmove', onTouchMove, true);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
     };

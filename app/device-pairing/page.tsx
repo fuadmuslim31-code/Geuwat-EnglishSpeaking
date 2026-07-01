@@ -14,7 +14,7 @@ const isTerminalStatus = (value: PairingStatus) =>
 
 export default function DevicePairingPage() {
   const router = useRouter()
-  const { hasSession, loading } = useAuth()
+  const { hasSession, loading, user } = useAuth()
   const [code, setCode] = useState<string | null>(null)
   const [status, setStatus] = useState<PairingStatus>('pending')
   const [expiresAt, setExpiresAt] = useState<string | null>(null)
@@ -45,11 +45,9 @@ export default function DevicePairingPage() {
         setError('Device ID tidak ditemukan.')
         return
       }
-      const {
-        data: { user: sessionUser },
-        error: userError,
-      } = await supabase.auth.getUser()
-      if (userError || !sessionUser?.id) {
+
+      const currentUserId = user?.id
+      if (!currentUserId) {
         setError('Sesi tidak valid. Silakan login ulang.')
         router.replace('/login')
         return
@@ -58,7 +56,7 @@ export default function DevicePairingPage() {
       const { data: existingDevice } = await supabase
         .from('devices')
         .select('id, revoked')
-        .eq('user_id', sessionUser.id)
+        .eq('user_id', currentUserId)
         .eq('device_id', deviceId)
         .eq('revoked', false)
         .maybeSingle()

@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './distributive-determiners-each-every-either-neither.css';
+import './distributive-determiners.css';
 import '../../topic-layout.css';
 
 const DISTRIBUTIVE_RULES = [

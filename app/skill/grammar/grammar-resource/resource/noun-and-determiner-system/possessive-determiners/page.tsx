@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './possessive-determiners-my-your-his-her-its-our-their.css';
+import './possessive-determiners.css';
 import '../../topic-layout.css';
 
 const POSSESSIVE_MAP = [

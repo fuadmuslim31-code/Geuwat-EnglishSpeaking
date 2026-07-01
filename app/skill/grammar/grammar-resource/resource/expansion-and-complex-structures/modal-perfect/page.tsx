@@ -1,5 +1,5 @@
-﻿import BackButton from '../../../../../components/BackButton';
-import './modal-perfect-should-have-could-have-might-have-must-have.css';
+import BackButton from '../../../../../components/BackButton';
+import './modal-perfect.css';
 import '../../topic-layout.css';
 
 const MODAL_PERFECT_TYPES = [

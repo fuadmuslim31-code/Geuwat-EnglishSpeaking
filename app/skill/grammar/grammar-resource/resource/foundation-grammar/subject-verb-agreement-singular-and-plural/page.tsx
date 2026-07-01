@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './subject-verb-agreement-singular-and-plural.css';
+import './subject-verb-agreement.css';
 import '../../topic-layout.css';
 
 const AGREEMENT_RULES = [

@@ -1,8 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import type React from 'react'
 import { LoginForm } from '../LoginForm'
-import { DASHBOARD_VIEW_STORAGE_KEY, NOTIFICATIONS_VIEW_ID } from '@/app/dashboard/dashboardView'
-import { signIn } from '@/lib/auth'
+import { signInWithGoogle } from '@/lib/auth'
 
 const pushMock = jest.fn()
 
@@ -13,7 +11,7 @@ jest.mock('next/navigation', () => ({
 }))
 
 jest.mock('@/lib/auth', () => ({
-  signIn: jest.fn(),
+  signInWithGoogle: jest.fn(),
 }))
 
 jest.mock('@/lib/supabase', () => ({
@@ -75,33 +73,30 @@ jest.mock('../form/LoginButton', () => ({
   ),
 }))
 
-const mockedSignIn = signIn as jest.Mock
+const mockedSignInWithGoogle = signInWithGoogle as jest.Mock
 
 describe('LoginForm', () => {
   beforeEach(() => {
     pushMock.mockClear()
-    mockedSignIn.mockReset()
+    mockedSignInWithGoogle.mockReset()
     window.localStorage.clear()
   })
 
-  it('saves notifications as target view before redirecting to dashboard', async () => {
-    mockedSignIn.mockResolvedValue({ success: true, userId: 'user-1' })
+  it('redirects to the Google OAuth URL when the login button is clicked', async () => {
+    const assignMock = jest.fn()
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { assign: assignMock },
+    })
+
+    mockedSignInWithGoogle.mockResolvedValue({ url: 'https://example.com/oauth', error: null })
 
     render(<LoginForm />)
 
-    fireEvent.click(screen.getByRole('button', { name: /activate email/i }))
-    fireEvent.click(screen.getByRole('button', { name: /activate password/i }))
-    fireEvent.change(screen.getByPlaceholderText(/email address/i), {
-      target: { value: 'member@example.com' },
-    })
-    fireEvent.change(screen.getByPlaceholderText(/password/i), {
-      target: { value: 'secret-password' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: /sign in/i }))
+    fireEvent.click(screen.getByRole('button', { name: /masuk dengan google/i }))
 
     await waitFor(() => {
-      expect(pushMock).toHaveBeenCalledWith('/dashboard')
+      expect(assignMock).toHaveBeenCalledWith('https://example.com/oauth')
     })
-    expect(window.localStorage.getItem(DASHBOARD_VIEW_STORAGE_KEY)).toBe(NOTIFICATIONS_VIEW_ID)
   })
 })

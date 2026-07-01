@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import BackButton from '../../../../../components/BackButton';
-import './verbs--main-verbs-and-auxiliaries-be-do-have.css';
+import './verbs-be-do-have.css';
 import '../../topic-layout.css';
 
 const MAIN_VERB_EXAMPLES = [

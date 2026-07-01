@@ -1,5 +1,5 @@
-﻿import BackButton from '../../../../../components/BackButton';
-import './fixed-expressions-and-collocations-make-a-decision-take-responsibility-pay-attention.css';
+import BackButton from '../../../../../components/BackButton';
+import './fixed-expressions.css';
 import '../../topic-layout.css';
 
 const COLLOCATION_GROUPS = [

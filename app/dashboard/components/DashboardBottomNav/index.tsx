@@ -11,6 +11,7 @@ interface DashboardBottomNavProps {
   handleEnableTourGuide: () => void
   handleResetTourGuide: () => void
   handleStartJourney: () => void
+  scrollContainerRef: React.RefObject<HTMLDivElement>
 }
 
 const DashboardBottomNav: React.FC<DashboardBottomNavProps> = ({
@@ -20,6 +21,7 @@ const DashboardBottomNav: React.FC<DashboardBottomNavProps> = ({
   handleEnableTourGuide,
   handleResetTourGuide,
   handleStartJourney,
+  scrollContainerRef,
 }) => {
   const [isNavVisible, setIsNavVisible] = useState(true)
 
@@ -39,66 +41,95 @@ const DashboardBottomNav: React.FC<DashboardBottomNavProps> = ({
   }
 
   React.useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let ticking = false;
+    let scrollTarget: HTMLElement | null = null
+    let lastScrollY = 0
+    let ticking = false
+    let observer: MutationObserver | null = null
 
-    const updateScrollDirection = () => {
-      const scrollY = window.scrollY;
+    const attachListeners = (target: HTMLElement) => {
+      scrollTarget = target
+      lastScrollY = scrollTarget.scrollTop
 
-      if (Math.abs(scrollY - lastScrollY) < 10) {
-        ticking = false;
-        return;
+      const getScrollTop = () => scrollTarget?.scrollTop ?? 0
+
+      const updateScrollDirection = () => {
+        const scrollY = getScrollTop()
+
+        if (Math.abs(scrollY - lastScrollY) < 10) {
+          ticking = false
+          return
+        }
+
+        if (scrollY < 50) {
+          setIsNavVisible(true)
+        } else {
+          setIsNavVisible(scrollY < lastScrollY)
+        }
+
+        lastScrollY = scrollY > 0 ? scrollY : 0
+        ticking = false
       }
-      
-      if (scrollY < 50) {
-        setIsNavVisible(true);
-      } else {
-        setIsNavVisible(scrollY < lastScrollY);
-      }
-      
-      lastScrollY = scrollY > 0 ? scrollY : 0;
-      ticking = false;
-    };
 
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScrollDirection);
-        ticking = true;
+      const onScroll = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollDirection)
+          ticking = true
+        }
       }
-    };
 
-    let touchStartY = 0;
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-    
-    const onTouchMove = (e: TouchEvent) => {
-      if (window.scrollY < 50) return;
-      
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const touchY = e.touches[0].clientY;
-          const diff = touchStartY - touchY;
-          if (Math.abs(diff) > 20) {
-            setIsNavVisible(diff < 0);
-            touchStartY = touchY;
-          }
-          ticking = false;
-        });
-        ticking = true;
+      let touchStartY = 0
+      const onTouchStart = (e: TouchEvent) => {
+        touchStartY = e.touches[0].clientY
       }
-    };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: true });
+      const onTouchMove = (e: TouchEvent) => {
+        const scrollY = getScrollTop()
+        if (scrollY < 50) return
+
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const touchY = e.touches[0].clientY
+            const diff = touchStartY - touchY
+            if (Math.abs(diff) > 20) {
+              setIsNavVisible(diff < 0)
+              touchStartY = touchY
+            }
+            ticking = false
+          })
+          ticking = true
+        }
+      }
+
+      scrollTarget.addEventListener('scroll', onScroll, { passive: true })
+      scrollTarget.addEventListener('touchstart', onTouchStart, { passive: true })
+      scrollTarget.addEventListener('touchmove', onTouchMove, { passive: true })
+
+      return () => {
+        scrollTarget?.removeEventListener('scroll', onScroll)
+        scrollTarget?.removeEventListener('touchstart', onTouchStart)
+        scrollTarget?.removeEventListener('touchmove', onTouchMove)
+      }
+    }
+
+    const cleanup = attachListeners(scrollContainerRef.current!)
+
+    if (!scrollContainerRef.current) {
+      observer = new MutationObserver(() => {
+        if (scrollContainerRef.current) {
+          cleanup()
+          observer?.disconnect()
+          attachListeners(scrollContainerRef.current)
+        }
+      })
+
+      observer.observe(document.body, { childList: true, subtree: true })
+    }
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchmove', onTouchMove);
-    };
-  }, []);
+      cleanup()
+      observer?.disconnect()
+    }
+  }, [scrollContainerRef])
 
   return (
     <>

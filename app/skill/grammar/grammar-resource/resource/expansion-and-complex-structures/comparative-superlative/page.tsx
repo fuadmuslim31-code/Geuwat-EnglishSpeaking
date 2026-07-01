@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './comparative-and-superlative-regular-and-irregular-forms.css';
+import './comparative-and-superlative.css';
 import '../../topic-layout.css';
 
 const FORM_RULES = [

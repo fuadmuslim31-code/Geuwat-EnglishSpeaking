@@ -146,6 +146,7 @@ export default function DashboardChrome({
           handleEnableTourGuide={handleEnableTourGuide}
           handleResetTourGuide={handleResetTourGuide}
           handleStartJourney={handleStartJourney}
+          scrollContainerRef={scrollContainerRef}
         />
       </main>
     </div>

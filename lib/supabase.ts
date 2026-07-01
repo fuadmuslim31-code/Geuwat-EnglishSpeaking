@@ -7,7 +7,13 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey)
 
 // Separate untyped client for metadata/utility queries outside generated Database typing.
-export const supabaseLoose = createClient(supabaseUrl, supabaseAnonKey)
+// Use a distinct auth storage key and avoid persisting a session here to prevent GoTrue client conflicts.
+export const supabaseLoose = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    persistSession: false,
+    storageKey: 'sb-loose-auth-token',
+  },
+})
 
 type InformationSchemaTable = {
   table_name: string
@@ -68,7 +74,7 @@ export async function testConnection() {
   try {
     console.log('Testing Supabase connection...')
 
-    const { error } = await supabase.from('users').select('count').limit(1)
+    const { error } = await supabase.from('profiles').select('id').limit(1)
 
     if (error) {
       console.error('Connection test failed:', error)

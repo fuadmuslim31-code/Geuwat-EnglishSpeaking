@@ -1,5 +1,5 @@
 import BackButton from '../../../../../components/BackButton';
-import './present-continuous-actions-in-progress-and-near-future-plan.css';
+import './present-continuous.css';
 import '../../topic-layout.css';
 
 const USE_CASES = [
