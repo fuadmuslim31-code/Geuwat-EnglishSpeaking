@@ -279,15 +279,12 @@ nav.dashboard-tour-nav .dashboard-tour-nav-panel {
   position: absolute;
   inset: 5px;
   border-radius: 999px;
-  /* use white-based background to avoid dark appearance */
-  background:
-    linear-gradient(165deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)),
-    radial-gradient(circle at 35% 18%, rgba(255,255,255,0.6), transparent 55%);
-  border: 1px solid rgba(255,255,255,0.6);
+  background: var(--page-bg);
+  border: 1px solid rgba(var(--dashboard-tour-accent-rgb), 0.3);
   box-shadow:
-    0 0 0 8px rgba(255,255,255,0.08),
-    0 0 28px rgba(255,255,255,0.18),
-    inset 0 1px 0 rgba(0, 0, 0, 0.06);
+    0 0 0 8px rgba(var(--dashboard-tour-accent-rgb), 0.06),
+    0 0 28px rgba(var(--dashboard-tour-accent-rgb), 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .dashboard-tour-avatar::after {
@@ -314,8 +311,8 @@ nav.dashboard-tour-nav .dashboard-tour-nav-panel {
   border-radius: 50%;
   /* Default untuk desktop/laptop */
   transform: scale(1.5) translateY(7px);
-  filter: grayscale(0.45) saturate(0.82) brightness(0.92);
-  opacity: 0.94;
+  filter: grayscale(0.35) saturate(0.9);
+  opacity: 0.95;
   transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
 }
 
@@ -452,4 +449,19 @@ input[type="checkbox"][class*="accent-cyan"]:checked::after {
   border-bottom-color: rgba(var(--dashboard-tour-accent-rgb), 0.18) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
   backdrop-filter: none !important;
+}
+
+/* Override hardcoded bg-white and text-slate-900 on inputs in dark mode */
+[data-theme='dark'] input.bg-white,
+[data-theme='dark'] input[class*="bg-white"] {
+  background-color: rgba(2, 6, 23, 0.9) !important;
+}
+
+[data-theme='dark'] input.text-slate-900,
+[data-theme='dark'] input[class*="text-slate-900"] {
+  color: var(--body-text) !important;
+}
+
+[data-theme='dark'] input.placeholder-slate-400::placeholder {
+  color: rgba(148, 163, 184, 0.6) !important;
 }

@@ -11,6 +11,180 @@
   --pronun-accent-2-rgb: 217 70 239;
 }
 
+[data-theme='light'] .pronunciation-theme {
+  --pronun-text: #1e293b;
+  --pronun-muted: #475569;
+  --pronun-surface-rgb: 255 255 255;
+  --pronun-panel-rgb: 255 255 255;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .glass-panel,
+  .pronunciation-topic-card-body,
+  .alphabet-main-title,
+  .alphabet-quick-spelling-panel,
+  .alphabet-notes-panel,
+  .alphabet-note-card,
+  .alphabet-practice-task,
+  .alphabet-prompt-card,
+  .alphabet-letter-card,
+  .fsn-orbit-stage,
+  .sh-card,
+  .fs-topic-block,
+  .fs-topic-card,
+  .fs-topic-rules-table-wrap,
+  .stress-block,
+  .stress-card,
+  .stress-syllable-card,
+  .stress-rule-card,
+  .stress-bank-card,
+  .stress-mark-card,
+  .stress-fix-card,
+  .stress-prompt-card,
+  .at-hub-canvas-wrap,
+  .at-hub-node-lesson-card,
+  .rt-reading-card,
+  .rt-options-panel
+) {
+  background: #ffffff;
+  border-color: rgba(255,255,255,0.1);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .pronunciation-topic-card-body,
+  .alphabet-letter-card,
+  .fs-topic-card,
+  .stress-card,
+  .stress-syllable-card,
+  .stress-rule-card,
+  .stress-bank-card,
+  .sh-card,
+  .at-hub-node-lesson-card
+):hover {
+  border-color: rgb(var(--pronun-accent-2-rgb) / 0.3);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   GLOBAL LIGHT THEME OVERRIDES - All Pronunciation Pages
+   ========================================================================== */
+
+/* Cards & panels: white background, no glass/blur */
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .stress-block,
+  .stress-card,
+  .stress-syllable-card,
+  .stress-rule-card,
+  .stress-bank-card,
+  .stress-mark-card,
+  .stress-prompt-card,
+  .stress-list-item,
+  .stress-rule-example-item,
+  .stress-bank-item-row,
+  .fs-topic-block,
+  .fs-topic-card,
+  .intonation-page .fs-topic-block,
+  .sh-card,
+  .at-hub-node-lesson-card,
+  .rt-reading-card,
+  .rt-options-panel,
+  .fsn-card,
+  .fsn-card-orbit,
+  .fsn-card-center
+) {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme .fsn-card-center {
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme .fsn-orbit-ring {
+  border-color: rgba(148,163,184,0.2);
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme .fsn-orbit-glow {
+  display: none !important;
+}
+
+/* All white/muted text → dark */
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .stress-block-title,
+  .stress-word,
+  .stress-sentence,
+  .stress-bank-title,
+  .stress-rule-title,
+  .stress-mark-label,
+  .stress-prompt-title,
+  .fs-topic-title,
+  .fs-topic-block-title,
+  .sh-title,
+  .rt-title,
+  .at-hub-node-title,
+  .fsn-title,
+  .fsn-card h2,
+  .fsn-card-orbit h2
+) {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme .fsn-card-orbit h2,
+[data-theme='light'] .pronunciation-layout.pronunciation-theme .fsn-card h2 {
+  text-shadow: none !important;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .stress-subtitle,
+  .stress-text,
+  .stress-card-type,
+  .stress-card-note,
+  .stress-note,
+  .stress-rule-note,
+  .stress-mark-note,
+  .stress-prompt-quote,
+  .stress-bank-list,
+  .stress-bullets,
+  .fs-topic-desc,
+  .sh-desc,
+  .rt-desc
+) {
+  color: #475569 !important;
+}
+
+/* Buttons & controls */
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .stress-play-chip-btn,
+  .stress-ipa-toggle-btn,
+  .stress-prompt-copy-btn,
+  .stress-section-indicator,
+  .fs-play-btn,
+  .sh-play-btn
+) {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .stress-ipa-toggle-btn.is-active
+) {
+  background: rgba(217, 70, 239, 0.08) !important;
+}
+
+/* Speaking state - remove glow */
+[data-theme='light'] .pronunciation-layout.pronunciation-theme :where(
+  .stress-card.is-speaking,
+  .stress-syllable-card.is-speaking,
+  .stress-list-item.is-speaking,
+  .stress-rule-card.is-speaking,
+  .stress-bank-card.is-speaking
+) {
+  box-shadow: none !important;
+}
+
 /* ==========================================================================
    PRONUNCIATION COMPONENT STYLES - Cards, Panels, Buttons
    ========================================================================== */

@@ -242,3 +242,81 @@
   --card-bottom: rgba(74, 86, 28, 0.96);
   --card-border: rgba(205, 226, 127, 0.85);
 }
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Vocabulary Color Cards
+   ========================================================================== */
+[data-theme='light'] .vocab-color-card,
+[data-theme='light'] .vocab-color-card--red,
+[data-theme='light'] .vocab-color-card--blue,
+[data-theme='light'] .vocab-color-card--green,
+[data-theme='light'] .vocab-color-card--yellow,
+[data-theme='light'] .vocab-color-card--white,
+[data-theme='light'] .vocab-color-card--brown,
+[data-theme='light'] .vocab-color-card--gray,
+[data-theme='light'] .vocab-color-card--orange,
+[data-theme='light'] .vocab-color-card--pink,
+[data-theme='light'] .vocab-color-card--purple,
+[data-theme='light'] .vocab-color-card--gold,
+[data-theme='light'] .vocab-color-card--silver,
+[data-theme='light'] .vocab-color-card--navy,
+[data-theme='light'] .vocab-color-card--beige,
+[data-theme='light'] .vocab-color-card--maroon,
+[data-theme='light'] .vocab-color-card--turquoise,
+[data-theme='light'] .vocab-color-card--violet,
+[data-theme='light'] .vocab-color-card--cream,
+[data-theme='light'] .vocab-color-card--olive {
+  --word-color: #1e293b !important;
+  --ipa-color: #0891b2 !important;
+  --meaning-color: #334155 !important;
+  --text-color: #475569 !important;
+  --chip-text: #1e293b !important;
+  --btn-text: #1e293b !important;
+  --chip-bg: rgba(255, 255, 255, 0.7) !important;
+  --btn-bg: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-color-card .vocab-word {
+  text-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-color-card.is-speaking {
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-color-card--white {
+  --card-top: rgba(244, 251, 255, 0.97) !important;
+  --card-bottom: rgba(205, 225, 239, 0.96) !important;
+  --card-border: rgba(196, 224, 244, 0.94) !important;
+}
+
+[data-theme='light'] .vocab-color-card--yellow {
+  --card-top: rgba(251, 231, 124, 0.96) !important;
+  --card-bottom: rgba(207, 170, 57, 0.95) !important;
+}
+
+[data-theme='light'] .vocab-color-card--gold {
+  --card-top: rgba(227, 188, 58, 0.95) !important;
+  --card-bottom: rgba(156, 122, 22, 0.95) !important;
+}
+
+[data-theme='light'] .vocab-color-card--silver {
+  --card-top: rgba(214, 224, 232, 0.96) !important;
+  --card-bottom: rgba(162, 179, 194, 0.95) !important;
+}
+
+[data-theme='light'] .vocab-color-card--beige {
+  --card-top: rgba(231, 213, 176, 0.96) !important;
+  --card-bottom: rgba(187, 166, 128, 0.95) !important;
+}
+
+[data-theme='light'] .vocab-color-card--cream {
+  --card-top: rgba(255, 248, 214, 0.96) !important;
+  --card-bottom: rgba(230, 212, 163, 0.95) !important;
+}
+
+[data-theme='light'] .vocab-page-color-topic {
+  background: var(--page-bg) !important;
+}

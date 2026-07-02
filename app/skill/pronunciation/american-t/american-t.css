@@ -654,6 +654,180 @@ body.is-camera-full-page .at-topic-page {
   max-width: 100%;
 }
 
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - American T
+   ========================================================================== */
+[data-theme='light'] .at-topic-page .fs-topic-block {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .fs-topic-page .fs-topic-block {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .at-topic-page .fs-topic-block-title,
+[data-theme='light'] .at-topic-page .fs-topic-section-button,
+[data-theme='light'] .fs-topic-page .fs-topic-block-title,
+[data-theme='light'] .fs-topic-page .fs-topic-section-button {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .at-topic-page .fs-topic-section-icon,
+[data-theme='light'] .fs-topic-page .fs-topic-section-icon {
+  background: #ffffff !important;
+  border-color: rgba(148,163,184,0.35) !important;
+}
+
+[data-theme='light'] .at-topic-page .fs-topic-text,
+[data-theme='light'] .fs-topic-page .fs-topic-text {
+  color: #334155 !important;
+}
+
+[data-theme='light'] .at-topic-page .fs-topic-subtitle,
+[data-theme='light'] .fs-topic-page .fs-topic-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .at-example-card,
+[data-theme='light'] .at-sentence-card,
+[data-theme='light'] .at-word-chip-card,
+[data-theme='light'] .at-prompt-card {
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .at-topic-page .fs-topic-card {
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .fs-topic-page .fs-topic-card {
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .at-topic-page .fs-topic-card-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .fs-topic-page .fs-topic-card-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .at-topic-page .fs-topic-card-note {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .fs-topic-page .fs-topic-card-note {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .at-example-head h3,
+[data-theme='light'] .at-example-head p,
+[data-theme='light'] .at-word-chip-word {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .at-prompt-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .at-prompt-quote {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .at-note {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .at-prompt-copy-btn {
+  color: #1e293b !important;
+  background: rgba(217, 70, 239, 0.06) !important;
+}
+
+[data-theme='light'] .at-prompt-copy-btn svg {
+  color: #d946ef !important;
+}
+
+[data-theme='light'] .at-prompt-quote-card {
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .at-sentence-text-chip {
+  color: #1e293b !important;
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .at-flap-bank-card {
+  background: rgba(245, 158, 11, 0.04) !important;
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+[data-theme='light'] .at-flap-bank-word {
+  color: #b45309 !important;
+}
+
+[data-theme='light'] .at-silent-bank-card {
+  background: rgba(99, 102, 241, 0.04) !important;
+  border-color: rgba(99, 102, 241, 0.2) !important;
+}
+
+[data-theme='light'] .at-silent-bank-word {
+  color: #4338ca !important;
+}
+
+[data-theme='light'] .at-glottal-bank-card {
+  background: rgba(45, 212, 191, 0.04) !important;
+  border-color: rgba(45, 212, 191, 0.2) !important;
+}
+
+[data-theme='light'] .at-glottal-bank-word {
+  color: #0d9488 !important;
+}
+
+[data-theme='light'] .at-flap-note p {
+  color: #92400e !important;
+}
+
+[data-theme='light'] .at-silent-note p {
+  color: #4338ca !important;
+}
+
+[data-theme='light'] .at-glottal-note p {
+  color: #0d9488 !important;
+}
+
+[data-theme='light'] .at-sentence-drill-note p {
+  color: #92400e !important;
+}
+
+[data-theme='light'] .at-sentence-card--drill {
+  background: rgba(245, 158, 11, 0.03) !important;
+  border-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+[data-theme='light'] .at-example-card.is-speaking,
+[data-theme='light'] .at-word-chip-card.is-speaking,
+[data-theme='light'] .at-sentence-card.is-speaking {
+  animation: none !important;
+  border-color: rgba(34, 211, 238, 0.4) !important;
+}
+
+[data-theme='light'] .at-play-chip-btn--before {
+  color: #b45309 !important;
+}
+
+[data-theme='light'] .at-play-chip-btn--after {
+  color: #0d9488 !important;
+}
+
+[data-theme='light'] .at-play-chip-btn--witht {
+  color: #b45309 !important;
+}
+
+[data-theme='light'] .at-play-chip-btn--witht:hover {
+  color: #92400e !important;
+}
+
 @media (max-width: 768px) {
   /* Apply mobile UI variable to all elements */
   .at-topic-page * {

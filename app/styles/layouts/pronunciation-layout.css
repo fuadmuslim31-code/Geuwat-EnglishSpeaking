@@ -14,7 +14,24 @@
   color: #000000 !important;
 }
 
+[data-theme='light'] .pronunciation-layout .button-saved-progress--primary {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .pronunciation-layout .button-saved-progress--saved {
+  background: rgba(220, 252, 231, 0.85);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #1e293b !important;
+}
+
 .pronunciation-layout.pronunciation-theme {
+  --pronun-page-bg: #050505;
+  background-color: #050505;
+}
+
+[data-theme='light'] .pronunciation-layout.pronunciation-theme {
   --pronun-page-bg: var(--page-bg);
   background-color: var(--page-bg);
 }

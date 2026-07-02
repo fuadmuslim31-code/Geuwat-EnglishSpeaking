@@ -571,6 +571,131 @@ body.is-camera-full-page .text-pronunciation-page {
   }
 }
 
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Text Pronunciation
+   ========================================================================== */
+[data-theme='light'] .text-pronunciation-content-top h2 {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-content-top p {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .text-pronunciation-header h1 {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-header > p {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .text-material-btn {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .text-material-btn.active {
+  color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .text-pronunciation-tabs button {
+  color: #64748b !important;
+}
+
+[data-theme='light'] .text-pronunciation-tabs button.active {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-subsection-btn {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .text-subsection-btn.active {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-section-toggle-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-section-toggle-icon-wrap {
+  background: #ffffff !important;
+  border-color: rgba(148,163,184,0.35) !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .text-pronunciation-section-toggle-icon {
+  color: #64748b !important;
+}
+
+[data-theme='light'] .text-pronunciation-practice {
+  background: rgba(99, 102, 241, 0.04) !important;
+}
+
+[data-theme='light'] .text-pronunciation-practice p {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .text-pronunciation-practice-link {
+  background: rgba(14, 73, 122, 0.06) !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-practice-link:hover {
+  background: rgba(14, 73, 122, 0.1) !important;
+}
+
+[data-theme='light'] .text-pronunciation-prompt {
+  background: rgba(236, 72, 153, 0.04) !important;
+}
+
+[data-theme='light'] .text-pronunciation-prompt-card {
+  background: rgba(236, 72, 153, 0.04) !important;
+}
+
+[data-theme='light'] .text-pronunciation-prompt-quote {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .text-pronunciation-prompt-copy-btn {
+  color: #1e293b !important;
+  background: rgba(236, 72, 153, 0.06) !important;
+}
+
+[data-theme='light'] .text-pronunciation-prompt-copy-btn svg {
+  color: #d946ef !important;
+}
+
+[data-theme='light'] .text-pronunciation-tts-btn {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-tts-chip {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-reading-row p {
+  color: #334155 !important;
+}
+
+[data-theme='light'] .text-pronunciation-reading-row.is-speaking {
+  background: rgba(53, 21, 101, 0.06) !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .text-pronunciation-subsection-card h3 {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .text-pronunciation-subsection-card p {
+  color: #334155 !important;
+}
+
+[data-theme='light'] .text-pronunciation-overlay {
+  opacity: 0 !important;
+}
+
 @media (max-width: 640px) {
   .text-pronunciation-page {
     padding-top: 88px;

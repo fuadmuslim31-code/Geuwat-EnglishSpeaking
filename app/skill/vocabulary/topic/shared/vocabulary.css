@@ -1217,6 +1217,268 @@
   word-break: break-word;
 }
 
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Vocabulary
+   ========================================================================== */
+[data-theme='light'] .vocab-page {
+  color: #1e293b !important;
+  background: var(--page-bg) !important;
+}
+
+[data-theme='light'] .vocab-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-header {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-kpi-table {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-kpi-table dt {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-kpi-table dd {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-card {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-card:hover {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+}
+
+[data-theme='light'] .vocab-word {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-meaning {
+  color: #334155 !important;
+}
+
+[data-theme='light'] .vocab-example {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-example-translation {
+  color: #64748b !important;
+}
+
+[data-theme='light'] .vocab-word-chip {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-cardinal-number {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-topic-card {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-topic-card:hover {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+}
+
+[data-theme='light'] .vocab-topic-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-topic-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-topic-description {
+  color: #334155 !important;
+}
+
+[data-theme='light'] .vocab-topic-chip {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-topic-meta {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-topic-link {
+  background: rgba(76, 135, 46, 0.08) !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-topic-detail-kicker {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-topic-detail-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-topic-detail-description {
+  color: #334155 !important;
+}
+
+[data-theme='light'] .vocab-empty {
+  color: #475569 !important;
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .vocab-search-input {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-search-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+[data-theme='light'] .vocab-search-wrap span {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-phase-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-phase-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-phase-btn {
+  color: #1e293b !important;
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .vocab-phase-btn-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-phase-btn-meta {
+  color: #64748b !important;
+}
+
+[data-theme='light'] .vocab-playing-note {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-visible-note {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-pagination-status {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-prompt-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-prompt-body {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-prompt-copy {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-prompt-toggle-icon {
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .vocab-action-btn {
+  color: #475569 !important;
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .vocab-action-btn--primary {
+  background: rgba(42, 140, 72, 0.06) !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-play-btn {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-body-icon {
+  color: #1e293b !important;
+  background: #ffffff !important;
+}
+
+[data-theme='light'] .vocab-control-saved-progress.button-saved-progress {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-practice-modal {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-practice-modal-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-practice-mission-text {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-practice-example-label {
+  color: #64748b !important;
+}
+
+[data-theme='light'] .vocab-practice-example-value {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-practice-chip {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-carousel-arrow {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-word-carousel-hint {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-topic-carousel-hint {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .vocab-control-btn.is-active {
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .vocab-practice-modal-close {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .vocab-control-saved-progress.button-saved-progress--saved {
+  background: rgba(220, 252, 231, 0.85) !important;
+  color: #1e293b !important;
+}
+
 @media (max-width: 640px) {
   .vocab-practice-modal {
     border-radius: 0.85rem;

@@ -481,6 +481,88 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 }
 
 /* ==========================================================================
+   LIGHT THEME OVERRIDES - Detail Page
+   ========================================================================== */
+[data-theme='light'] .symbol-detail-container .word-text,
+[data-theme='light'] .symbol-detail-container .word-card .word-text,
+[data-theme='light'] .symbol-detail-container .word-text.text-white,
+[data-theme='light'] .symbol-detail-container .word-card .word-text.text-white {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .symbol-detail-container .word-card:hover .word-text,
+[data-theme='light'] .symbol-detail-container .word-card:hover .word-text.text-white {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .symbol-detail-container .word-grid button.word-card.is-speaking .word-text,
+[data-theme='light'] .symbol-detail-container .word-grid button.word-card.is-speaking .word-text.text-white {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .symbol-detail-container .word-card.active .word-text,
+[data-theme='light'] .symbol-detail-container .word-card.active .word-text.text-white {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .symbol-detail-container .word-card:hover {
+  background: rgba(147, 51, 234, 0.08) !important;
+  border-color: rgba(148,163,184,0.35) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+}
+
+[data-theme='light'] .symbol-detail-container .word-card.active {
+  background: rgba(147, 51, 234, 0.12) !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+}
+
+[data-theme='light'] .symbol-detail-container .word-card::before,
+[data-theme='light'] .symbol-detail-container .word-card::after {
+  border-color: rgba(148,163,184,0.35);
+}
+
+[data-theme='light'] .symbol-detail-container .word-examples-header {
+  border-bottom-color: rgba(148,163,184,0.2);
+}
+
+[data-theme='light'] .symbol-detail-container .word-card,
+[data-theme='light'] .symbol-detail-container .symbol-detail-chevron-toggle {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-theme='light'] .symbol-detail-container .word-card:hover,
+[data-theme='light'] .symbol-detail-container .word-card.active,
+[data-theme='light'] .symbol-detail-container .symbol-detail-chevron-toggle:hover {
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .symbol-detail-container .common-letters-chevron {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(148,163,184,0.35);
+}
+
+[data-theme='light'] .symbol-detail-container .symbol-detail-chevron-toggle {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(148,163,184,0.35) !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .symbol-detail-container .symbol-detail-chevron-toggle:hover {
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .symbol-detail-container .symbol-detail-collapsible-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+}
+
+/* Hide cyber grid in light mode */
+[data-theme='light'] .symbol-detail-container .cyber-grid {
+  opacity: 0 !important;
+}
+
+/* ==========================================================================
    TRANSPARENCY WHEN CAMERA FULL PAGE ACTIVE - OVERRIDE ALL
    ========================================================================== */
 body.is-camera-full-page .symbol-detail-container {

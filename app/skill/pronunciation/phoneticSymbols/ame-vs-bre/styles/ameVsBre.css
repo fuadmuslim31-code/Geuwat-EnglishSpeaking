@@ -289,3 +289,41 @@ body.is-camera-full-page .ame-vs-bre-page {
   color: #fb923c;
   text-shadow: 0 0 6px rgba(251, 146, 60, 0.35);
 }
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - AmE vs BrE
+   ========================================================================== */
+[data-theme='light'] .ame-vs-bre-word-card:hover {
+  background: rgba(30, 41, 59, 0.03) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+}
+
+[data-theme='light'] .ame-vs-bre-word-card.active-card {
+  background: rgba(251, 146, 60, 0.06) !important;
+  box-shadow: 0 0 12px rgba(251, 146, 60, 0.15) !important;
+}
+
+[data-theme='light'] .ame-vs-bre-note-panel {
+  box-shadow: none !important;
+  background: #ffffff !important;
+  border-color: rgba(255,255,255,0.1) !important;
+}
+
+[data-theme='light'] .ame-vs-bre-tabbutton {
+  backdrop-filter: none !important;
+}
+
+[data-theme='light'] .ame-vs-bre-tabbutton.active {
+  background: rgba(14, 116, 144, 0.08) !important;
+}
+
+[data-theme='light'] .ame-vs-bre-ipa-block {
+  background: rgba(0,0,0,0.02) !important;
+}
+
+/* Hide background effects in light mode */
+[data-theme='light'] .ame-vs-bre-grid-background,
+[data-theme='light'] .ame-vs-bre-particles,
+[data-theme='light'] .ame-vs-bre-glow-overlay {
+  opacity: 0 !important;
+}

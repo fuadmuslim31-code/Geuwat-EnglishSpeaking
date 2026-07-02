@@ -356,3 +356,61 @@
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Grammar
+   ========================================================================== */
+[data-theme='light'] .grammar-page {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .grammar-page .grammar-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .grammar-page .grammar-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .grammar-page .grammar-btn {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: rgba(148,163,184,0.35) !important;
+}
+
+[data-theme='light'] .grammar-page .grammar-btn:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+  transform: translateY(-1px);
+}
+
+[data-theme='light'] .grammar-page .grammar-btn-locked {
+  background: #ffffff !important;
+  color: #94a3b8 !important;
+  border-color: rgba(148,163,184,0.25) !important;
+}
+
+[data-theme='light'] .grammar-page .grammar-btn-locked:hover {
+  background: #ffffff !important;
+  border-color: rgba(148,163,184,0.25) !important;
+}
+
+[data-theme='light'] .grammar-page .grammar-lock-badge {
+  color: #64748b !important;
+  border-color: rgba(148,163,184,0.35) !important;
+  background: #f8fafc !important;
+}
+
+[data-theme='light'] .grammar-page .grammar-new-badge {
+  color: #0e7490 !important;
+  border-color: rgba(103, 232, 249, 0.5) !important;
+  background: rgba(165, 243, 252, 0.5) !important;
+}
+
+[data-theme='light'] .grammar-page .snake-line {
+  opacity: 0.15 !important;
+}
+
+[data-theme='light'] .grammar-page .snake-node {
+  opacity: 0.15 !important;
+}

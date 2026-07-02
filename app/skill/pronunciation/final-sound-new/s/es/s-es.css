@@ -3,6 +3,56 @@
   color: #ffffff !important;
 }
 
+[data-theme='light'] .s-es-page {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .s-es-page .fs-topic-block,
+[data-theme='light'] .s-es-page .fs-topic-card,
+[data-theme='light'] .s-es-page .fs-topic-rules-table-wrap,
+[data-theme='light'] .s-es-page .s-es-practice-mission,
+[data-theme='light'] .s-es-page .s-es-prompt-card,
+[data-theme='light'] .s-es-page .s-es-prompt-quote-card,
+[data-theme='light'] .s-es-page .fs-topic-list li,
+[data-theme='light'] .s-es-page .s-es-rule-example-item,
+[data-theme='light'] .s-es-page .s-es-process-word-card,
+[data-theme='light'] .s-es-page .s-es-process-ipa-card,
+[data-theme='light'] .s-es-page .s-es-process-rule-card,
+[data-theme='light'] .s-es-page .s-es-table-example-chip,
+[data-theme='light'] .s-es-page .s-es-word-bank-play-all-btn,
+[data-theme='light'] .s-es-page .s-es-prompt-copy-btn {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .s-es-page .fs-topic-title,
+[data-theme='light'] .s-es-page .fs-topic-subtitle,
+[data-theme='light'] .s-es-page .fs-topic-block-title,
+[data-theme='light'] .s-es-page .fs-topic-text,
+[data-theme='light'] .s-es-page .fs-topic-card-title,
+[data-theme='light'] .s-es-page .fs-topic-card-note,
+[data-theme='light'] .s-es-page .fs-topic-section-button span,
+[data-theme='light'] .s-es-page .fs-topic-rules-table th,
+[data-theme='light'] .s-es-page .fs-topic-rules-table td,
+[data-theme='light'] .s-es-page .s-es-prompt-title,
+[data-theme='light'] .s-es-page .s-es-process-card-value,
+[data-theme='light'] .s-es-page .s-es-process-focus-card strong,
+[data-theme='light'] .s-es-page .s-es-common-mistakes-list,
+[data-theme='light'] .s-es-page .fs-topic-list li,
+[data-theme='light'] .s-es-page .s-es-table-example-word {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .s-es-page .s-es-prompt-quote,
+[data-theme='light'] .s-es-page .s-es-process-card-label,
+[data-theme='light'] .s-es-page .s-es-process-description,
+[data-theme='light'] .s-es-page .s-es-process-code-line,
+[data-theme='light'] .s-es-page .s-es-process-rule-note {
+  color: #475569 !important;
+}
+
 .s-es-page p,
 .s-es-page span,
 .s-es-page div,

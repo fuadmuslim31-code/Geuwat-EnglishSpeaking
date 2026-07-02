@@ -313,6 +313,17 @@ body.is-camera-full-page .linking-word-page {
   }
 }
 
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Linking Word
+   ========================================================================== */
+[data-theme='light'] .phrase-card-playing {
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .phrase-grid-item.is-playing {
+  box-shadow: none !important;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   .phrase-card::before,

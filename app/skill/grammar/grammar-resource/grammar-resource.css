@@ -260,3 +260,68 @@
   }
 }
 
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Grammar Resource
+   ========================================================================== */
+[data-theme='light'] .grammar-resource-page {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .grammar-resource-title {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .grammar-resource-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .tree-card {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: rgba(148,163,184,0.2) !important;
+}
+
+[data-theme='light'] .tree-folder-card {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .tree-folder-label {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .tree-topic-label {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .tree-caret {
+  background: #ffffff !important;
+  border-color: rgba(148,163,184,0.35) !important;
+}
+
+[data-theme='light'] .tree-caret::before {
+  border-color: #64748b !important;
+}
+
+[data-theme='light'] .grammar-resource-tree-group[open] .tree-caret::before {
+  border-color: #64748b !important;
+}
+
+[data-theme='light'] .tree-topic-link:hover {
+  border-color: #94a3b8 !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .tree-topic-card:not(:last-child)::before {
+  opacity: 0 !important;
+}
+
+[data-theme='light'] .tree-branch {
+  opacity: 0 !important;
+}
+
+[data-theme='light'] .tree-branch::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+

@@ -979,3 +979,103 @@ body.is-camera-full-page .minimal-pairs-container select option {
     font-size: var(--font-size-ipa);
   }
 }
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Minimal Pairs
+   ========================================================================== */
+[data-theme='light'] .minimal-controls,
+[data-theme='light'] .minimal-pair-info,
+[data-theme='light'] .minimal-card,
+[data-theme='light'] .minimal-word-card {
+  background: #ffffff !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-theme='light'] .minimal-pair-info h2 {
+  color: #0891b2 !important;
+}
+
+[data-theme='light'] .minimal-pair-info p {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .minimal-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .minimal-card h3 {
+  color: #d946ef !important;
+}
+
+[data-theme='light'] .minimal-control span {
+  color: #d946ef !important;
+}
+
+[data-theme='light'] .minimal-word-content strong {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .minimal-vs-cell {
+  background: rgba(217, 70, 239, 0.12) !important;
+  color: #d946ef !important;
+}
+
+[data-theme='light'] .minimal-section-toggle {
+  background: #ffffff !important;
+  border-color: rgba(148,163,184,0.35) !important;
+  color: #d946ef !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .minimal-section-toggle:hover {
+  box-shadow: none !important;
+  border-color: #94a3b8 !important;
+}
+
+[data-theme='light'] .minimal-example-button {
+  background: #ffffff !important;
+  border-color: rgba(148,163,184,0.35) !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .minimal-example-button:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+
+[data-theme='light'] .minimal-example-button.active {
+  border-color: rgba(217, 70, 239, 0.6) !important;
+  box-shadow: none !important;
+  background: rgba(217, 70, 239, 0.06) !important;
+}
+
+[data-theme='light'] .minimal-row {
+  background: #ffffff !important;
+  border-color: rgba(148,163,184,0.2) !important;
+}
+
+[data-theme='light'] .minimal-video-locked {
+  background: rgba(217, 70, 239, 0.04) !important;
+  border-color: rgba(217, 70, 239, 0.2) !important;
+}
+
+[data-theme='light'] .minimal-video-caption {
+  color: #64748b !important;
+}
+
+[data-theme='light'] .minimal-video-locked-pill {
+  background: rgba(255, 230, 180, 0.08) !important;
+  color: #b8860b !important;
+  border-color: rgba(255, 230, 180, 0.3) !important;
+}
+
+[data-theme='light'] .minimal-draft-note {
+  color: #b8860b !important;
+}
+
+/* Hide grid and glow overlay in light mode */
+[data-theme='light'] .minimal-grid-background,
+[data-theme='light'] .minimal-glow-overlay {
+  opacity: 0 !important;
+}

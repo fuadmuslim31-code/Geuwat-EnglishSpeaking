@@ -3,6 +3,50 @@
   color: #ffffff !important;
 }
 
+[data-theme='light'] .d-ed-page {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .d-ed-page .fs-topic-block,
+[data-theme='light'] .d-ed-page .fs-topic-card,
+[data-theme='light'] .d-ed-page .fs-topic-rules-table-wrap,
+[data-theme='light'] .d-ed-page .d-ed-practice-mission,
+[data-theme='light'] .d-ed-page .d-ed-prompt-card,
+[data-theme='light'] .d-ed-page .d-ed-process-focus-card,
+[data-theme='light'] .d-ed-page .d-ed-process-word-card,
+[data-theme='light'] .d-ed-page .d-ed-process-ipa-card,
+[data-theme='light'] .d-ed-page .d-ed-process-rule-card,
+[data-theme='light'] .d-ed-page .d-ed-word-bank-play-all-btn,
+[data-theme='light'] .d-ed-page .d-ed-prompt-copy-btn {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .d-ed-page .fs-topic-title,
+[data-theme='light'] .d-ed-page .fs-topic-subtitle,
+[data-theme='light'] .d-ed-page .fs-topic-block-title,
+[data-theme='light'] .d-ed-page .fs-topic-text,
+[data-theme='light'] .d-ed-page .fs-topic-card-title,
+[data-theme='light'] .d-ed-page .fs-topic-card-note,
+[data-theme='light'] .d-ed-page .fs-topic-section-button span,
+[data-theme='light'] .d-ed-page .d-ed-prompt-title,
+[data-theme='light'] .d-ed-page .d-ed-process-card-value,
+[data-theme='light'] .d-ed-page .d-ed-process-focus-card strong,
+[data-theme='light'] .d-ed-page .d-ed-common-mistakes-list,
+[data-theme='light'] .d-ed-page .d-ed-process-code-line.is-active {
+  color: #1e293b !important;
+}
+
+[data-theme='light'] .d-ed-page .d-ed-prompt-quote,
+[data-theme='light'] .d-ed-page .d-ed-process-card-label,
+[data-theme='light'] .d-ed-page .d-ed-process-description,
+[data-theme='light'] .d-ed-page .d-ed-process-code-line,
+[data-theme='light'] .d-ed-page .d-ed-process-rule-note {
+  color: #475569 !important;
+}
+
 .d-ed-page p,
 .d-ed-page span,
 .d-ed-page div,

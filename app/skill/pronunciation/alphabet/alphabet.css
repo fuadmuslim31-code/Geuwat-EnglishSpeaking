@@ -57,6 +57,10 @@
   isolation: isolate;
 }
 
+[data-theme='light'] .alphabet-container {
+  color: var(--pronun-text, #1e293b);
+}
+
 @media (max-width: 640px) {
   .alphabet-container {
     isolation: isolate;
@@ -1021,4 +1025,112 @@
   animation: scan 2s linear infinite;
   pointer-events: none;
   z-index: 3;
+}
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDES - Alphabet Page
+   ========================================================================== */
+[data-theme='light'] .alphabet-intro-text p,
+[data-theme='light'] .alphabet-note-card p,
+[data-theme='light'] .alphabet-practice-task-text,
+[data-theme='light'] .alphabet-practice-country-list,
+[data-theme='light'] .alphabet-prompt-quote {
+  color: #334155;
+}
+
+[data-theme='light'] .alphabet-quick-spelling-title,
+[data-theme='light'] .alphabet-notes-title {
+  color: #1e293b;
+}
+
+[data-theme='light'] .alphabet-quick-spelling-hint,
+[data-theme='light'] .alphabet-quick-spelling-input-label {
+  color: #475569;
+}
+
+[data-theme='light'] .alphabet-quick-spelling-word-chip {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--pronun-accent-1-rgb) / 0.08) 0%,
+    rgba(248, 250, 252, 0.9) 100%
+  );
+  box-shadow:
+    0 2px 8px rgb(var(--pronun-accent-1-rgb) / 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+[data-theme='light'] .alphabet-quick-spelling-word {
+  color: #1e293b;
+}
+
+[data-theme='light'] .alphabet-quick-spelling-input {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.6);
+}
+
+[data-theme='light'] .alphabet-note-card-index {
+  color: #1e293b;
+}
+
+[data-theme='light'] .alphabet-practice-task-title {
+  color: #1e293b;
+}
+
+[data-theme='light'] .alphabet-practice-toggle-btn {
+  color: #334155;
+}
+
+[data-theme='light'] .alphabet-practice-toggle-btn:hover {
+  color: #1e293b;
+}
+
+[data-theme='light'] .alphabet-practice-country-play {
+  color: #334155;
+}
+
+[data-theme='light'] .alphabet-prompt-copy-btn {
+  color: #334155;
+}
+
+[data-theme='light'] .alphabet-letter-card {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.85) 0%, 
+    rgba(248, 250, 252, 0.7) 100%);
+  border-color: rgb(var(--pronun-accent-2-rgb) / 0.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+
+[data-theme='light'] .alphabet-letter-card:hover {
+  border-color: rgb(var(--pronun-accent-2-rgb) / 0.5);
+  box-shadow: 
+    0 12px 40px rgb(var(--pronun-accent-2-rgb) / 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+[data-theme='light'] .alphabet-letter-card.playing {
+  background: linear-gradient(135deg, 
+    rgb(var(--pronun-accent-1-rgb) / 0.12) 0%, 
+    rgb(var(--pronun-accent-2-rgb) / 0.1) 100%);
+  border-color: rgb(var(--pronun-accent-2-rgb) / 0.6);
+  box-shadow: 
+    0 16px 50px rgb(var(--pronun-accent-2-rgb) / 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+[data-theme='light'] .alphabet-section-toggle-icon-wrap {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--pronun-accent-1-rgb) / 0.12) 0%,
+    rgb(var(--pronun-accent-2-rgb) / 0.08) 45%,
+    rgba(248, 250, 252, 0.8) 100%
+  );
+}
+
+[data-theme='light'] .alphabet-quick-spelling-btn-primary {
+  color: #ffffff;
+}
+
+[data-theme='light'] .alphabet-practice-country-item {
+  background: rgb(var(--pronun-panel-rgb) / 0.7);
 }
