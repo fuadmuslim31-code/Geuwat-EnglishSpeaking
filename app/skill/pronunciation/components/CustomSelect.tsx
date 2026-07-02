@@ -77,7 +77,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
       }
 
       const isCameraFullPage = document.body.classList.contains('is-camera-full-page');
-      const backgroundColor = isCameraFullPage ? 'rgba(22, 11, 47, 0.5)' : 'rgba(5, 10, 20, 0.98)';
+      const backgroundColor = isCameraFullPage ? 'rgba(22, 11, 47, 0.5)' : 'var(--page-bg)';
       const backdropBlur = isCameraFullPage ? '8px' : '12px';
 
       setDropdownStyle({
@@ -94,7 +94,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
   useEffect(() => {
     const updateTriggerStyle = () => {
       const isCameraFullPage = document.body.classList.contains('is-camera-full-page');
-      const backgroundColor = isCameraFullPage ? 'rgba(22, 11, 47, 0.4)' : 'rgba(255,255,255,0.85)';
+      const backgroundColor = isCameraFullPage ? 'rgba(22, 11, 47, 0.4)' : 'var(--page-bg)';
       setTriggerStyle({ backgroundColor });
     };
 

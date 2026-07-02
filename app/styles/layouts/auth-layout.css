@@ -3,8 +3,10 @@
    ========================================================================== */
 
 .auth-layout {
-  @apply min-h-screen bg-white text-white overflow-x-hidden;
+  @apply min-h-screen overflow-x-hidden;
   @apply selection:bg-purple-500/30 selection:text-purple-200;
+  background-color: var(--page-bg);
+  color: var(--body-text);
 }
 
 @supports (height: 100dvh) {

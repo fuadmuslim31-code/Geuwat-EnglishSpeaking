@@ -21,7 +21,7 @@ export default function VocabularyFlashcardEntryPage() {
     <main
       style={{
         minHeight: '100dvh',
-        background: '#ffffff',
+        background: 'var(--page-bg)',
         color: '#f7fff9',
         display: 'flex',
         alignItems: 'center',

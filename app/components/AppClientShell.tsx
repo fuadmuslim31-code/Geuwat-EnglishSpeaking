@@ -4,6 +4,7 @@ import React from 'react'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import { AuthProvider } from '@/contexts/MemberAuthContext'
+import { ThemeProvider } from '@/contexts/ThemeContext'
 
 const MobileBottomNav = dynamic(() => import('@/app/components/MobileBottomNav'), {
   ssr: false,
@@ -98,19 +99,21 @@ export default function AppClientShell({ children }: { children: React.ReactNode
 
   return (
     <AuthProvider>
-      {children}
-      {enhancementsReady ? (
-        <GlobalHaptic>
-          <GlobalAudio>
-            <ScrollToHashMount />
-            <GlobalScrollToItemMount />
-            <SkillThemeSync />
-            <MediaPipeProvider />
-            {shouldRenderMobileBottomNav(pathname) ? <MobileBottomNav /> : null}
-            {shouldRenderTourGuide(pathname) ? <TourGuideMount /> : null}
-          </GlobalAudio>
-        </GlobalHaptic>
-      ) : null}
+      <ThemeProvider>
+        {children}
+        {enhancementsReady ? (
+          <GlobalHaptic>
+            <GlobalAudio>
+              <ScrollToHashMount />
+              <GlobalScrollToItemMount />
+              <SkillThemeSync />
+              <MediaPipeProvider />
+              {shouldRenderMobileBottomNav(pathname) ? <MobileBottomNav /> : null}
+              {shouldRenderTourGuide(pathname) ? <TourGuideMount /> : null}
+            </GlobalAudio>
+          </GlobalHaptic>
+        ) : null}
+      </ThemeProvider>
     </AuthProvider>
   )
 }

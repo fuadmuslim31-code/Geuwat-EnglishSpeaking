@@ -13,8 +13,8 @@
   --color-cyan-hover: #67e8f9; /* Cyan 300 - untuk hover states */
 
   /* Page Colors */
-  --app-page-bg: #ffffff;
-  --app-page-fg: rgb(226 232 240); /* slate-200 */
+  --app-page-bg: var(--page-bg);
+  --app-page-fg: var(--body-text);
 
   /* Font Size Variables - Desktop Defaults */
   --font-size-ui: 0.88rem;

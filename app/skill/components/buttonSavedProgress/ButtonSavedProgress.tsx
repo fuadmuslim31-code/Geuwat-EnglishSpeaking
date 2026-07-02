@@ -137,11 +137,12 @@ const ButtonSavedProgress: React.FC<ButtonSavedProgressProps> = ({
         disabled={disabled || isLoading}
         aria-label={getText()}
         title={getText()}
+        style={{ color: 'var(--body-text)' }}
       >
         <span className="button-saved-progress__icon">
           {getIcon()}
         </span>
-        <span className="button-saved-progress__text">
+        <span className="button-saved-progress__text" style={{ color: 'inherit' }}>
           {getText()}
         </span>
       </button>

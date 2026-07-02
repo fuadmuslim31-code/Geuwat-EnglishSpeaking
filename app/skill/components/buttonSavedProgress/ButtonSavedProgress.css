@@ -6,7 +6,7 @@
   border-radius: 999px;
   border: 1px solid rgba(157, 222, 255, 0.45);
   background: rgba(16, 50, 92, 0.42);
-  color: #eff9ff;
+  color: var(--body-text) !important;
   padding: 0.5rem 1rem;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -51,19 +51,19 @@
 .button-saved-progress--primary {
   border-color: rgba(157, 222, 255, 0.45);
   background: rgba(16, 50, 92, 0.42);
-  color: #eff9ff;
+  color: var(--body-text);
 }
 
 .button-saved-progress--secondary {
   border-color: rgba(186, 139, 255, 0.45);
   background: rgba(39, 13, 83, 0.55);
-  color: #ede4ff;
+  color: var(--body-text);
 }
 
 .button-saved-progress--outline {
   border-color: rgba(186, 139, 255, 0.4);
   background: rgba(20, 8, 52, 0.72);
-  color: #e7ddff;
+  color: var(--body-text);
 }
 
 .button-saved-progress:hover:not(:disabled) {
@@ -74,7 +74,7 @@
 .button-saved-progress--saved {
   border-color: rgba(110, 231, 183, 0.65);
   background: rgba(6, 78, 59, 0.58);
-  color: #dcfce7;
+  color: var(--body-text);
   box-shadow: 0 0 14px rgba(52, 211, 153, 0.24);
 }
 
@@ -113,6 +113,7 @@
 
 .button-saved-progress__text {
   white-space: nowrap;
+  color: inherit !important;
 }
 
 @keyframes spin {

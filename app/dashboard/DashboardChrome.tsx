@@ -96,7 +96,7 @@ export default function DashboardChrome({
   }
 
   return (
-    <div className="dashboard-layout font-sans flex overflow-hidden bg-white" data-tour="dashboard-layout">
+    <div className="dashboard-layout font-sans flex overflow-hidden" data-tour="dashboard-layout">
       <div data-tour="dashboard-sidebar">
         <DashboardSidebar
           isOpen={isSidebarOpen}
@@ -108,10 +108,10 @@ export default function DashboardChrome({
         />
       </div>
 
-      <main className="flex-1 flex flex-col min-h-screen md:h-screen overflow-hidden relative bg-white">
+      <main className="flex-1 flex flex-col min-h-screen md:h-screen overflow-hidden relative">
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto p-4 pb-28 md:p-8 md:pb-32 lg:p-12 lg:pb-36 scroll-smooth bg-white"
+          className="flex-1 overflow-y-auto p-4 pb-28 md:p-8 md:pb-32 lg:p-12 lg:pb-36 scroll-smooth"
         >
           <div className="max-w-7xl mx-auto relative z-10">
             <div className="dashboard-view-stack" data-tour="dashboard-view-stack">

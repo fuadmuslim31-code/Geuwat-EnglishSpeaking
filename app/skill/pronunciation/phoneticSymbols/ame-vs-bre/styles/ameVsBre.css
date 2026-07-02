@@ -1,9 +1,9 @@
 .ame-vs-bre-page {
   position: relative;
   min-height: 100dvh;
-  background: #ffffff;
+  background: var(--page-bg);
   overflow: visible;
-  color: #ffffff;
+  color: var(--body-text);
 }
 
 body.is-camera-full-page .ame-vs-bre-page {
@@ -119,8 +119,8 @@ body.is-camera-full-page .ame-vs-bre-page {
   z-index: 20;
   border-radius: 9999px;
   border: 1px solid rgba(148, 163, 184, 0.18);
-  background: #ffffff;
-  color: #e2e8f0;
+  background: var(--page-bg);
+  color: var(--body-text);
   padding: 0.75rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 700;
@@ -137,14 +137,14 @@ body.is-camera-full-page .ame-vs-bre-page {
 
 .ame-vs-bre-tabbutton.active {
   background: rgba(14, 116, 144, 0.28);
-  color: #cffafe;
+  color: var(--body-text);
   border-color: rgba(56, 189, 248, 0.35);
 }
 
 .ame-vs-bre-note-panel {
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #ffffff;
+  background: var(--page-bg);
   padding: 1.5rem;
   box-shadow: 0 20px 60px rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(24px);
@@ -156,7 +156,7 @@ body.is-camera-full-page .ame-vs-bre-page {
   border-radius: 9999px;
   border: 1px solid rgba(56, 189, 248, 0.25);
   background: rgba(56, 189, 248, 0.1);
-  color: #a5f3fc;
+  color: var(--color-ipa);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   padding: 0.45rem 0.9rem;
@@ -183,7 +183,7 @@ body.is-camera-full-page .ame-vs-bre-page {
 .ame-vs-bre-word-card {
   border-radius: 0.75rem;
   border: 1px solid rgba(56, 189, 248, 0.08);
-  background: #ffffff;
+  background: var(--page-bg);
   padding: 0.75rem;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
@@ -211,7 +211,7 @@ body.is-camera-full-page .ame-vs-bre-page {
 .ame-vs-bre-word-title {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--body-text);
   margin: 0;
 }
 
@@ -241,7 +241,7 @@ body.is-camera-full-page .ame-vs-bre-page {
   border-radius: 9999px;
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #bae6fd;
+  color: var(--color-ipa);
   transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -254,7 +254,7 @@ body.is-camera-full-page .ame-vs-bre-page {
 .ame-vs-bre-word-divider {
   margin-top: 0.5rem;
   height: 1px;
-  background: linear-gradient(90deg, rgba(148, 163, 184, 0), #ffffff, #06b6d4, rgba(148, 163, 184, 0));
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0), var(--body-text), #06b6d4, rgba(148, 163, 184, 0));
 }
 
 .ame-vs-bre-pronunciation-group {
@@ -274,7 +274,8 @@ body.is-camera-full-page .ame-vs-bre-page {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--body-text);
+  opacity: 0.7;
 }
 
 .ame-vs-bre-ipa-value {

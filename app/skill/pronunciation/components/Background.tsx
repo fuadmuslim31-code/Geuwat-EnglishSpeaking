@@ -7,11 +7,11 @@ interface BackgroundProps {
 
 const Background: React.FC<BackgroundProps> = ({ topic }) => {
   return (
-    <div className="fixed inset-0 -z-10 bg-white overflow-hidden pronunciation-background">
-      {/* Base Dark Gradient - Pure white */}
-      <div className="absolute inset-0 bg-white z-0 pronunciation-background-inner"></div>
+    <div className="fixed inset-0 -z-10 bg-[var(--page-bg)] overflow-hidden pronunciation-background">
+      {/* Base background follows current theme */}
+      <div className="absolute inset-0 bg-[var(--page-bg)] z-0 pronunciation-background-inner"></div>
       
-      {/* Dynamic Image Layer - Removed for pure white background */}
+      {/* Dynamic Image Layer - Removed for pure background */}
       {/* <div 
         key={topic.id}
         className="absolute inset-0 opacity-20 transition-opacity duration-1000 ease-in-out"

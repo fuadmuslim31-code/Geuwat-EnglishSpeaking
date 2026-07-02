@@ -483,7 +483,7 @@ export default function LinkingWordPage() {
   if (!currentCategory) return null;
 
   return (
-    <div className="linking-word-page min-h-screen text-white pt-16 sm:pt-20">
+    <div className="linking-word-page min-h-screen pt-16 sm:pt-20" style={{ color: 'var(--body-text)' }}>
       <div className="fixed top-4 left-4 z-50">
         <BackButton to="/skill/pronunciation" />
       </div>
@@ -495,7 +495,7 @@ export default function LinkingWordPage() {
         onMenuButtonClick={() => setSidebarOpen(true)}
       />
 
-      <nav className="sticky top-0 z-40 border-b border-white/10 bg-white/80 backdrop-blur overflow-x-auto no-scrollbar-mobile">
+      <nav className="sticky top-0 z-40 border-b border-white/10 backdrop-blur overflow-x-auto no-scrollbar-mobile" style={{ backgroundColor: 'var(--page-bg)' }}>
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex whitespace-nowrap py-3 sm:py-4 gap-3 sm:gap-6">
             {categories.map((category, index) => (
@@ -733,7 +733,7 @@ function PhraseCard({
     <div
       ref={onCardRef}
       className={cx(
-        'phrase-card bg-white rounded-lg p-3 sm:p-6 transition-all duration-300 group flex flex-col gap-2.5 sm:gap-4 relative overflow-hidden',
+        'phrase-card rounded-lg p-3 sm:p-6 transition-all duration-300 group flex flex-col gap-2.5 sm:gap-4 relative overflow-hidden',
         isPlaying && 'phrase-card-playing',
       )}
     >

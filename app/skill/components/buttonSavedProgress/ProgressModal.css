@@ -1,7 +1,7 @@
 .progress-modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(255,255,255,0.6);
+  background-color: rgba(0,0,0,0.6);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -12,16 +12,16 @@
 }
 
 .progress-modal {
-  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--page-bg);
+  border: 1px solid var(--page-border);
   border-radius: 1rem;
   padding: 2rem;
   max-width: 480px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 25px -5px rgba(255,255,255,0.3), 
-              0 10px 10px -5px rgba(255,255,255,0.2);
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3), 
+              0 10px 10px -5px rgba(0,0,0,0.2);
   animation: slideUp 0.3s ease-out;
 }
 
@@ -36,14 +36,15 @@
 .progress-modal__title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--body-text);
   margin: 0;
 }
 
 .progress-modal__close {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--body-text);
+  opacity: 0.6;
   cursor: pointer;
   padding: 0.5rem;
   border-radius: 0.5rem;
@@ -55,12 +56,13 @@
 
 .progress-modal__close:hover {
   background-color: rgba(255, 255, 255, 0.1);
-  color: #f8fafc;
+  opacity: 1;
 }
 
 /* Description */
 .progress-modal__description {
-  color: #94a3b8;
+  color: var(--body-text);
+  opacity: 0.7;
   font-size: 0.875rem;
   margin-bottom: 1.5rem;
   line-height: 1.5;
@@ -90,7 +92,7 @@
 
 .progress-modal__option:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(255,255,255,0.2);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
 }
 
 .progress-modal__option--green {
@@ -147,13 +149,14 @@
 
 .progress-modal__option-label {
   font-weight: 500;
-  color: #f8fafc;
+  color: var(--body-text);
   font-size: 1rem;
 }
 
 .progress-modal__option-percentage {
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--body-text);
+  opacity: 0.7;
   font-size: 0.875rem;
   background: rgba(255, 255, 255, 0.1);
   padding: 0.25rem 0.5rem;
@@ -171,7 +174,8 @@
 .progress-modal__cancel {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #94a3b8;
+  color: var(--body-text);
+  opacity: 0.7;
   padding: 0.625rem 1.25rem;
   border-radius: 0.5rem;
   font-size: 0.875rem;
@@ -182,7 +186,7 @@
 
 .progress-modal__cancel:hover {
   background: rgba(255, 255, 255, 0.15);
-  color: #f8fafc;
+  opacity: 1;
 }
 
 /* Animations */

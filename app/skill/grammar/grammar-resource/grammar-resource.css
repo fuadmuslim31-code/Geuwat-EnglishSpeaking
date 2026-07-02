@@ -6,7 +6,7 @@
   padding: 1.5rem;
   color: #e2e8f0;
   scrollbar-width: none;
-  background: #ffffff;
+  background: var(--page-bg);
 }
 
 .grammar-resource-page::-webkit-scrollbar,

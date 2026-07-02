@@ -380,7 +380,6 @@ const StartJourney: React.FC = () => {
         onSubmit={handleGenerate}
         className="relative overflow-hidden rounded-2xl border border-cyan-500/20 bg-white p-4 shadow-[0_16px_40px_rgba(15,23,42,0.06)] sm:p-6 md:p-8 group"
         data-tour="dashboard-mission-form"
-        style={{ backgroundColor: '#ffffff', backgroundImage: 'none' }}
       >
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-300 to-transparent opacity-50 group-hover:opacity-100 transition-opacity" />
         
@@ -469,22 +468,22 @@ const StartJourney: React.FC = () => {
                 type="button"
                 onClick={handleOpenFoundationRoadmap}
                 data-tour="dashboard-phase-2-roadmap-strategis"
-                className="rounded-xl border border-cyan-500/25 bg-cyan-500/10 p-4 text-left transition hover:border-cyan-300/60 hover:bg-cyan-500/15"
+                className="rounded-xl border border-cyan-500/25 bg-white p-4 text-left transition hover:border-cyan-300/60 hover:bg-cyan-50"
               >
-                <Target className="mb-3 h-5 w-5 text-cyan-200" />
-                <div className="font-display text-[10px] font-bold text-white leading-tight">Roadmap Strategis</div>
-                <div className="mt-1 text-[9px] text-white leading-snug">Pahami Fondasi yang perlu dipelajari</div>
+                <Target className="mb-3 h-5 w-5 text-cyan-500" />
+                <div className="font-display text-[10px] font-bold text-cyan-900 leading-tight">Roadmap Strategis</div>
+                <div className="mt-1 text-[9px] text-cyan-700 leading-snug">Pahami Fondasi yang perlu dipelajari</div>
               </button>
 
               <button
                 type="button"
                 onClick={handleOpenViewProgress}
                 data-tour="dashboard-phase-2-status-pencapaian"
-                className="rounded-xl border border-purple-500/25 bg-purple-500/10 p-4 text-left transition hover:border-purple-300/60 hover:bg-purple-500/15"
+                className="rounded-xl border border-cyan-500/25 bg-white p-4 text-left transition hover:border-cyan-300/60 hover:bg-cyan-50"
               >
-                <BarChart2 className="mb-3 h-5 w-5 text-purple-200" />
-                <div className="font-display text-[10px] font-bold text-white leading-tight">Status &amp; Pencapaian</div>
-                <div className="mt-1 text-[9px] text-white leading-snug">Pahami View Progress</div>
+                <BarChart2 className="mb-3 h-5 w-5 text-cyan-500" />
+                <div className="font-display text-[10px] font-bold text-cyan-900 leading-tight">Status & Pencapaian</div>
+                <div className="mt-1 text-[9px] text-cyan-700 leading-snug">Pahami View Progress</div>
               </button>
 
               <button
@@ -494,22 +493,22 @@ const StartJourney: React.FC = () => {
                   setIsCalendarPromptOpen(false)
                 }}
                 data-tour="dashboard-phase-2-referensi"
-                className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-4 text-left transition hover:border-emerald-300/60 hover:bg-emerald-500/15"
+                className="rounded-xl border border-cyan-500/25 bg-white p-4 text-left transition hover:border-cyan-300/60 hover:bg-cyan-50"
               >
-                <BookOpen className="mb-3 h-5 w-5 text-emerald-200" />
-                <div className="font-display text-[10px] font-bold text-white leading-tight">Referensi</div>
-                <div className="mt-1 text-[9px] text-white leading-snug">Pahami Alat Tempur</div>
+                <BookOpen className="mb-3 h-5 w-5 text-cyan-500" />
+                <div className="font-display text-[10px] font-bold text-cyan-900 leading-tight">Referensi</div>
+                <div className="mt-1 text-[9px] text-cyan-700 leading-snug">Pahami Alat Tempur</div>
               </button>
 
               <button
                 type="button"
                 onClick={openCalendarPromptPopup}
                 data-tour="dashboard-phase-2-sinkronisasi-jadwal"
-                className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-left transition hover:border-amber-300/60 hover:bg-amber-500/15"
+                className="rounded-xl border border-cyan-500/25 bg-white p-4 text-left transition hover:border-cyan-300/60 hover:bg-cyan-50"
               >
-                <CalendarDays className="mb-3 h-5 w-5 text-amber-200" />
-                <div className="font-display text-[10px] font-bold text-white leading-tight">Sinkronisasi Jadwal</div>
-                <div className="mt-1 text-[9px] text-white leading-snug">Atur pengingat ke Gemini pada Google Calendar</div>
+                <CalendarDays className="mb-3 h-5 w-5 text-cyan-500" />
+                <div className="font-display text-[10px] font-bold text-cyan-900 leading-tight">Sinkronisasi Jadwal</div>
+                <div className="mt-1 text-[9px] text-cyan-700 leading-snug">Atur pengingat ke Gemini pada Google Calendar</div>
               </button>
             </div>
           </div>
@@ -576,10 +575,10 @@ const StartJourney: React.FC = () => {
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-white sm:text-xl">
+                <h3 className="font-display text-lg font-bold text-cyan-900 sm:text-xl">
                   Prompt Gemini untuk Google Calendar
                 </h3>
-                <p className="mt-1 text-[10px] text-white">
+                <p className="mt-1 text-[10px] text-cyan-700">
                   Atur jadwal pronunciation, lalu salin prompt ke Gemini.
                 </p>
               </div>
@@ -587,7 +586,7 @@ const StartJourney: React.FC = () => {
                 type="button"
                 onClick={() => setIsCalendarPromptOpen(false)}
                 data-tour="dashboard-phase-2-close-sinkronisasi-jadwal"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white hover:bg-white/10 hover:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-cyan-600 hover:bg-cyan-50 hover:text-cyan-700"
                 aria-label="Close Prompt Calendar"
               >
                 <X className="h-4 w-4" />
@@ -596,18 +595,18 @@ const StartJourney: React.FC = () => {
 
             <div className="grid gap-3 lg:grid-cols-[0.9fr_1.1fr]">
               <div className="space-y-3 rounded-xl border border-cyan-500/20 bg-white p-3">
-                <label className="block text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-cyan-700">
                   Tanggal mulai
                   <input
                     type="date"
                     value={calendarStartDate}
                     onChange={(event) => setCalendarStartDate(event.target.value)}
-                    className="mt-2 w-full rounded-lg border border-white/10 bg-white px-2.5 py-1.5 text-[11px] text-white outline-none focus:border-amber-300"
+                    className="mt-2 w-full rounded-lg border border-cyan-500/20 bg-white px-2.5 py-1.5 text-[11px] text-cyan-900 outline-none focus:border-cyan-300"
                   />
                 </label>
 
                 <div>
-                  <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                  <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-cyan-700">
                     Pilih hari
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -629,34 +628,34 @@ const StartJourney: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="block text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                  <label className="block text-[10px] font-semibold uppercase tracking-widest text-cyan-700">
                     Mulai
                     <input
                       type="time"
                       value={calendarStartTime}
                       onChange={(event) => setCalendarStartTime(event.target.value)}
-                      className="mt-2 w-full rounded-lg border border-white/10 bg-white px-2.5 py-1.5 text-[11px] text-white outline-none focus:border-amber-300"
+                      className="mt-2 w-full rounded-lg border border-cyan-500/20 bg-white px-2.5 py-1.5 text-[11px] text-cyan-900 outline-none focus:border-cyan-300"
                     />
                   </label>
-                  <label className="block text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                  <label className="block text-[10px] font-semibold uppercase tracking-widest text-cyan-700">
                     Selesai
                     <input
                       type="time"
                       value={calendarEndTime}
                       onChange={(event) => setCalendarEndTime(event.target.value)}
-                      className="mt-2 w-full rounded-lg border border-white/10 bg-white px-2.5 py-1.5 text-[11px] text-white outline-none focus:border-amber-300"
+                      className="mt-2 w-full rounded-lg border border-cyan-500/20 bg-white px-2.5 py-1.5 text-[11px] text-cyan-900 outline-none focus:border-cyan-300"
                     />
                   </label>
                 </div>
 
-                <label className="block text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-cyan-700">
                   Notif sebelum waktu
                   <input
-                    type="number"
                     min="0"
                     value={calendarNotificationMinutes}
                     onChange={(event) => setCalendarNotificationMinutes(event.target.value)}
-                    className="mt-2 w-full rounded-lg border border-white/10 bg-white px-2.5 py-1.5 text-[11px] text-white outline-none focus:border-amber-300"
+                    className="mt-2 w-full rounded-lg border border-cyan-500/20 bg-white px-2.5 py-1.5 text-[11px] text-cyan-900 outline-none focus:border-cyan-300"
+                    type="number"
                   />
                 </label>
               </div>
@@ -666,14 +665,14 @@ const StartJourney: React.FC = () => {
                   readOnly
                   value={hasGeneratedCalendarPrompt ? calendarPrompt : ''}
                   placeholder="Tekan tombol 'Buat Prompt' untuk menghasilkan prompt Google Calendar."
-                  className="min-h-[360px] w-full resize-y rounded-xl border border-white/10 bg-white p-3 font-mono text-[10px] leading-snug text-white outline-none placeholder:text-white"
+                  className="min-h-[360px] w-full resize-y rounded-xl border border-cyan-500/20 bg-white p-3 font-mono text-[10px] leading-snug text-cyan-900 outline-none placeholder:text-cyan-400"
                   aria-label="Prompt Google Calendar"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={dispatchCalendarPromptToProgress}
-                    className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-[10px] font-bold text-white hover:bg-white"
+                    className="inline-flex items-center gap-2 rounded-lg bg-white border border-cyan-500/20 px-3 py-2 text-[10px] font-bold text-cyan-600 hover:bg-cyan-50"
                   >
                     <Zap className="h-4 w-4" />
                     Buat Prompt

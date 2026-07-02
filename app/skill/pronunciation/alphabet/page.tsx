@@ -851,11 +851,12 @@ const AlphabetPage: React.FC = () => {
                     <div
                       key={countryEntry.name}
                       id={`practice-country-${countryEntry.name.replace(/\s+/g, '-')}`}
-                      className={`bg-white border rounded-lg p-6 transition-all duration-300 group flex flex-col gap-4 relative overflow-hidden ${
+                      className={`border rounded-lg p-6 transition-all duration-300 group flex flex-col gap-4 relative overflow-hidden ${
                         isPlaying
                           ? 'border-cyan-300 shadow-[0_0_12px_rgba(0,240,255,0.25)]'
                           : 'border-white/15 hover:border-cyan-300/70'
                       }`}
+                      style={{ backgroundColor: 'var(--page-bg)' }}
                     >
                       {isPlaying && <div className="absolute inset-0 bg-cyan-300/5 pointer-events-none" />}
                       
@@ -884,7 +885,7 @@ const AlphabetPage: React.FC = () => {
                         <div className="flex flex-col gap-3 border-t border-white/10 pt-4 relative z-10 w-full overflow-hidden">
                           <div className="flex flex-col gap-2">
                             <span className="font-mono text-xs text-white/40 uppercase tracking-widest">IPA kata</span>
-                            <div className="bg-white/30 border border-white/15 rounded px-3 py-2">
+                            <div className="border border-white/15 rounded px-3 py-2" style={{ backgroundColor: 'var(--page-bg)' }}>
                               <span className="font-sans text-base text-cyan-200">
                                 {countryEntry.ipa}
                               </span>
@@ -893,7 +894,7 @@ const AlphabetPage: React.FC = () => {
                           
                           <div className="flex flex-col gap-2">
                             <span className="font-mono text-xs text-white/40 uppercase tracking-widest">IPA spelling</span>
-                            <div className="bg-white/5 rounded shadow-inner border border-white/10 px-3 py-2">
+                            <div className="rounded shadow-inner border border-white/10 px-3 py-2" style={{ backgroundColor: 'var(--page-bg)' }}>
                               <span className="font-sans text-base text-cyan-200">
                                 {getSpellingIpa(countryEntry.name)}
                               </span>

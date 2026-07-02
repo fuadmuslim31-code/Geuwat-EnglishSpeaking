@@ -411,18 +411,23 @@ const Page: React.FC = () => {
 
         {/* Start Learning Button (below selected topic grid) */}
         <div className="mt-3 sm:mt-4 md:mt-6 flex flex-col items-center justify-center gap-4">
-            <button
-              onClick={handleStartLearning}
-              disabled={isTopicLocked}
-              data-tour="pronunciation-execute-button"
-              className={`relative w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-r ${selectedTopic.color} text-white rounded-xl font-semibold text-sm transition-all transform hover:scale-105 inline-flex items-center justify-center shadow-[0_0_35px_rgba(255,255,255,0.35)] overflow-hidden ${
-                isTopicLocked 
-                  ? 'opacity-50 cursor-not-allowed' 
-                  : ''
-              } before:absolute before:inset-[-20px] before:content-['']`}
-           >
-              <Cpu className="w-10 h-10 sm:w-12 sm:h-12 text-white/90" />
-            </button>
+            {(() => {
+              const isWhiteTopic = selectedTopic.color.includes('white');
+              return (
+                <button
+                  onClick={handleStartLearning}
+                  disabled={isTopicLocked}
+                  data-tour="pronunciation-execute-button"
+                  className={`relative w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-r ${selectedTopic.color} ${isWhiteTopic ? 'text-slate-950 border border-slate-200 shadow-[0_0_30px_rgba(15,23,42,0.12)]' : 'text-white shadow-[0_0_35px_rgba(255,255,255,0.35)]'} rounded-xl font-semibold text-sm transition-all transform hover:scale-105 inline-flex items-center justify-center overflow-hidden ${
+                    isTopicLocked 
+                      ? 'opacity-50 cursor-not-allowed' 
+                      : ''
+                  } before:absolute before:inset-[-20px] before:content-['']`}
+                >
+                  <Cpu className={`w-10 h-10 sm:w-12 sm:h-12 ${isWhiteTopic ? 'text-slate-950/90' : 'text-white/90'}`} />
+                </button>
+              );
+            })()}
             
             <div className="text-center text-[10px] text-white font-mono hidden sm:block opacity-60">
                 USE <span className="text-white/80 bg-white/80 px-1 py-0.5 rounded mx-1">&lt;-</span> <span className="text-white/80 bg-white/80 px-1 py-0.5 rounded mx-1">-&gt;</span> TO NAVIGATE • <span className="text-white/80 bg-white/80 px-1 py-0.5 rounded mx-1">ENTER</span> TO ENGAGE

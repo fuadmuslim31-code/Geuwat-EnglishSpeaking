@@ -5,9 +5,9 @@
 
   font-family: var(--font-ui);
 
-  background: #ffffff;
+  background: var(--page-bg);
 
-  color: #f4f7ff;
+  color: var(--body-text);
 
   overflow: visible;
 }
@@ -44,19 +44,19 @@ body.is-camera-full-page
   .minimal-pairs-container
   [data-control-center-root="true"]
   select {
-  background-color: rgba(255,255,255,0.92) !important;
+  background-color: var(--page-bg) !important;
 
   background-image: none !important;
 
-  color: #f6f9ff !important;
+  color: var(--body-text) !important;
 
   border-color: rgba(217, 70, 239, 0.55) !important;
 }
 
 body.is-camera-full-page .minimal-pairs-container select option {
-  background-color: #ffffff !important;
+  background-color: var(--page-bg) !important;
 
-  color: #f6f9ff !important;
+  color: var(--body-text) !important;
 }
 
 .minimal-grid-background {
@@ -203,9 +203,9 @@ body.is-camera-full-page .minimal-pairs-container select option {
 
   border: 1px solid rgba(217, 70, 239, 0.45);
 
-  background: rgba(255,255,255,0.85);
+  background: var(--page-bg);
 
-  color: #f6f9ff;
+  color: var(--body-text);
 
   padding: 0 10px;
 }
@@ -224,8 +224,8 @@ body.is-camera-full-page .minimal-pairs-container select option {
   height: 40px;
   border-radius: 10px;
   border: 1px solid rgba(217, 70, 239, 0.45);
-  background: rgba(255,255,255,0.85);
-  color: #f6f9ff;
+  background: var(--page-bg);
+  color: var(--body-text);
   font-size: 0.88rem;
   padding: 0 10px;
   min-width: unset;
@@ -234,12 +234,12 @@ body.is-camera-full-page .minimal-pairs-container select option {
 
 .minimal-control .custom-select-trigger:hover {
   border-color: rgba(217, 70, 239, 0.75);
-  background: rgba(255,255,255,0.92);
+  background: var(--page-bg);
 }
 
 .minimal-control .custom-select-trigger[aria-expanded="true"] {
   border-color: rgba(217, 70, 239, 0.9);
-  background: rgba(255,255,255,0.96);
+  background: var(--page-bg);
 }
 
 .minimal-control .custom-select-trigger[aria-disabled="true"],
@@ -300,12 +300,12 @@ body.is-camera-full-page .minimal-pairs-container select option {
 .custom-select-option:hover,
 .custom-select-option.is-highlighted {
   background: rgba(217, 70, 239, 0.18);
-  color: #fff;
+  color: var(--body-text);
 }
 
 .custom-select-option.is-selected {
   background: rgba(217, 70, 239, 0.28);
-  color: #fff;
+  color: var(--body-text);
   font-weight: 600;
 }
 
@@ -411,7 +411,7 @@ body.is-camera-full-page .minimal-pairs-container select option {
 
   border-radius: 14px;
 
-  background: rgba(255,255,255,0.95);
+  background: var(--page-bg);
 
   box-shadow:
     0 16px 32px rgba(255,255,255,0.34),
@@ -573,7 +573,7 @@ body.is-camera-full-page .minimal-pairs-container select option {
 
   border: 1px solid rgba(190, 41, 236, 0.4);
 
-  background: rgba(255,255,255,0.85);
+  background: var(--page-bg);
 }
 
 .minimal-compare-row {
@@ -603,23 +603,15 @@ body.is-camera-full-page .minimal-pairs-container select option {
 
   border: 1px solid rgba(190, 41, 236, 0.5);
 
-  background: rgba(255,255,255,0.6);
+  background: var(--page-bg);
 
   color: inherit;
 
   transition: all 0.2s ease;
 }
 
-.minimal-word-row .minimal-example-button {
-  min-height: 66px;
-}
-
-.minimal-sentence-row .minimal-example-button {
-  min-height: 58px;
-}
-
 .minimal-example-button:hover {
-  background: rgba(255,255,255,0.8);
+  background: var(--page-bg);
 
   border-color: rgba(190, 41, 236, 0.7);
 }
@@ -629,7 +621,15 @@ body.is-camera-full-page .minimal-pairs-container select option {
 
   box-shadow: 0 0 14px rgba(190, 41, 236, 0.45);
 
-  background: rgba(255,255,255,0.9);
+  background: var(--page-bg);
+}
+
+.minimal-example-button.active {
+  border-color: rgba(190, 41, 236, 0.85);
+
+  box-shadow: 0 0 14px rgba(190, 41, 236, 0.45);
+
+  background: var(--page-bg);
 }
 
 .minimal-vs-cell {

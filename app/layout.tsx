@@ -5,6 +5,7 @@ import "./styles/base/scrollbar.css";
 import AppClientShell from "@/app/components/AppClientShell";
 import TTSInitButton from "@/app/components/TTSInitButton";
 import { AudioAccentProvider } from "@/app/contexts/AudioAccentContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 
 const notoSans = Noto_Sans({
   subsets: ['latin', 'latin-ext'],
@@ -51,11 +52,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${notoSans.variable} ${orbitron.variable}`}>
-      <body className="font-sans antialiased bg-white text-slate-900">
-        <AudioAccentProvider>
-          <AppClientShell>{children}</AppClientShell>
-        </AudioAccentProvider>
-        <TTSInitButton />
+      <body className="font-sans antialiased">
+        <ThemeProvider>
+          <AudioAccentProvider>
+            <AppClientShell>{children}</AppClientShell>
+          </AudioAccentProvider>
+          <TTSInitButton />
+        </ThemeProvider>
       </body>
     </html>
   );

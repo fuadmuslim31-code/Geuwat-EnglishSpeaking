@@ -6,8 +6,8 @@
   position: relative;
   min-height: 100vh;
   font-family: var(--font-ui);
-  background: #ffffff;
-  color: white;
+  background: var(--page-bg);
+  color: var(--body-text);
   overflow-x: hidden;
 }
 
@@ -131,8 +131,8 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .word-card {
   position: relative !important;
   padding: 0.75rem !important;
-  background: rgba(255,255,255,0.6) !important;
-  border: 1px solid #ffffff !important;
+  background: var(--page-bg) !important;
+  border: 1px solid var(--page-border) !important;
   border-radius: 12px !important;
   cursor: pointer !important;
   transition: all 0.3s ease !important;
@@ -165,8 +165,8 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .word-grid button.word-card {
   position: relative !important;
   padding: 0.75rem !important;
-  background: rgba(255,255,255,0.6) !important;
-  border: 1px solid #ffffff !important;
+  background: var(--page-bg) !important;
+  border: 1px solid var(--page-border) !important;
   border-radius: 12px !important;
   cursor: pointer !important;
   transition: all 0.3s ease !important;
@@ -405,7 +405,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .symbol-detail-chevron-toggle {
   border-color: rgba(168, 85, 247, 0.38) !important;
   border-radius: 14px !important;
-  background: rgba(255,255,255,0.96) !important;
+  background: var(--page-bg) !important;
   box-shadow:
     0 16px 32px rgba(255,255,255,0.34),
     0 0 0 1px rgba(168, 85, 247, 0.1),

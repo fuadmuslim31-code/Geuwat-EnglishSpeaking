@@ -46,6 +46,14 @@
   color-scheme: light;
   --page-bg: #ffffff;
   --page-border: rgba(255, 255, 255, 0.1);
+  --body-text: #0f172a;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page-bg: #050505;
+  --page-border: rgba(255, 255, 255, 0.08);
+  --body-text: #f8fafc;
 }
 
 html {
@@ -55,7 +63,7 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--page-bg);
-  color: #0f172a;
+  color: var(--body-text);
   position: relative;
   overflow-x: hidden;
 }
@@ -77,11 +85,70 @@ main,
 }
 
 /* Force white-based text utilities to black for the new light background theme */
-[class*="text-white"],
-[class*="text-slate-50"],
-[class*="text-gray-50"],
-[class*="text-zinc-50"],
-[class*="text-neutral-50"],
-[class*="text-stone-50"] {
+:root:not([data-theme='dark']) [class*="text-white"],
+:root:not([data-theme='dark']) [class*="text-slate-50"],
+:root:not([data-theme='dark']) [class*="text-gray-50"],
+:root:not([data-theme='dark']) [class*="text-zinc-50"],
+:root:not([data-theme='dark']) [class*="text-neutral-50"],
+:root:not([data-theme='dark']) [class*="text-stone-50"] {
   color: #111827 !important;
+}
+
+.settings-theme-dark {
+  color: #f8fafc;
+}
+
+.settings-theme-dark [class*="bg-white"] {
+  background-color: #000000 !important;
+}
+
+.settings-theme-dark .text-cyan-900,
+.settings-theme-dark .text-cyan-700,
+.settings-theme-dark .text-slate-900,
+.settings-theme-dark .text-cyan-600,
+.settings-theme-dark .text-cyan-500 {
+  color: #f8fafc !important;
+}
+
+.settings-theme-dark .text-slate-500 {
+  color: #d1d5db !important;
+}
+
+/* Override hardcoded white backgrounds in dark mode */
+[data-theme='dark'] .bg-white,
+[data-theme='dark'] [class*="bg-white"] {
+  background-color: var(--page-bg) !important;
+}
+
+[data-theme='dark'] .bg-white\/5,
+[data-theme='dark'] .bg-white\/10,
+[data-theme='dark'] .bg-white\/15,
+[data-theme='dark'] .bg-white\/20,
+[data-theme='dark'] .bg-white\/25,
+[data-theme='dark'] .bg-white\/30,
+[data-theme='dark'] .bg-white\/35,
+[data-theme='dark'] .bg-white\/40,
+[data-theme='dark'] .bg-white\/50,
+[data-theme='dark'] .bg-white\/60,
+[data-theme='dark'] .bg-white\/70,
+[data-theme='dark'] .bg-white\/75,
+[data-theme='dark'] .bg-white\/80,
+[data-theme='dark'] .bg-white\/90,
+[data-theme='dark'] .bg-white\/95 {
+  background-color: var(--page-bg) !important;
+}
+
+/* Specific override for alphabet page cards in dark mode */
+[data-theme='dark'] .alphabet-container .bg-white,
+[data-theme='dark'] .alphabet-container [class*="bg-white"] {
+  background-color: var(--page-bg) !important;
+}
+
+/* Ensure ButtonSavedProgress text is visible in dark mode */
+[data-theme='dark'] .button-saved-progress {
+  color: #f8fafc !important;
+}
+
+[data-theme='dark'] .button-saved-progress__text {
+  color: #f8fafc !important;
 }

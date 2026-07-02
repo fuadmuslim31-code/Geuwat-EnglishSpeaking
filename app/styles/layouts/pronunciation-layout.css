@@ -3,14 +3,20 @@
    ========================================================================== */
 
 .pronunciation-layout {
-  @apply relative w-full min-h-screen overflow-x-hidden overflow-y-visible text-white;
-  background: #ffffff !important;
+  @apply relative w-full min-h-screen overflow-x-hidden overflow-y-visible;
+  background-color: var(--page-bg);
+  color: var(--body-text);
   @apply selection:bg-fuchsia-500 selection:text-white;
 }
 
+/* Override text-white for save progress button */
+.pronunciation-layout .button-saved-progress {
+  color: #000000 !important;
+}
+
 .pronunciation-layout.pronunciation-theme {
-  --pronun-page-bg: #ffffff;
-  background: #ffffff !important;
+  --pronun-page-bg: var(--page-bg);
+  background-color: var(--page-bg);
 }
 
 .pronunciation-layout.pronunciation-theme ::selection {

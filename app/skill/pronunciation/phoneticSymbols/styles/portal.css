@@ -11,15 +11,15 @@
   min-height: 100vh;
   font-family: var(--font-ui);
   min-height: 100dvh;
-  background: #ffffff;
+  background: var(--page-bg);
   overflow-x: hidden;
   overflow-y: visible;
-  color: #ffffff;
+  color: var(--body-text);
   font-family: var(--font-ui);
 }
 
 .pronunciation-layout.futuristic-portal-container {
-  background-color: #ffffff;
+  background-color: var(--page-bg);
 }
 
 /* Reset only within the portal container */
@@ -753,7 +753,7 @@
 
 .futuristic-portal-container .portal-card {
   position: relative;
-  background: #ffffff;
+  background: var(--page-bg);
   border: 2px solid #333;
   border-radius: 8px;
   padding: 1.25rem;
@@ -807,7 +807,7 @@
 }
 
 .futuristic-portal-container .portal-card:hover {
-  background: #ffffff;
+  background: var(--page-bg);
   border-color: #00ffff;
   transform: translateY(-4px);
   box-shadow: 0 8px 16px rgba(0, 255, 255, 0.2);
@@ -823,7 +823,7 @@
 }
 
 .futuristic-portal-container .portal-card.active {
-  background: #ffffff;
+  background: var(--page-bg);
   border-color: #00ffff;
   box-shadow: 0 12px 24px rgba(0, 255, 255, 0.3);
 }
@@ -1047,7 +1047,7 @@
   left: unset;
   transform: unset;
 
-  background: #ffffff;
+  background: var(--page-bg);
   border: 2px solid #333;
   border-radius: 24px;
   padding: 0;
@@ -1178,7 +1178,7 @@
   max-height: calc(80vh - 120px);
   overflow-y: auto;
   position: relative;
-  background: #ffffff;
+  background: var(--page-bg);
   border-radius: 0 0 22px 22px;
 }
 
@@ -1264,7 +1264,7 @@
 
 /* Simple Symbol Buttons */
 .futuristic-portal-container .symbol-btn {
-  background: #ffffff;
+  background: var(--page-bg);
   border: 2px solid #444;
   border-radius: 12px;
   padding: 12px 14px;
@@ -1305,6 +1305,10 @@
   transform: translateY(-3px);
   box-shadow: 0 8px 16px rgba(255, 255, 255, 0.1);
   color: #ffffff;
+}
+
+[data-theme='dark'] .futuristic-portal-container .symbol-btn:hover {
+  background: var(--page-bg);
 }
 
 .futuristic-portal-container .symbol-btn:hover::before {
@@ -1525,7 +1529,7 @@
 .futuristic-portal-container .common-mistakes-btn {
   border-color: rgba(217, 70, 239, 0.38);
   border-radius: 14px;
-  background: rgba(255,255,255,0.96);
+  background: var(--page-bg);
   box-shadow:
     0 16px 32px rgba(255,255,255,0.34),
     0 0 0 1px rgba(217, 70, 239, 0.1),

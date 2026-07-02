@@ -98,18 +98,19 @@ const ProgressModal: React.FC<ProgressModalProps> = ({
       <div className="progress-modal" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="progress-modal__header">
-          <h3 className="progress-modal__title">{title}</h3>
+          <h3 className="progress-modal__title" style={{ color: 'var(--body-text)' }}>{title}</h3>
           <button 
             className="progress-modal__close"
             onClick={onClose}
             aria-label="Close modal"
+            style={{ color: 'var(--body-text)' }}
           >
             <X size={20} />
           </button>
         </div>
 
         {/* Description */}
-        <p className="progress-modal__description">{description}</p>
+        <p className="progress-modal__description" style={{ color: 'var(--body-text)' }}>{description}</p>
 
         {/* Options */}
         <div className="progress-modal__options">
@@ -121,8 +122,8 @@ const ProgressModal: React.FC<ProgressModalProps> = ({
             >
               <span className="progress-modal__option-icon">{option.icon}</span>
               <div className="progress-modal__option-content">
-                <span className="progress-modal__option-label">{option.label}</span>
-                <span className="progress-modal__option-percentage">{option.range}</span>
+                <span className="progress-modal__option-label" style={{ color: 'var(--body-text)' }}>{option.label}</span>
+                <span className="progress-modal__option-percentage" style={{ color: 'var(--body-text)' }}>{option.range}</span>
               </div>
             </button>
           ))}
@@ -133,6 +134,7 @@ const ProgressModal: React.FC<ProgressModalProps> = ({
           <button 
             className="progress-modal__cancel"
             onClick={onClose}
+            style={{ color: 'var(--body-text)' }}
           >
             Cancel
           </button>

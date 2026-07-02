@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Eye, EyeOff, Calendar, Clock, AlertCircle, CheckCircle, X, Smartphone, ArrowRight, Info, MessageCircle, Lock } from 'lucide-react';
 import { useAuth } from '@/contexts/MemberAuthContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { updateUserPassword } from '@/lib/userOperations';
 import { createExtensionRequest, getLatestExtensionRequest, type ExtensionRequestStatus } from '@/lib/extensionRequests';
 import { HapticSettings } from './HapticSettings';
@@ -67,6 +68,8 @@ const SettingsContent: React.FC = () => {
 
   const [phoneticSymbolsProgress, setPhoneticSymbolsProgress] = useState(0);
   const [showHeroHelpModal, setShowHeroHelpModal] = useState(false);
+  const { theme } = useTheme();
+  const isDarkTheme = theme === 'dark';
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -212,7 +215,7 @@ const SettingsContent: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className={`space-y-5 sm:space-y-6 ${isDarkTheme ? 'settings-theme-dark' : ''}`}>
       {/* Header */}
       <div className="mb-6 sm:mb-8">
         <h1 className="text-2xl sm:text-3xl font-display font-bold text-white mb-2">Settings</h1>

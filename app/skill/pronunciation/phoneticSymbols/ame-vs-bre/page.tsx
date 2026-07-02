@@ -172,9 +172,9 @@ const AMeVsBrEPage: React.FC = () => {
             <div className="ame-vs-bre-title-underline" />
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/60 p-6 shadow-[0_25px_80px_rgba(37,99,235,0.16)] backdrop-blur-sm">
-            <h2 className="text-xl font-semibold text-white mb-3">Catatan UK untuk phonetic portal</h2>
-            <p className="text-sm text-white leading-relaxed mb-4">
+          <div className="rounded-3xl border border-white/10 p-6 shadow-[0_25px_80px_rgba(37,99,235,0.16)] backdrop-blur-sm" style={{ backgroundColor: 'var(--page-bg)', color: 'var(--body-text)' }}>
+            <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--body-text)' }}>Catatan UK untuk phonetic portal</h2>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--body-text)' }}>
               Halaman ini mengumpulkan catatan per simbol fonetik yang membandingkan pelafalan British (BrE) dan American (AmE). Gunakan sebagai referensi ketika kamu ingin mengetahui perbedaan uk vs us untuk pola bunyi tertentu.
             </p>
           </div>
@@ -200,8 +200,8 @@ const AMeVsBrEPage: React.FC = () => {
             </div>
             {activeNote ? (
               <>
-                <h3 className="text-2xl font-semibold text-white mb-2">{activeNote.title}</h3>
-                <div className="mb-6 text-white text-sm leading-relaxed">{activeNote.description}</div>
+                <h3 className="text-2xl font-semibold mb-2" style={{ color: 'var(--body-text)' }}>{activeNote.title}</h3>
+                <div className="mb-6 text-sm leading-relaxed" style={{ color: 'var(--body-text)' }}>{activeNote.description}</div>
                 <div className="ame-vs-bre-card-grid">
                             {activeNote.items.map((item, index) => {
                     const isActiveCard = activeWord === item.word;
@@ -265,7 +265,7 @@ const AMeVsBrEPage: React.FC = () => {
                 </div>
               </>
             ) : (
-              <p className="text-sm text-white">Catatan UK belum tersedia untuk simbol ini.</p>
+              <p className="text-sm" style={{ color: 'var(--body-text)' }}>Catatan UK belum tersedia untuk simbol ini.</p>
             )}
           </div>
         </div>
