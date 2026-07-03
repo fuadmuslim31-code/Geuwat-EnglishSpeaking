@@ -1651,12 +1651,12 @@ const ProgressContent: React.FC = () => {
 
       {/* Learning Calendar */}
       <div className="max-w-[280px] sm:max-w-[320px] mx-auto space-y-3">
-        <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/70 p-3">
+        <div className="flex flex-col gap-3 rounded-2xl border border-cyan-300 bg-white/70 p-3">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={goToPreviousMonth}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white text-white hover:border-cyan-500 hover:text-cyan-300 transition"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300 bg-white text-white hover:border-cyan-500 hover:text-cyan-300 transition"
             aria-label="Previous month"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -1668,7 +1668,7 @@ const ProgressContent: React.FC = () => {
           <button
             type="button"
             onClick={goToNextMonth}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white text-white hover:border-cyan-500 hover:text-cyan-300 transition"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300 bg-white text-white hover:border-cyan-500 hover:text-cyan-300 transition"
             aria-label="Next month"
           >
             <ChevronRight className="h-4 w-4" />

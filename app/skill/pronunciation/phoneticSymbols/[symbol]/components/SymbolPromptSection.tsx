@@ -19,10 +19,10 @@ export const SymbolPromptSection: React.FC<SymbolPromptSectionProps> = ({
   return (
     <div className="w-full max-w-4xl mx-auto mt-6">
       <div
-        className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(168,85,247,0.15)] hover:shadow-[0_0_24px_rgba(168,85,247,0.25)]"
-        style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
+        className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-cyan-300 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(103,232,249,0.15)] hover:shadow-[0_0_24px_rgba(103,232,249,0.25)]"
+        style={{ '--panel-glow-rgb': '103, 232, 249' } as React.CSSProperties}
       >
-        <div className="bg-white/5 px-4 py-2 border-b border-white/40 hover:border-purple-500 transition-colors flex items-center justify-between gap-3 group">
+        <div className="bg-white/5 px-4 py-2 border-b border-white/40 hover:border-cyan-300 transition-colors flex items-center justify-between gap-3 group">
           <div className="flex items-center gap-2">
             <HelpCircle className="text-white" size={16} />
             <span className="ml-2 font-display text-[10px] md:text-xs text-white tracking-wider">PROMPT</span>
@@ -32,7 +32,7 @@ export const SymbolPromptSection: React.FC<SymbolPromptSectionProps> = ({
               type="button"
               onClick={() => setIsPromptOpen((prev) => !prev)}
               data-tour="symbol-prompt-section-toggle"
-              className="symbol-detail-chevron-toggle text-cyber-pink hover:bg-cyber-pink/20 transition-colors"
+              className="symbol-detail-chevron-toggle text-cyan-300 hover:bg-cyan-500/20 transition-colors"
               aria-expanded={isPromptOpen}
               title={isPromptOpen ? 'Tutup Prompt' : 'Buka Prompt'}
             >
@@ -45,7 +45,7 @@ export const SymbolPromptSection: React.FC<SymbolPromptSectionProps> = ({
               type="button"
               onClick={handleCopyPrompt}
               data-tour="symbol-prompt-copy-button"
-              className="inline-flex items-center gap-1.5 rounded border border-cyber-pink/40 bg-cyber-pink/10 px-2 py-1 text-[10px] md:text-xs font-mono text-cyber-pink hover:bg-cyber-pink/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded border border-cyan-300/40 bg-cyan-900/10 px-2 py-1 text-[10px] md:text-xs font-mono text-cyan-300 hover:bg-cyan-900/20 transition-colors"
               title="Salin prompt"
             >
               <Copy size={13} />
@@ -57,7 +57,7 @@ export const SymbolPromptSection: React.FC<SymbolPromptSectionProps> = ({
         {isPromptOpen && (
           <div className="p-3 md:p-5">
             <p className="text-[11px] md:text-sm text-white leading-relaxed whitespace-pre-line">
-              &quot;{accentEvaluationPrompt}&quot;
+              "{accentEvaluationPrompt}"
             </p>
           </div>
         )}

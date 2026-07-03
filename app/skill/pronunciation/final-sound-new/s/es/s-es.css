@@ -248,6 +248,23 @@
   line-height: inherit;
 }
 
+.s-es-page .fs-topic-table-example-ipa {
+  color: #06b6d4 !important;
+  font-family: var(--font-ipa);
+  font-size: 0.82rem;
+}
+
+.s-es-page .fs-topic-table-example-ipa .s-es-hl-target,
+.s-es-page .fs-topic-table-example-ipa .s-es-hl-base-final {
+  color: #fb923c !important;
+  text-shadow: 0 0 8px rgba(251, 146, 60, 0.95), 0 0 16px rgba(251, 146, 60, 0.6);
+}
+
+.s-es-page .fs-topic-table-example-ipa .s-es-hl-base-final {
+  color: #e040fb !important;
+  text-shadow: 0 0 8px rgba(224, 64, 251, 0.95), 0 0 16px rgba(224, 64, 251, 0.6);
+}
+
 .s-es-page .s-es-target-highlight-off .s-es-hl-target,
 .s-es-page .s-es-base-highlight-off .s-es-hl-base-final {
   color: inherit;
@@ -504,7 +521,7 @@
 
 .s-es-process-ipa-card .s-es-process-card-value {
   font-family: var(--font-ipa);
-  color: var(--color-ipa);
+  color: #06b6d4 !important;
 }
 
 .s-es-process-card-value {

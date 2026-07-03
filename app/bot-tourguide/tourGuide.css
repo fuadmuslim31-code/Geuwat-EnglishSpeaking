@@ -1,6 +1,6 @@
 :root {
   /* Accent follows current page via SkillThemeSync (`--geuwat-nav-accent-rgb`). */
-  --tg-accent-rgb: var(--geuwat-nav-accent-rgb, 170, 96, 255);
+  --tg-accent-rgb: var(--geuwat-nav-accent-rgb, 103, 232, 249);
   /* Light theme variables */
   --tg-bg: rgba(255, 255, 255, 0.98);
   --tg-bg-soft: rgba(255, 255, 255, 0.95);
@@ -11,8 +11,8 @@
   --tg-text-main: #0b1220;
   --tg-text-muted: rgba(11,18,32,0.64);
   --tg-text-subtle: rgba(34,46,60,0.54);
-  --tg-glow-soft: 0 6px 20px rgba(var(--tg-accent-rgb), 0.08);
-  --tg-glow-strong: 0 8px 30px rgba(var(--tg-accent-rgb), 0.12);
+  --tg-glow-soft: 0 6px 20px rgba(var(--tg-accent-rgb), 0.15);
+  --tg-glow-strong: 0 8px 30px rgba(var(--tg-accent-rgb), 0.25);
   --tg-radius-sm: 8px;
   --tg-radius-md: 10px;
   --tg-radius-lg: 14px;
@@ -40,11 +40,11 @@
   position: absolute;
   inset: -7px;
   border-radius: 999px;
-  border: 2px dotted rgba(var(--tg-accent-rgb), 0.72);
+  border: 2px dotted rgba(var(--tg-accent-rgb), 0.85);
   box-shadow:
-    0 0 12px rgba(var(--tg-accent-rgb), 0.24),
-    inset 0 0 10px rgba(var(--tg-accent-rgb), 0.14);
-  opacity: 0.82;
+    0 0 15px rgba(var(--tg-accent-rgb), 0.35),
+    inset 0 0 12px rgba(var(--tg-accent-rgb), 0.2);
+  opacity: 0.9;
   pointer-events: none;
   animation: tg-avatar-dotted-shine 1.9s ease-in-out infinite;
 }
@@ -179,9 +179,9 @@
 .tg-panel-avatar-button.is-active {
   border-radius: 999px;
   box-shadow:
-    0 0 0 1px rgba(var(--tg-accent-rgb), 0.56),
-    0 0 12px rgba(var(--tg-accent-rgb), 0.34),
-    0 0 22px rgba(var(--tg-accent-rgb), 0.2);
+    0 0 0 1px rgba(var(--tg-accent-rgb), 0.7),
+    0 0 15px rgba(var(--tg-accent-rgb), 0.5),
+    0 0 28px rgba(var(--tg-accent-rgb), 0.3);
   animation: tg-avatar-active-pulse 1.8s ease-in-out infinite;
 }
 

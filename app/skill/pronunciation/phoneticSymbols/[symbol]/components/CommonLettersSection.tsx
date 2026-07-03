@@ -44,28 +44,28 @@ const CATEGORY_THEME: Record<
   }
 > = {
   vowel: {
-    sectionWrap: 'border-purple-500/40 bg-white/80',
-    sectionTitle: 'text-purple-300',
-    itemWrap: 'border-purple-500/30 bg-white/80',
-    ipa: 'text-purple-300',
+    sectionWrap: 'border-cyan-300/40 bg-white/80',
+    sectionTitle: 'text-cyan-300',
+    itemWrap: 'border-cyan-300/30 bg-white/80',
+    ipa: 'text-cyan-300',
     letter: 'text-white',
     description: 'text-white',
     example: 'text-white/80',
   },
   diphthong: {
-    sectionWrap: 'border-purple-500/40 bg-white/80',
-    sectionTitle: 'text-purple-300',
-    itemWrap: 'border-purple-500/30 bg-white/80',
-    ipa: 'text-purple-300',
+    sectionWrap: 'border-cyan-300/40 bg-white/80',
+    sectionTitle: 'text-cyan-300',
+    itemWrap: 'border-cyan-300/30 bg-white/80',
+    ipa: 'text-cyan-300',
     letter: 'text-white',
     description: 'text-white',
     example: 'text-white/80',
   },
   consonant: {
-    sectionWrap: 'border-purple-500/40 bg-white/80',
-    sectionTitle: 'text-purple-300',
-    itemWrap: 'border-purple-500/30 bg-white/80',
-    ipa: 'text-purple-300',
+    sectionWrap: 'border-cyan-300/40 bg-white/80',
+    sectionTitle: 'text-cyan-300',
+    itemWrap: 'border-cyan-300/30 bg-white/80',
+    ipa: 'text-cyan-300',
     letter: 'text-white',
     description: 'text-white',
     example: 'text-white/80',
@@ -163,14 +163,14 @@ export const CommonLettersSection: React.FC<CommonLettersSectionProps> = ({
   return (
     <div id="commonLetters" className="w-full max-w-4xl mx-auto mt-6">
       <div
-        className="symbol-detail-collapsible-panel bg-white/90 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]"
-        style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
+        className="symbol-detail-collapsible-panel bg-white/90 border border-white/60 hover:border-cyan-300 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(103,232,249,0.15)] hover:shadow-[0_0_30px_rgba(103,232,249,0.35)]"
+        style={{ '--panel-glow-rgb': '103, 232, 249' } as React.CSSProperties}
       >
         <button
           type="button"
           onClick={onToggle}
           data-tour="symbol-common-letters-section-toggle"
-          className="w-full bg-white/5 px-4 py-2 border-b border-white/40 hover:border-purple-500 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition-colors"
+          className="w-full bg-white/5 px-4 py-2 border-b border-white/40 hover:border-cyan-300 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition-colors"
           aria-expanded={isOpen}
         >
           <div className="flex items-center gap-2">
@@ -188,7 +188,7 @@ export const CommonLettersSection: React.FC<CommonLettersSectionProps> = ({
         {isOpen && (
           <div className="p-3 md:p-5">
             {isLoading && (
-              <div className="text-sm text-cyber-cyan">Memuat data common letters...</div>
+              <div className="text-sm text-cyan-300">Memuat data common letters...</div>
             )}
 
             {error && (
@@ -246,8 +246,8 @@ export const CommonLettersSection: React.FC<CommonLettersSectionProps> = ({
                                       const parts = ex.split('->');
                                       if (parts.length === 2) {
                                         return (
-                                          <div key={exIdx} className="common-letter-example-card flex items-center gap-3 p-2.5 rounded-md bg-white/5 border border-white/10 hover:border-purple-500/30 transition-colors">
-                                            <span className="text-xs md:text-sm font-bold font-mono text-purple-300 min-w-[32px] whitespace-nowrap">
+                                          <div key={exIdx} className="common-letter-example-card flex items-center gap-3 p-2.5 rounded-md bg-white/5 border border-white/10 hover:border-cyan-300/30 transition-colors">
+                                            <span className="text-xs md:text-sm font-bold font-mono text-cyan-300 min-w-[32px] whitespace-nowrap">
                                               {parts[0].trim()}
                                             </span>
                                             <span className="text-white/20 text-xs">→</span>

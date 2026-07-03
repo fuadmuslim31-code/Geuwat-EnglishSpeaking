@@ -72,31 +72,31 @@ const getColorConfig = (color: 'cyan' | 'pink' | 'purple' | 'green') => {
       glow: 'shadow-neon-cyan', 
       bg: 'bg-neon-cyan',
       softBg: 'bg-cyan-900/20',
-      hex: '#00f3ff'
+      hex: '#67e8f9'
     };
     case 'pink': return { 
-      text: 'text-neon-pink', 
-      border: 'border-neon-pink', 
-      glow: 'shadow-neon-pink', 
-      bg: 'bg-neon-pink',
-      softBg: 'bg-pink-900/20',
-      hex: '#ff00ff'
+      text: 'text-neon-cyan', 
+      border: 'border-neon-cyan', 
+      glow: 'shadow-neon-cyan', 
+      bg: 'bg-neon-cyan',
+      softBg: 'bg-cyan-900/20',
+      hex: '#67e8f9'
     };
     case 'purple': return { 
-      text: 'text-neon-purple', 
-      border: 'border-neon-purple', 
-      glow: 'shadow-neon-purple', 
-      bg: 'bg-neon-purple',
-      softBg: 'bg-purple-900/20',
-      hex: '#ffffff'
+      text: 'text-neon-cyan', 
+      border: 'border-neon-cyan', 
+      glow: 'shadow-neon-cyan', 
+      bg: 'bg-neon-cyan',
+      softBg: 'bg-cyan-900/20',
+      hex: '#67e8f9'
     };
     case 'green': return { 
-      text: 'text-neon-green', 
-      border: 'border-neon-green', 
-      glow: 'shadow-neon-green', 
-      bg: 'bg-neon-green',
-      softBg: 'bg-green-900/20',
-      hex: '#39ff14'
+      text: 'text-neon-cyan', 
+      border: 'border-neon-cyan', 
+      glow: 'shadow-neon-cyan', 
+      bg: 'bg-neon-cyan',
+      softBg: 'bg-cyan-900/20',
+      hex: '#67e8f9'
     };
   }
 };

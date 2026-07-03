@@ -15,14 +15,14 @@ export const SymbolTipsPanel: React.FC<SymbolTipsPanelProps> = ({
   return (
     <div className="w-full max-w-4xl mx-auto mt-6">
       <div
-        className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(168,85,247,0.15)] hover:shadow-[0_0_24px_rgba(168,85,247,0.25)]"
-        style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
+        className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-cyan-300 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(103,232,249,0.15)] hover:shadow-[0_0_24px_rgba(103,232,249,0.25)]"
+        style={{ '--panel-glow-rgb': '103, 232, 249' } as React.CSSProperties}
       >
         <button
           type="button"
           onClick={() => setIsTipsOpen((prev) => !prev)}
           data-tour="symbol-pronunciation-tips-section-toggle"
-          className="w-full bg-white/5 px-4 py-2 border-b border-white/40 hover:border-purple-500 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition-colors"
+          className="w-full bg-white/5 px-4 py-2 border-b border-white/40 hover:border-cyan-300 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition-colors"
           aria-expanded={isTipsOpen}
         >
           <div className="flex items-center gap-2">

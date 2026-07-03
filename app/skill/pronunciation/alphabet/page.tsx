@@ -103,7 +103,7 @@ const AlphabetPage: React.FC = () => {
 
   // Listen to global gesture toggle events
   useEffect(() => {
-    const handleGestureToggle = (event: any) => {
+    const handleGestureToggle = (_event: unknown) => {
       // Sync with global gesture state
       // Additional gesture handling specific to alphabet page can be added here
     };
@@ -886,7 +886,7 @@ const AlphabetPage: React.FC = () => {
                           <div className="flex flex-col gap-2">
                             <span className="font-mono text-xs text-white/40 uppercase tracking-widest">IPA kata</span>
                             <div className="border border-white/15 rounded px-3 py-2" style={{ backgroundColor: 'var(--page-bg)' }}>
-                              <span className="font-sans text-base text-cyan-200">
+                              <span className="alphabet-ipa">
                                 {countryEntry.ipa}
                               </span>
                             </div>
@@ -895,7 +895,7 @@ const AlphabetPage: React.FC = () => {
                           <div className="flex flex-col gap-2">
                             <span className="font-mono text-xs text-white/40 uppercase tracking-widest">IPA spelling</span>
                             <div className="rounded shadow-inner border border-white/10 px-3 py-2" style={{ backgroundColor: 'var(--page-bg)' }}>
-                              <span className="font-sans text-base text-cyan-200">
+                              <span className="alphabet-ipa">
                                 {getSpellingIpa(countryEntry.name)}
                               </span>
                             </div>

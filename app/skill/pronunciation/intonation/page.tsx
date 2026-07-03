@@ -1230,7 +1230,7 @@ export default function IntonationPage() {
       <ControlCenter
         topControls={
           <div className="flex flex-col gap-3">
-            <div className="border-b border-pink-500/20 pb-3 mb-1">
+            <div className="border-b border-cyan-300/20 pb-3 mb-1">
               <IpaVisibilityToggle
                 checked={showIpa}
                 onChange={setShowIpa}

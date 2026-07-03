@@ -343,11 +343,11 @@ const SymbolDetailPage: React.FC = () => {
                 <div className="absolute left-0 right-0 h-px bg-cyber-cyan/20"></div>
 
                 <div className="z-10 text-center">
-                    <p className="font-mono text-purple-400/60 text-[10px] md:text-xs tracking-widest mb-1 md:mb-2">TARGET_PHONEME</p>
+                    <p className="font-mono text-cyan-300/60 text-[10px] md:text-xs tracking-widest mb-1 md:mb-2">TARGET_PHONEME</p>
                     <h2 className="text-6xl md:text-8xl font-ipa font-bold drop-shadow-[0_0_10px_rgba(0,243,255,0.8)]" data-ipa>
                         /{decodedSymbol}/
                     </h2>
-                    <div className="mt-2 px-2 py-0.5 md:px-3 md:py-1 bg-purple-900/10 border border-purple-500/30 rounded text-purple-400 font-mono text-[10px] md:text-xs">
+                    <div className="mt-2 px-2 py-0.5 md:px-3 md:py-1 bg-cyan-900/10 border border-cyan-300/30 rounded text-cyan-300 font-mono text-[10px] md:text-xs">
                         {symbolData.category}
                     </div>
                 </div>
@@ -437,14 +437,14 @@ const SymbolDetailPage: React.FC = () => {
         {/* Practice Section */}
         <div className="w-full max-w-4xl mx-auto mt-6">
           <div 
-            className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(168,85,247,0.15)] hover:shadow-[0_0_24px_rgba(168,85,247,0.25)]"
-            style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
+            className="symbol-detail-collapsible-panel bg-white/85 border border-white/60 hover:border-cyan-300 transition-colors rounded-lg overflow-hidden shadow-[0_0_24px_rgba(103,232,249,0.15)] hover:shadow-[0_0_24px_rgba(103,232,249,0.25)]"
+            style={{ '--panel-glow-rgb': '103, 232, 249' } as React.CSSProperties}
           >
             <button
               type="button"
               onClick={() => setIsPracticeOpen(prev => !prev)}
               data-tour="symbol-practice-section-toggle"
-              className="w-full bg-white/5 px-4 py-2 border-b border-white/40 hover:border-purple-500 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition-colors"
+              className="w-full bg-white/5 px-4 py-2 border-b border-white/40 hover:border-cyan-300 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition-colors"
               aria-expanded={isPracticeOpen}
             >
               <div className="flex items-center gap-2">
@@ -492,7 +492,7 @@ const SymbolDetailPage: React.FC = () => {
         {/* Symbol Navigation Grid (Separate Section, below video) */}
         {symbolNavGroups.length > 0 && (
           <div className="w-full max-w-4xl mx-auto mt-6">
-            <div className="relative border border-white/60 hover:border-purple-500 transition-colors rounded-lg bg-white/40 p-3 md:p-4">
+            <div className="relative border border-white/60 hover:border-cyan-300 transition-colors rounded-lg bg-white/40 p-3 md:p-4">
               <div className="mb-2.5 flex flex-col items-center justify-center gap-1 text-center pt-4">
                 <h4 className="font-mono text-[10px] md:text-xs tracking-wider text-white uppercase">
                   {getBaseGroup(symbolData.category)?.toUpperCase()} Symbols
@@ -519,8 +519,8 @@ const SymbolDetailPage: React.FC = () => {
                             }
                             className={`h-10 md:h-11 min-w-[42px] px-3 rounded-lg border transition-colors text-center flex items-center justify-center font-semibold tracking-wide shadow-[0_0_10px_rgba(168,85,247,0.12)] ${
                               active
-                                ? 'border-purple-300 bg-purple-800/35 text-white cursor-default'
-                                : 'border-purple-500/35 bg-white/45 text-purple-200 hover:bg-purple-900/30 hover:border-purple-400'
+                                ? 'border-cyan-300 bg-cyan-800/35 text-white cursor-default'
+                                : 'border-cyan-300/35 bg-white/45 text-cyan-200 hover:bg-cyan-900/30 hover:border-cyan-200'
                             }`}
                             data-ipa
                           >

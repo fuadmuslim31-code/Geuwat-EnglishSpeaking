@@ -22,39 +22,46 @@ type TopicDetailTheme = {
 };
 
 // NOTE: Keep these as explicit strings so Tailwind can pick them up.
-// "phonetic" intentionally falls back to fuchsia (ignore per request).
 const TOPIC_DETAIL_THEMES: Record<string, TopicDetailTheme> = {
+  phonetic: {
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
+    hintBg: 'bg-cyan-950/40',
+    hintBorder: 'border-cyan-300/30',
+    hintIcon: 'text-cyan-300',
+    hintKicker: 'text-cyan-300',
+  },
   alphabet: {
-    detailBorderLeft: 'border-l-blue-700',
-    detailBorder: 'border-blue-700/30',
-    hintBg: 'bg-blue-950/40',
-    hintBorder: 'border-blue-700/30',
-    hintIcon: 'text-blue-500',
-    hintKicker: 'text-blue-400',
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
+    hintBg: 'bg-cyan-950/40',
+    hintBorder: 'border-cyan-300/30',
+    hintIcon: 'text-cyan-300',
+    hintKicker: 'text-cyan-300',
   },
   stressing: {
-    detailBorderLeft: 'border-l-orange-500',
-    detailBorder: 'border-orange-500/30',
-    hintBg: 'bg-orange-900/30',
-    hintBorder: 'border-orange-500/30',
-    hintIcon: 'text-orange-400',
-    hintKicker: 'text-orange-300',
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
+    hintBg: 'bg-cyan-900/30',
+    hintBorder: 'border-cyan-300/30',
+    hintIcon: 'text-cyan-300',
+    hintKicker: 'text-cyan-300',
   },
   intonation: {
-    detailBorderLeft: 'border-l-pink-500',
-    detailBorder: 'border-pink-500/30',
-    hintBg: 'bg-pink-900/30',
-    hintBorder: 'border-pink-500/30',
-    hintIcon: 'text-pink-400',
-    hintKicker: 'text-pink-300',
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
+    hintBg: 'bg-cyan-900/30',
+    hintBorder: 'border-cyan-300/30',
+    hintIcon: 'text-cyan-300',
+    hintKicker: 'text-cyan-300',
   },
   'final-sound': {
-    detailBorderLeft: 'border-l-lime-400',
-    detailBorder: 'border-lime-400/30',
-    hintBg: 'bg-lime-950/40',
-    hintBorder: 'border-lime-400/30',
-    hintIcon: 'text-lime-400',
-    hintKicker: 'text-lime-300',
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
+    hintBg: 'bg-cyan-950/40',
+    hintBorder: 'border-cyan-300/30',
+    hintIcon: 'text-cyan-300',
+    hintKicker: 'text-cyan-300',
   },
   'american-t': {
     detailBorderLeft: 'border-l-[#ffffff]',
@@ -65,20 +72,20 @@ const TOPIC_DETAIL_THEMES: Record<string, TopicDetailTheme> = {
     hintKicker: 'text-[#9bd2ff]',
   },
   'linking-word': {
-    detailBorderLeft: 'border-l-cyan-500',
-    detailBorder: 'border-cyan-500/30',
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
     hintBg: 'bg-cyan-950/40',
-    hintBorder: 'border-cyan-500/30',
-    hintIcon: 'text-cyan-400',
+    hintBorder: 'border-cyan-300/30',
+    hintIcon: 'text-cyan-300',
     hintKicker: 'text-cyan-300',
   },
   contraction: {
-    detailBorderLeft: 'border-l-cyan-400',
-    detailBorder: 'border-cyan-400/30',
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
     hintBg: 'bg-cyan-950/35',
-    hintBorder: 'border-cyan-400/30',
+    hintBorder: 'border-cyan-300/30',
     hintIcon: 'text-cyan-300',
-    hintKicker: 'text-cyan-200',
+    hintKicker: 'text-cyan-300',
   },
   text: {
     detailBorderLeft: 'border-l-slate-500',
@@ -97,44 +104,42 @@ const TOPIC_DETAIL_THEMES: Record<string, TopicDetailTheme> = {
     hintKicker: 'text-white',
   },
   'tongue-twister': {
-    detailBorderLeft: 'border-l-fuchsia-500',
-    detailBorder: 'border-fuchsia-500/30',
-    hintBg: 'bg-fuchsia-950/40',
-    hintBorder: 'border-fuchsia-500/30',
-    hintIcon: 'text-fuchsia-400',
-    hintKicker: 'text-fuchsia-300',
+    detailBorderLeft: 'border-l-cyan-300',
+    detailBorder: 'border-cyan-300/30',
+    hintBg: 'bg-cyan-950/40',
+    hintBorder: 'border-cyan-300/30',
+    hintIcon: 'text-cyan-300',
+    hintKicker: 'text-cyan-300',
   },
 };
 
 const DEFAULT_DETAIL_THEME: TopicDetailTheme = {
-  detailBorderLeft: 'border-l-purple-500',
-  detailBorder: 'border-purple-500/30',
-  hintBg: 'bg-purple-950/40',
-  hintBorder: 'border-purple-500/30',
-  hintIcon: 'text-purple-400',
-  hintKicker: 'text-purple-300',
+  detailBorderLeft: 'border-l-cyan-300',
+  detailBorder: 'border-cyan-300/30',
+  hintBg: 'bg-cyan-950/40',
+  hintBorder: 'border-cyan-300/30',
+  hintIcon: 'text-cyan-300',
+  hintKicker: 'text-cyan-300',
 };
 
 const Page: React.FC = () => {
   const { triggerHaptic } = useHaptic();
   const { triggerTap } = useAudio();
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  
-  // Load initial index from localStorage
-  useEffect(() => {
+  const [selectedIndex, setSelectedIndex] = useState(() => {
     try {
       const saved = localStorage.getItem('pronunciationMenuLastIndex');
       if (saved !== null) {
         const index = parseInt(saved, 10);
         if (!isNaN(index) && index >= 0 && index < TOPICS.length && !LOCKED_TOPIC_IDS.includes(TOPICS[index].id)) {
-          setSelectedIndex(index);
+          return index;
         }
       }
     } catch (e) {
       // ignore
     }
-  }, []);
+    return 0;
+  });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Save index to localStorage
   useEffect(() => {
@@ -208,7 +213,7 @@ const Page: React.FC = () => {
       
       return newIndex;
     });
-  }, [lockedTopics]);
+  }, [lockedTopics, triggerTap]);
 
   // Calculate circular offset for carousel positioning (like game-links)
   const getCircularOffset = useCallback((index: number, selectedIndex: number, total: number) => {
@@ -256,7 +261,7 @@ const Page: React.FC = () => {
       // Optional: Show feedback for locked topics
       console.log(`Topic "${selectedTopic.title}" is locked`);
     }
-  }, [isTopicLocked, selectedTopic.id, selectedTopic.title, navigateToTopic]);
+  }, [isTopicLocked, selectedTopic.id, selectedTopic.title, navigateToTopic, triggerHaptic]);
 
   // Keyboard Navigation
   useEffect(() => {

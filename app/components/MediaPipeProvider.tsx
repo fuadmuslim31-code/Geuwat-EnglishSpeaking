@@ -272,10 +272,10 @@ export default function MediaPipeProvider() {
           showControlPanel ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        {/* Panel Content */}
-        <div className={`border border-l-0 border-white/10 rounded-r-lg p-2 sm:p-3 flex flex-col items-center gap-3 sm:gap-4 max-h-[80vh] overflow-y-auto transition-colors duration-300 ${
-          previewCamera && enabled ? 'bg-white/30 backdrop-blur-md' : 'bg-white/95 backdrop-blur-sm'
-        }`}>
+         {/* Panel Content */}
+         <div className={`border border-l-0 border-cyan-300 rounded-r-lg p-2 sm:p-3 flex flex-col items-center gap-3 sm:gap-4 max-h-[80vh] overflow-y-auto transition-colors duration-300 ${
+           previewCamera && enabled ? 'bg-white/30 backdrop-blur-md' : 'bg-white/95 backdrop-blur-sm'
+         }`}>
           
           {enabled ? (
             <button
@@ -329,7 +329,7 @@ export default function MediaPipeProvider() {
         {/* Toggle Tab */}
         <button
           onClick={() => setShowControlPanel(!showControlPanel)}
-          className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-full border border-l-0 border-white/10 p-2 sm:p-3 rounded-r-lg transition-colors shadow-[4px_0_10px_rgba(255,255,255,0.3)] ${
+          className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-full border border-l-0 border-cyan-300 p-2 sm:p-3 rounded-r-lg transition-colors shadow-[4px_0_10px_rgba(255,255,255,0.3)] ${
             previewCamera && enabled ? 'bg-white/30 backdrop-blur-md' : 'bg-white'
           }`}
           style={{ color: '#22d3ee' }}

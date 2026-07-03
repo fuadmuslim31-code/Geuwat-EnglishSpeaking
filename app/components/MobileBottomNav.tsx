@@ -187,7 +187,7 @@ export default function MobileBottomNav() {
       <button
         type="button"
         onClick={toggleNavVisibility}
-        className={`fixed left-1/2 z-[90] -translate-x-1/2 bg-white/50 backdrop-blur-md border border-b-0 border-white/10 p-2 sm:p-3 rounded-t-lg text-cyan-400 hover:text-cyan-300 transition-all duration-300 shadow-[0_-4px_10px_rgba(255,255,255,0.3)] group ${
+        className={`fixed left-1/2 z-[90] -translate-x-1/2 bg-white border border-b-0 border-cyan-300/40 p-2 sm:p-3 rounded-t-lg text-cyan-300 hover:text-cyan-200 transition-all duration-300 shadow-[0_-4px_10px_rgba(255,255,255,0.3)] group ${
           isNavVisible
             ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+110px)]'
             : 'bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]'

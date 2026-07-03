@@ -2,10 +2,10 @@
 
 /* Custom CSS Variables for Neon Colors */
 :root {
-  --neon-cyan: #00f3ff;
-  --neon-pink: #ff00ff;
+  --neon-cyan: #67e8f9;
+  --neon-pink: #67e8f9;
   --neon-purple: #ffffff;
-  --neon-green: #39ff14;
+  --neon-green: #67e8f9;
 }
 
 /* Neon Color Classes */
@@ -134,8 +134,8 @@
 }
 
 .skill-status-active-glow {
-  color: #b6ffc6;
-  text-shadow: 0 0 8px rgba(182, 255, 198, 0.55);
+  color: #67e8f9;
+  text-shadow: 0 0 8px rgba(103, 232, 249, 0.55);
 }
 
 .skill-execute-text-glow {

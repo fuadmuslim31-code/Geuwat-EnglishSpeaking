@@ -265,7 +265,7 @@ body.is-camera-full-page .at-topic-page {
 
 .at-ipa {
   margin-top: 0.38rem;
-  color: var(--color-ipa);
+  color: #06b6d4 !important;
   font-family: var(--font-ipa);
   font-size: 0.86rem;
 }
@@ -745,7 +745,7 @@ body.is-camera-full-page .at-topic-page {
 }
 
 [data-theme='light'] .at-prompt-copy-btn svg {
-  color: #d946ef !important;
+  color: #67e8f9 !important;
 }
 
 [data-theme='light'] .at-prompt-quote-card {

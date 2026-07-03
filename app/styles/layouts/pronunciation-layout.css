@@ -40,9 +40,3 @@
   background: var(--pronun-selection-bg, rgba(217, 70, 239, 0.35));
   color: var(--pronun-selection-fg, #ffffff);
 }
-
-@supports (height: 100dvh) {
-  .pronunciation-layout {
-    min-height: 100dvh;
-  }
-}

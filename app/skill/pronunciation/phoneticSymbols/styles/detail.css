@@ -64,8 +64,8 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   width: 100%;
   height: 100%;
   background-image: 
-    linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(103, 232, 249, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.1) 1px, transparent 1px);
   background-size: 50px 50px;
   z-index: 1;
   pointer-events: none;
@@ -78,11 +78,6 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   font-family: inherit !important;
   font-size: inherit !important;
   line-height: inherit !important;
-  color: #fb923c !important;
-  font-weight: 900 !important;
-  text-shadow:
-    0 0 8px rgba(251, 146, 60, 0.88),
-    0 0 16px rgba(251, 146, 60, 0.46) !important;
 }
 
 /* Word Examples Section - SCOPED */
@@ -185,17 +180,17 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 }
 
 .symbol-detail-container .word-card:hover {
-  background: rgba(147, 51, 234, 0.2);
+  background: rgba(103, 232, 249, 0.2);
   border-color: #ffffff;
   transform: scale(1.05);
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 20px rgba(103, 232, 249, 0.3);
 }
 
 .symbol-detail-container .word-card.active {
-  background: rgba(147, 51, 234, 0.4);
+  background: rgba(103, 232, 249, 0.4);
   border-color: #ffffff;
   transform: scale(1.1);
-  box-shadow: 0 0 30px rgba(147, 51, 234, 0.5);
+  box-shadow: 0 0 30px rgba(103, 232, 249, 0.5);
 }
 
 .symbol-detail-container .word-grid button.word-card.is-speaking {
@@ -203,15 +198,15 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   border-width: 1.5px !important;
   background: linear-gradient(
     145deg,
-    rgba(147, 51, 234, 0.62) 0%,
-    rgba(217, 70, 239, 0.46) 48%,
-    rgba(147, 51, 234, 0.72) 100%
+    rgba(103, 232, 249, 0.62) 0%,
+    rgba(103, 232, 249, 0.46) 48%,
+    rgba(103, 232, 249, 0.72) 100%
   ) !important;
   box-shadow:
-    0 0 0 1px rgba(233, 213, 255, 0.45),
-    0 0 24px rgba(147, 51, 234, 0.58),
-    0 0 44px rgba(217, 70, 239, 0.36),
-    inset 0 0 18px rgba(233, 213, 255, 0.22) !important;
+    0 0 0 1px rgba(103, 232, 249, 0.45),
+    0 0 24px rgba(103, 232, 249, 0.58),
+    0 0 44px rgba(103, 232, 249, 0.36),
+    inset 0 0 18px rgba(103, 232, 249, 0.22) !important;
   animation: symbolWordCardSpeakingPulse 0.9s ease-in-out infinite !important;
 }
 
@@ -221,25 +216,25 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 }
 
 .symbol-detail-container .word-grid button.word-card.is-speaking .word-ipa {
-  color: #06b6d4 !important;
-  text-shadow: 0 0 6px rgba(6, 182, 212, 0.45) !important;
+  color: #67e8f9 !important;
+  text-shadow: 0 0 6px rgba(103, 232, 249, 0.45) !important;
 }
 
 @keyframes symbolWordCardSpeakingPulse {
   0%,
   100% {
     box-shadow:
-      0 0 0 1px rgba(233, 213, 255, 0.34),
-      0 0 20px rgba(190, 41, 236, 0.5),
-      0 0 34px rgba(168, 85, 247, 0.27),
-      inset 0 0 12px rgba(233, 213, 255, 0.16);
+      0 0 0 1px rgba(103, 232, 249, 0.34),
+      0 0 20px rgba(103, 232, 249, 0.5),
+      0 0 34px rgba(103, 232, 249, 0.27),
+      inset 0 0 12px rgba(103, 232, 249, 0.16);
   }
   50% {
     box-shadow:
-      0 0 0 1px rgba(233, 213, 255, 0.52),
-      0 0 28px rgba(190, 41, 236, 0.7),
-      0 0 56px rgba(168, 85, 247, 0.48),
-      inset 0 0 20px rgba(233, 213, 255, 0.28);
+      0 0 0 1px rgba(103, 232, 249, 0.52),
+      0 0 28px rgba(103, 232, 249, 0.7),
+      0 0 56px rgba(103, 232, 249, 0.48),
+      inset 0 0 20px rgba(103, 232, 249, 0.28);
   }
 }
 
@@ -257,12 +252,12 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .word-ipa {
   /* Use global IPA size variable so word examples follow --font-size-ipa (eg. 0.75rem) */
   font-size: var(--font-size-ipa) !important;
-  color: #06b6d4 !important;
+  color: #67e8f9 !important;
   font-family: var(--font-ipa);
 }
 
 .symbol-detail-container .word-card.active .word-ipa {
-  color: #06b6d4 !important;
+  color: #67e8f9 !important;
 }
 
 /* Corner markers for word cards */
@@ -370,7 +365,7 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   opacity: 0.94;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 18px rgba(34, 211, 238, 0.18);
+    0 0 18px rgba(103, 232, 249, 0.18);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -384,12 +379,12 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
   transform: translateY(-1px);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 0 22px rgba(34, 211, 238, 0.32),
+    0 0 22px rgba(103, 232, 249, 0.32),
     0 10px 18px rgba(255,255,255,0.3);
 }
 
 .symbol-detail-container .symbol-detail-chevron-toggle:focus-visible {
-  outline: 2px solid rgba(34, 211, 238, 0.9);
+  outline: 2px solid rgba(103, 232, 249, 0.9);
   outline-offset: 2px;
 }
 
@@ -403,13 +398,13 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 
 .symbol-detail-container .word-card,
 .symbol-detail-container .symbol-detail-chevron-toggle {
-  border-color: rgba(168, 85, 247, 0.38) !important;
+  border-color: rgba(103, 232, 249, 0.38) !important;
   border-radius: 14px !important;
   background: var(--page-bg) !important;
   box-shadow:
     0 16px 32px rgba(255,255,255,0.34),
-    0 0 0 1px rgba(168, 85, 247, 0.1),
-    0 0 34px rgba(190, 41, 236, 0.14),
+    0 0 0 1px rgba(103, 232, 249, 0.1),
+    0 0 34px rgba(103, 232, 249, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: blur(12px);
 }
@@ -417,11 +412,11 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 .symbol-detail-container .word-card:hover,
 .symbol-detail-container .word-card.active,
 .symbol-detail-container .symbol-detail-chevron-toggle:hover {
-  border-color: rgba(168, 85, 247, 0.68) !important;
+  border-color: rgba(103, 232, 249, 0.68) !important;
   box-shadow:
     0 18px 34px rgba(255,255,255,0.38),
-    0 0 0 1px rgba(168, 85, 247, 0.18),
-    0 0 40px rgba(168, 85, 247, 0.24),
+    0 0 0 1px rgba(103, 232, 249, 0.18),
+    0 0 40px rgba(103, 232, 249, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -506,14 +501,14 @@ body.is-camera-full-page .symbol-detail-container [class*="bg-"] {
 }
 
 [data-theme='light'] .symbol-detail-container .word-card:hover {
-  background: rgba(147, 51, 234, 0.08) !important;
+  background: rgba(103, 232, 249, 0.08) !important;
   border-color: rgba(148,163,184,0.35) !important;
   box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
 }
 
 [data-theme='light'] .symbol-detail-container .word-card.active {
-  background: rgba(147, 51, 234, 0.12) !important;
-  border-color: rgba(168, 85, 247, 0.5) !important;
+  background: rgba(103, 232, 249, 0.12) !important;
+  border-color: rgba(103, 232, 249, 0.5) !important;
 }
 
 [data-theme='light'] .symbol-detail-container .word-card::before,

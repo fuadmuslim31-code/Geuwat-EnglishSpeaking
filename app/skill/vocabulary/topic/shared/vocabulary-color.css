@@ -1,34 +1,36 @@
 .vocab-page-color-topic {
   background:
-    radial-gradient(circle at 12% 8%, rgba(57, 255, 20, 0.2), transparent 36%),
-    radial-gradient(circle at 84% 7%, rgba(0, 204, 102, 0.18), transparent 34%),
-    radial-gradient(circle at 48% 100%, rgba(24, 95, 53, 0.26), transparent 56%),
+    radial-gradient(circle at 12% 8%, rgba(103, 232, 249, 0.25), transparent 36%),
+    radial-gradient(circle at 84% 7%, rgba(34, 211, 238, 0.22), transparent 34%),
+    radial-gradient(circle at 48% 100%, rgba(8, 145, 178, 0.28), transparent 56%),
     var(--page-bg);
 }
 
 .vocab-color-card {
-  --card-top: rgba(36, 58, 78, 0.96);
-  --card-bottom: rgba(14, 20, 34, 0.94);
-  --card-border: rgba(168, 235, 255, 0.45);
+  --card-top: rgba(8, 145, 178, 0.92);
+  --card-bottom: rgba(14, 116, 144, 0.94);
+  --card-border: rgba(103, 232, 249, 0.7);
   --word-color: #ffffff;
-  --ipa-color: #f2fff6;
-  --meaning-color: #f8fff9;
-  --text-color: #ecfff0;
-  --chip-border: rgba(225, 248, 255, 0.48);
-  --chip-bg: rgba(255, 255, 255, 0.12);
-  --chip-text: #f7fff9;
-  --btn-border: rgba(206, 244, 255, 0.74);
-  --btn-bg: rgba(255, 255, 255, 0.18);
-  --btn-text: #f8fff9;
+  --ipa-color: #f2ffff;
+  --meaning-color: #f8ffff;
+  --text-color: #ecffff;
+  --chip-border: rgba(103, 232, 249, 0.65);
+  --chip-bg: rgba(255, 255, 255, 0.15);
+  --chip-text: #f7ffff;
+  --btn-border: rgba(103, 232, 249, 0.9);
+  --btn-bg: rgba(255, 255, 255, 0.2);
+  --btn-text: #f8ffff;
   border-color: var(--card-border);
   background: linear-gradient(158deg, var(--card-top), var(--card-bottom));
   backdrop-filter: blur(2px);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--card-border), transparent 58%);
+  box-shadow: 
+    0 0 0 1px color-mix(in srgb, var(--card-border), transparent 40%),
+    0 0 25px rgba(103, 232, 249, 0.4);
 }
 
 .vocab-color-card .vocab-word {
   color: var(--word-color);
-  text-shadow: 0 1px 2px rgba(255,255,255,0.45);
+  text-shadow: 0 1px 2px rgba(103, 232, 249, 0.3);
 }
 
 .vocab-color-card .vocab-ipa {
@@ -60,7 +62,8 @@
 .vocab-color-card.is-speaking {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.3),
-    0 0 18px color-mix(in srgb, var(--card-border), transparent 50%);
+    0 0 18px color-mix(in srgb, var(--card-border), transparent 40%),
+    0 0 35px rgba(103, 232, 249, 0.6);
 }
 
 .vocab-color-card--red {
@@ -144,9 +147,9 @@
 }
 
 .vocab-color-card--purple {
-  --card-top: rgba(119, 80, 214, 0.95);
-  --card-bottom: rgba(74, 43, 152, 0.95);
-  --card-border: rgba(215, 190, 255, 0.86);
+  --card-top: rgba(103, 232, 249, 0.95);
+  --card-bottom: rgba(34, 211, 238, 0.95);
+  --card-border: rgba(103, 232, 249, 0.86);
 }
 
 .vocab-color-card--gold {

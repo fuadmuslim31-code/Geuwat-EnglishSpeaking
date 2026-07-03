@@ -10,6 +10,11 @@
   color: var(--app-page-fg) !important;
 }
 
+/* Base IPA font color - Cyan 500 */
+.font-ipa {
+  color: #06b6d4 !important;
+}
+
 /* Section Headings */
 section h2,
 section h3,

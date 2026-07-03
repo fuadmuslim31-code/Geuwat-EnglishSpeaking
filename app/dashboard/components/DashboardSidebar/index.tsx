@@ -367,10 +367,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               </div>
             </div>
             <div className="text-center">
-              <h1 className="font-display font-bold text-xs sm:text-sm text-white truncate max-w-[180px]">
+              <h1 className="font-display font-bold text-xs sm:text-sm text-gray-800 truncate max-w-[180px]">
                 {user?.fullname || user?.email?.split('@')[0] || 'Guest User'}
               </h1>
-              <p className="text-[9px] sm:text-[10px] text-white truncate max-w-[180px] font-mono">
+              <p className="text-[9px] sm:text-[10px] text-gray-600 truncate max-w-[180px] font-mono">
                 {user?.email || 'guest@example.com'}
               </p>
             </div>
@@ -407,10 +407,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                       w-full flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl transition-colors duration-200 font-display text-[10px] sm:text-xs
                       focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/60 focus-visible:ring-offset-0
                       ${isLocked
-                        ? 'text-white bg-white/40 border border-white/60 cursor-not-allowed'
+                        ? 'text-gray-500 bg-gray-100 border border-gray-300 cursor-not-allowed'
                         : isActive(item.id)
-                        ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-500/40'
-                        : 'text-white hover:text-white hover:bg-white/10'
+                        ? 'bg-cyan-500/25 text-cyan-700 border border-cyan-500/40'
+                        : 'text-gray-800 hover:text-gray-900 hover:bg-gray-100'
                       }
                     `}
                     data-tour={`dashboard-sidebar-item-${item.id}`}

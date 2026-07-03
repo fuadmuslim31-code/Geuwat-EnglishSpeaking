@@ -4,13 +4,13 @@
 
 .pronunciation-theme--final-sound {
   --pronun-base: #ffffff;
-  --pronun-glow-1: rgba(163, 230, 53, 0.26);
-  --pronun-glow-2: rgba(132, 204, 22, 0.18);
-  --pronun-selection-bg: rgba(163, 230, 53, 0.35);
-  --pronun-text: rgba(251, 255, 230, 0.97);
-  --pronun-muted: rgba(245, 255, 195, 0.82);
+  --pronun-glow-1: rgba(103, 232, 249, 0.26);
+  --pronun-glow-2: rgba(103, 232, 249, 0.18);
+  --pronun-selection-bg: rgba(103, 232, 249, 0.35);
+  --pronun-text: rgba(245, 253, 255, 0.97);
+  --pronun-muted: rgba(225, 245, 255, 0.82);
   --pronun-surface-rgb: 0 0 0;
   --pronun-panel-rgb: 0 0 0;
-  --pronun-accent-1-rgb: 163 230 53;
-  --pronun-accent-2-rgb: 132 204 22;
+  --pronun-accent-1-rgb: 103 232 249;
+  --pronun-accent-2-rgb: 34 211 238;
 }

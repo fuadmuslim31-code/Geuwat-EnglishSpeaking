@@ -45,11 +45,11 @@ const GRAMMAR_PAGE_BG = DEFAULT_PAGE_BG
 const SPEAKING_PAGE_BG = DEFAULT_PAGE_BG
 
 const ACCENT_HEX_BY_SKILL_TYPE: Record<string, string> = {
-  P: '#ffffff', // purple
-  V: '#39ff14', // green
-  G: '#06b6d4', // cyan
-  S: '#ff00ff', // pink
-  default: '#00f3ff', // cyan
+  P: '#67e8f9', // cyan 300
+  V: '#67e8f9', // cyan 300
+  G: '#67e8f9', // cyan 300
+  S: '#67e8f9', // cyan 300
+  default: '#67e8f9', // cyan 300
 }
 
 function hexToRgbTuple(hex: string): string | null {

@@ -127,7 +127,7 @@
     ),
     radial-gradient(
       circle at 80% 70%,
-      rgba(255, 0, 255, 0.08) 0%,
+      rgba(0, 255, 255, 0.08) 0%,
       transparent 40%
     ),
     radial-gradient(
@@ -259,11 +259,11 @@
   min-height: 44px;
   padding: 0.62rem 1.2rem;
   border-radius: 999px;
-  border: 1px solid rgba(217, 70, 239, 0.65);
+  border: 1px solid rgba(103, 232, 249, 0.65);
   background: linear-gradient(
     135deg,
-    rgba(130, 20, 130, 0.45),
-    rgba(150, 40, 150, 0.35)
+    rgba(8, 145, 178, 0.45),
+    rgba(34, 211, 238, 0.35)
   );
   color: #e4fbff;
   font-size: 0.875rem;
@@ -272,22 +272,22 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: all 0.22s ease;
-  box-shadow: 0 0 0 rgba(192, 38, 211, 0);
+  box-shadow: 0 0 0 rgba(103, 232, 249, 0);
 }
 
 .futuristic-portal-container .symbol-table-trigger-btn:hover {
-  border-color: rgba(217, 70, 239, 0.95);
+  border-color: rgba(103, 232, 249, 0.95);
   background: linear-gradient(
     135deg,
-    rgba(152, 25, 152, 0.56),
-    rgba(194, 54, 194, 0.45)
+    rgba(8, 145, 178, 0.56),
+    rgba(34, 211, 238, 0.45)
   );
-  box-shadow: 0 8px 22px rgba(192, 38, 211, 0.27);
+  box-shadow: 0 8px 22px rgba(103, 232, 249, 0.27);
   transform: translateY(-1px);
 }
 
 .futuristic-portal-container .symbol-table-trigger-btn:focus-visible {
-  outline: 2px solid rgba(217, 70, 239, 0.95);
+  outline: 2px solid rgba(103, 232, 249, 0.95);
   outline-offset: 2px;
 }
 
@@ -311,11 +311,11 @@
   min-height: 42px;
   padding: 0.6rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid rgba(162, 112, 255, 0.55);
+  border: 1px solid rgba(103, 232, 249, 0.55);
   background: linear-gradient(
     135deg,
-    rgba(100, 60, 180, 0.35),
-    rgba(37, 133, 170, 0.2)
+    rgba(8, 145, 178, 0.35),
+    rgba(34, 211, 238, 0.2)
   );
   color: #e9dcff;
   font-size: 0.875rem;
@@ -324,22 +324,22 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: all 0.22s ease;
-  box-shadow: 0 0 0 rgba(162, 112, 255, 0);
+  box-shadow: 0 0 0 rgba(103, 232, 249, 0);
 }
 
 .futuristic-portal-container .common-mistakes-btn:hover {
-  border-color: rgba(190, 41, 236, 0.7);
+  border-color: rgba(103, 232, 249, 0.7);
   background: linear-gradient(
     135deg,
-    rgba(124, 73, 214, 0.45),
-    rgba(58, 150, 187, 0.28)
+    rgba(8, 145, 178, 0.45),
+    rgba(34, 211, 238, 0.28)
   );
-  box-shadow: 0 8px 20px rgba(123, 85, 219, 0.25);
+  box-shadow: 0 8px 20px rgba(103, 232, 249, 0.25);
   transform: translateY(-1px);
 }
 
 .futuristic-portal-container .common-mistakes-btn:focus-visible {
-  outline: 2px solid rgba(175, 145, 255, 0.9);
+  outline: 2px solid rgba(103, 232, 249, 0.9);
   outline-offset: 2px;
 }
 
@@ -367,11 +367,11 @@
   min-height: 42px;
   padding: 0.6rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid rgba(162, 112, 255, 0.55);
+  border: 1px solid rgba(103, 232, 249, 0.55);
   background: linear-gradient(
     135deg,
-    rgba(100, 60, 180, 0.35),
-    rgba(37, 133, 170, 0.2)
+    rgba(8, 145, 178, 0.35),
+    rgba(34, 211, 238, 0.2)
   );
   color: #e9dcff;
   font-size: 0.875rem;
@@ -380,22 +380,22 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: all 0.22s ease;
-  box-shadow: 0 0 0 rgba(162, 112, 255, 0);
+  box-shadow: 0 0 0 rgba(103, 232, 249, 0);
 }
 
 .futuristic-portal-container .acuan-suara-btn:hover {
-  border-color: rgba(190, 41, 236, 0.7);
+  border-color: rgba(103, 232, 249, 0.7);
   background: linear-gradient(
     135deg,
-    rgba(124, 73, 214, 0.45),
-    rgba(58, 150, 187, 0.28)
+    rgba(8, 145, 178, 0.45),
+    rgba(34, 211, 238, 0.28)
   );
-  box-shadow: 0 8px 20px rgba(123, 85, 219, 0.25);
+  box-shadow: 0 8px 20px rgba(103, 232, 249, 0.25);
   transform: translateY(-1px);
 }
 
 .futuristic-portal-container .acuan-suara-btn:focus-visible {
-  outline: 2px solid rgba(175, 145, 255, 0.9);
+  outline: 2px solid rgba(103, 232, 249, 0.9);
   outline-offset: 2px;
 }
 
@@ -413,7 +413,7 @@
 .futuristic-portal-container .acuan-suara-table-group {
   margin-bottom: 24px;
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(217, 70, 239, 0.2);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.2);
 }
 
 .futuristic-portal-container .acuan-suara-table-group:last-child {
@@ -428,7 +428,7 @@
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #00ffff;
+  color: #06b6d4 !important;
   margin-bottom: 8px;
   text-align: left;
   font-weight: 700;
@@ -458,7 +458,7 @@
 
 .futuristic-portal-container .acuan-suara-table th {
   padding: 10px 12px;
-  border: 1px solid rgba(217, 70, 239, 0.25);
+  border: 1px solid rgba(103, 232, 249, 0.25);
   color: #dff7ff;
   font-weight: 700;
   text-align: left;
@@ -467,21 +467,25 @@
 
 .futuristic-portal-container .acuan-suara-table td {
   padding: 12px;
-  border: 1px solid rgba(217, 70, 239, 0.15);
+  border: 1px solid rgba(103, 232, 249, 0.15);
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.4;
   word-break: break-word;
 }
 
+.futuristic-portal-container .acuan-suara-table td.acuan-suara-symbol {
+  color: #06b6d4 !important;
+}
+
 .futuristic-portal-container .acuan-suara-table tbody tr:hover {
-  background: rgba(217, 70, 239, 0.08);
+  background: rgba(103, 232, 249, 0.08);
 }
 
 .futuristic-portal-container .acuan-suara-symbol {
   font-family: var(--font-ipa);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #00ffff;
+  color: #06b6d4 !important;
   letter-spacing: 0.05em;
 }
 
@@ -508,11 +512,11 @@
     rgba(10, 10, 20, 0.98),
     rgba(13, 13, 26, 0.98)
   );
-  border: 1px solid rgba(217, 70, 239, 0.38);
+  border: 1px solid rgba(103, 232, 249, 0.38);
   border-radius: 16px;
   box-shadow:
     0 22px 70px rgba(255,255,255,0.62),
-    0 0 26px rgba(192, 38, 211, 0.22);
+    0 0 26px rgba(103, 232, 249, 0.22);
 }
 
 .futuristic-portal-container .symbol-table-modal-header {
@@ -521,11 +525,11 @@
   justify-content: space-between;
   gap: 10px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(217, 70, 239, 0.24);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.24);
   background: linear-gradient(
     135deg,
-    rgba(58, 12, 60, 0.7),
-    rgba(52, 16, 52, 0.6)
+    rgba(8, 145, 178, 0.7),
+    rgba(34, 211, 238, 0.6)
   );
   border-radius: 16px 16px 0 0;
 }
@@ -544,11 +548,11 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  border: 1px solid rgba(217, 70, 239, 0.62);
+  border: 1px solid rgba(103, 232, 249, 0.62);
   background: linear-gradient(
     135deg,
-    rgba(40, 8, 40, 0.88),
-    rgba(56, 20, 56, 0.78)
+    rgba(8, 145, 178, 0.88),
+    rgba(34, 211, 238, 0.78)
   );
   color: #f0fcff;
   font-size: 1.2rem;
@@ -559,26 +563,26 @@
   position: relative;
   transition: all 0.2s ease;
   box-shadow:
-    0 0 0 1px rgba(217, 70, 239, 0.22),
-    0 0 16px rgba(192, 38, 211, 0.28);
+    0 0 0 1px rgba(103, 232, 249, 0.22),
+    0 0 16px rgba(103, 232, 249, 0.28);
 }
 
 .futuristic-portal-container .symbol-table-modal-close:hover {
-  border-color: rgba(217, 70, 239, 0.98);
+  border-color: rgba(103, 232, 249, 0.98);
   background: linear-gradient(
     135deg,
-    rgba(55, 10, 55, 0.95),
-    rgba(70, 26, 70, 0.88)
+    rgba(8, 145, 178, 0.95),
+    rgba(34, 211, 238, 0.88)
   );
   transform: scale(1.06);
   box-shadow:
-    0 0 0 1px rgba(217, 70, 239, 0.38),
-    0 0 22px rgba(192, 38, 211, 0.42),
+    0 0 0 1px rgba(103, 232, 249, 0.38),
+    0 0 22px rgba(103, 232, 249, 0.42),
     0 8px 16px rgba(255,255,255,0.26);
 }
 
 .futuristic-portal-container .symbol-table-modal-close:focus-visible {
-  outline: 2px solid rgba(217, 70, 239, 0.95);
+  outline: 2px solid rgba(103, 232, 249, 0.95);
   outline-offset: 2px;
 }
 
@@ -599,11 +603,11 @@
   min-height: 34px;
   padding: 0.42rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid rgba(217, 70, 239, 0.58);
+  border: 1px solid rgba(103, 232, 249, 0.58);
   background: linear-gradient(
     135deg,
-    rgba(72, 18, 72, 0.85),
-    rgba(92, 29, 92, 0.8)
+    rgba(8, 145, 178, 0.85),
+    rgba(34, 211, 238, 0.8)
   );
   color: #eefaff;
   font-family: var(--font-display);
@@ -616,26 +620,26 @@
 }
 
 .futuristic-portal-container .symbol-table-play-all-btn:hover {
-  border-color: rgba(217, 70, 239, 0.92);
+  border-color: rgba(103, 232, 249, 0.92);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(192, 38, 211, 0.24);
+  box-shadow: 0 6px 16px rgba(103, 232, 249, 0.24);
 }
 
 .futuristic-portal-container .symbol-table-play-all-btn:focus-visible {
-  outline: 2px solid rgba(217, 70, 239, 0.95);
+  outline: 2px solid rgba(103, 232, 249, 0.95);
   outline-offset: 2px;
 }
 
 .futuristic-portal-container .symbol-table-play-all-btn.is-active {
-  border-color: rgba(217, 70, 239, 0.95);
+  border-color: rgba(103, 232, 249, 0.95);
   background: linear-gradient(
     135deg,
-    rgba(94, 16, 94, 0.95),
-    rgba(122, 30, 122, 0.92)
+    rgba(8, 145, 178, 0.95),
+    rgba(34, 211, 238, 0.92)
   );
   box-shadow:
-    0 0 0 1px rgba(217, 70, 239, 0.55),
-    0 0 14px rgba(192, 38, 211, 0.35);
+    0 0 0 1px rgba(103, 232, 249, 0.55),
+    0 0 14px rgba(103, 232, 249, 0.35);
 }
 
 .futuristic-portal-container .symbol-table-group + .symbol-table-group {
@@ -674,11 +678,11 @@
   min-width: 64px;
   padding: 0.42rem 0.62rem;
   border-radius: 10px;
-  border: 1px solid rgba(217, 70, 239, 0.35);
+  border: 1px solid rgba(103, 232, 249, 0.35);
   background: linear-gradient(
     145deg,
-    rgba(44, 19, 44, 0.9),
-    rgba(58, 24, 58, 0.86)
+    rgba(8, 145, 178, 0.9),
+    rgba(34, 211, 238, 0.86)
   );
   color: var(--color-ipa);
   font-size: 1.125rem;
@@ -689,26 +693,26 @@
 }
 
 .futuristic-portal-container .symbol-table-symbol-btn:hover {
-  border-color: rgba(217, 70, 239, 0.92);
+  border-color: rgba(103, 232, 249, 0.92);
   transform: translateY(-1px);
-  box-shadow: 0 7px 16px rgba(192, 38, 211, 0.23);
+  box-shadow: 0 7px 16px rgba(103, 232, 249, 0.23);
 }
 
 .futuristic-portal-container .symbol-table-symbol-btn:focus-visible {
-  outline: 2px solid rgba(217, 70, 239, 0.95);
+  outline: 2px solid rgba(103, 232, 249, 0.95);
   outline-offset: 2px;
 }
 
 .futuristic-portal-container .symbol-table-symbol-btn.is-speaking {
-  border-color: rgba(217, 70, 239, 0.98);
+  border-color: rgba(103, 232, 249, 0.98);
   background: linear-gradient(
     145deg,
-    rgba(83, 20, 83, 0.94),
-    rgba(88, 33, 88, 0.92)
+    rgba(8, 145, 178, 0.94),
+    rgba(34, 211, 238, 0.92)
   );
   box-shadow:
-    0 0 0 1px rgba(217, 70, 239, 0.5),
-    0 0 14px rgba(192, 38, 211, 0.38);
+    0 0 0 1px rgba(103, 232, 249, 0.5),
+    0 0 14px rgba(103, 232, 249, 0.38);
 }
 
 .futuristic-portal-container .symbol-table-modal-content::-webkit-scrollbar {
@@ -723,13 +727,13 @@
 
 .futuristic-portal-container
   .symbol-table-modal-content::-webkit-scrollbar-thumb {
-  background: rgba(217, 70, 239, 0.5);
+  background: rgba(103, 232, 249, 0.5);
   border-radius: 999px;
 }
 
 .futuristic-portal-container
   .symbol-table-modal-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(217, 70, 239, 0.72);
+  background: rgba(103, 232, 249, 0.72);
 }
 
 /* ========================================
@@ -1242,7 +1246,7 @@
   background: conic-gradient(
     from 0deg,
     rgba(0, 255, 255, 0.4),
-    rgba(255, 0, 255, 0.3),
+    rgba(0, 255, 255, 0.3),
     rgba(0, 255, 255, 0.4)
   ) !important;
 }
@@ -1265,7 +1269,7 @@
 }
 
 [data-theme='light'] .futuristic-portal-container .acuan-suara-group-title {
-  color: #0891b2 !important;
+  color: #06b6d4 !important;
 }
 
 [data-theme='light'] .futuristic-portal-container .acuan-suara-group-subtitle {
@@ -1287,8 +1291,8 @@
   background: #f8fafc !important;
 }
 
-[data-theme='light'] .futuristic-portal-container .acuan-suara-symbol {
-  color: #0891b2 !important;
+[data-theme='light'] .futuristic-portal-container .acuan-suara-table td.acuan-suara-symbol {
+  color: #06b6d4 !important;
 }
 
 [data-theme='light'] .futuristic-portal-container .symbol-table-modal-header {
@@ -1351,7 +1355,7 @@
 }
 
 [data-theme='light'] .futuristic-portal-container .example-word {
-  color: #d946ef !important;
+  color: #67e8f9 !important;
 }
 
 [data-theme='light'] .futuristic-portal-container .example-arrow {
@@ -1363,8 +1367,8 @@
 }
 
 [data-theme='light'] .futuristic-portal-container .strategy-item {
-  background: rgba(100, 200, 255, 0.03) !important;
-  border-color: rgba(100, 200, 255, 0.1) !important;
+  background: rgba(0, 255, 255, 0.03) !important;
+  border-color: rgba(0, 255, 255, 0.1) !important;
 }
 
 [data-theme='light'] .futuristic-portal-container .strategy-title {
@@ -1389,7 +1393,7 @@
 }
 
 [data-theme='light'] .futuristic-portal-container .formula-result {
-  color: #d946ef !important;
+  color: #67e8f9 !important;
 }
 
 /* Simple Panel Header */
@@ -1420,9 +1424,9 @@
   background: linear-gradient(
     135deg,
     rgba(22, 22, 22, 0.95),
-    rgba(28, 22, 44, 0.88)
+    rgba(8, 145, 178, 0.88)
   );
-  border: 1px solid rgba(130, 201, 255, 0.48);
+  border: 1px solid rgba(103, 232, 249, 0.48);
   border-radius: 50%;
   width: 32px;
   height: 32px;
@@ -1436,21 +1440,21 @@
   position: relative;
   z-index: 5;
   box-shadow:
-    0 0 0 1px rgba(126, 218, 255, 0.22),
-    0 0 14px rgba(94, 175, 255, 0.25);
+    0 0 0 1px rgba(103, 232, 249, 0.22),
+    0 0 14px rgba(103, 232, 249, 0.25);
 }
 
 .futuristic-portal-container .close-panel:hover {
   background: linear-gradient(
     135deg,
     rgba(38, 38, 38, 0.95),
-    rgba(48, 34, 76, 0.86)
+    rgba(8, 145, 178, 0.86)
   );
-  border-color: rgba(160, 230, 255, 0.86);
+  border-color: rgba(103, 232, 249, 0.86);
   transform: scale(1.1);
   box-shadow:
-    0 0 0 1px rgba(156, 232, 255, 0.34),
-    0 0 20px rgba(97, 188, 255, 0.36),
+    0 0 0 1px rgba(103, 232, 249, 0.34),
+    0 0 20px rgba(103, 232, 249, 0.36),
     0 8px 14px rgba(255,255,255,0.25);
 }
 
@@ -1809,13 +1813,13 @@
 .futuristic-portal-container .symbol-table-symbol-btn,
 .futuristic-portal-container .symbol-table-trigger-btn,
 .futuristic-portal-container .common-mistakes-btn {
-  border-color: rgba(217, 70, 239, 0.38);
+  border-color: rgba(103, 232, 249, 0.38);
   border-radius: 14px;
   background: var(--page-bg);
   box-shadow:
     0 16px 32px rgba(255,255,255,0.34),
-    0 0 0 1px rgba(217, 70, 239, 0.1),
-    0 0 34px rgba(190, 41, 236, 0.14),
+    0 0 0 1px rgba(103, 232, 249, 0.1),
+    0 0 34px rgba(103, 232, 249, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
 }
@@ -1825,11 +1829,11 @@
 .futuristic-portal-container .symbol-table-symbol-btn:hover,
 .futuristic-portal-container .symbol-table-trigger-btn:hover,
 .futuristic-portal-container .common-mistakes-btn:hover {
-  border-color: rgba(217, 70, 239, 0.68);
+  border-color: rgba(103, 232, 249, 0.68);
   box-shadow:
     0 18px 34px rgba(255,255,255,0.38),
-    0 0 0 1px rgba(217, 70, 239, 0.18),
-    0 0 40px rgba(217, 70, 239, 0.24),
+    0 0 0 1px rgba(103, 232, 249, 0.18),
+    0 0 40px rgba(103, 232, 249, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -1851,11 +1855,11 @@
   min-height: 44px;
   padding: 0.62rem 1.2rem;
   border-radius: 999px;
-  border: 1px solid rgba(100, 200, 255, 0.65);
+  border: 1px solid rgba(103, 232, 249, 0.65);
   background: linear-gradient(
     135deg,
-    rgba(20, 80, 140, 0.45),
-    rgba(30, 100, 160, 0.35)
+    rgba(8, 145, 178, 0.45),
+    rgba(34, 211, 238, 0.35)
   );
   color: #e4fbff;
   font-size: 0.875rem;
@@ -1864,22 +1868,22 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: all 0.22s ease;
-  box-shadow: 0 0 0 rgba(80, 180, 255, 0);
+  box-shadow: 0 0 0 rgba(103, 232, 249, 0);
 }
 
 .futuristic-portal-container .intro-card-btn:hover {
-  border-color: rgba(120, 220, 255, 0.95);
+  border-color: rgba(103, 232, 249, 0.95);
   background: linear-gradient(
     135deg,
-    rgba(25, 90, 155, 0.56),
-    rgba(40, 120, 180, 0.45)
+    rgba(8, 145, 178, 0.56),
+    rgba(34, 211, 238, 0.45)
   );
-  box-shadow: 0 8px 22px rgba(80, 180, 255, 0.27);
+  box-shadow: 0 8px 22px rgba(103, 232, 249, 0.27);
   transform: translateY(-1px);
 }
 
 .futuristic-portal-container .intro-card-btn:focus-visible {
-  outline: 2px solid rgba(120, 220, 255, 0.95);
+  outline: 2px solid rgba(103, 232, 249, 0.95);
   outline-offset: 2px;
 }
 
@@ -1899,11 +1903,11 @@
     rgba(10, 10, 20, 0.98),
     rgba(13, 13, 26, 0.98)
   );
-  border: 1px solid rgba(100, 200, 255, 0.38);
+  border: 1px solid rgba(103, 232, 249, 0.38);
   border-radius: 16px;
   box-shadow:
     0 22px 70px rgba(255,255,255,0.62),
-    0 0 26px rgba(80, 180, 255, 0.22);
+    0 0 26px rgba(103, 232, 249, 0.22);
 }
 
 .futuristic-portal-container .intro-modal-content {
@@ -1982,7 +1986,7 @@
 
 .futuristic-portal-container .example-word {
   font-weight: 700;
-  color: #ff00ff;
+  color: #00ffff;
   min-width: 70px;
   font-family: var(--font-display);
 }
@@ -2006,9 +2010,9 @@
 
 .futuristic-portal-container .strategy-item {
   padding: 1rem;
-  background: rgba(100, 200, 255, 0.05);
+  background: rgba(0, 255, 255, 0.05);
   border-radius: 8px;
-  border: 1px solid rgba(100, 200, 255, 0.2);
+  border: 1px solid rgba(0, 255, 255, 0.2);
 }
 
 .futuristic-portal-container .strategy-title {
@@ -2059,7 +2063,7 @@
 
 .futuristic-portal-container .formula-result {
   font-weight: 700;
-  color: #ff00ff;
+  color: #00ffff;
 }
 
 .futuristic-portal-container .intro-modal-content::-webkit-scrollbar {
@@ -2072,13 +2076,13 @@
 }
 
 .futuristic-portal-container .intro-modal-content::-webkit-scrollbar-thumb {
-  background: rgba(100, 200, 255, 0.5);
+  background: rgba(103, 232, 249, 0.5);
   border-radius: 999px;
 }
 
 .futuristic-portal-container
   .intro-modal-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 200, 255, 0.72);
+  background: rgba(103, 232, 249, 0.72);
 }
 
 /* Responsive for Intro Modal */

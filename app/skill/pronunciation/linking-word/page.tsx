@@ -189,7 +189,7 @@ function getHighlightedIpaBefore(item: LinkingWordItem, categoryName: string): s
   const words = inner.split(' ');
   if (words.length <= 1) return ipaBefore;
 
-  const hOpen = "<span class='text-fuchsia-500 font-bold'>";
+  const hOpen = "<span class='text-cyan-300 font-bold'>";
   const hClose = "</span>";
   const undertie = "<span class='text-cyan-200'>‿</span>";
 
@@ -589,7 +589,7 @@ export default function LinkingWordPage() {
           )}
 
           {currentCategory.shortExplanation && (
-            <p className="text-orange-400 font-bold mb-2 text-sm sm:text-base">
+            <p className="text-cyan-300 font-bold mb-2 text-sm sm:text-base">
               {currentCategory.shortExplanation}
             </p>
           )}

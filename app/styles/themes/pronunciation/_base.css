@@ -7,8 +7,9 @@
   --pronun-muted: rgba(255, 255, 255, 0.78);
   --pronun-surface-rgb: 0 0 0;
   --pronun-panel-rgb: 0 0 0;
-  --pronun-accent-1-rgb: 168 85 247;
-  --pronun-accent-2-rgb: 217 70 239;
+  --pronun-accent-1-rgb: 103 232 249;
+  --pronun-accent-2-rgb: 34 211 238;
+  --pronun-glow-intensity: 0.6;
 }
 
 [data-theme='light'] .pronunciation-theme {
@@ -218,14 +219,15 @@
   .rt-reading-card,
   .rt-options-panel
 ) {
-  border-color: rgb(var(--pronun-accent-1-rgb) / 0.38);
+  border-color: rgb(var(--pronun-accent-1-rgb) / 0.5);
   border-radius: 14px;
   background:
     linear-gradient(165deg, rgb(var(--pronun-panel-rgb) / 0.95), rgb(var(--pronun-surface-rgb) / 0.98)),
-    radial-gradient(circle at 18% 12%, rgb(var(--pronun-accent-1-rgb) / 0.14), transparent 58%);
+    radial-gradient(circle at 18% 12%, rgb(var(--pronun-accent-1-rgb) / 0.2), transparent 58%);
   box-shadow:
     0 8px 16px rgba(255,255,255,0.3),
-    0 0 0 1px rgb(var(--pronun-accent-1-rgb) / 0.15);
+    0 0 0 1px rgb(var(--pronun-accent-1-rgb) / 0.25),
+    0 0 20px rgb(var(--pronun-accent-1-rgb) / 0.3);
 }
 
 /* Card Hover States */
@@ -240,10 +242,11 @@
   .sh-card,
   .at-hub-node-lesson-card
 ):hover {
-  border-color: rgb(var(--pronun-accent-2-rgb) / 0.62);
+  border-color: rgb(var(--pronun-accent-2-rgb) / 0.8);
   box-shadow:
     0 12px 24px rgba(255,255,255,0.4),
-    0 0 0 1px rgb(var(--pronun-accent-2-rgb) / 0.2);
+    0 0 0 1px rgb(var(--pronun-accent-2-rgb) / 0.3),
+    0 0 30px rgb(var(--pronun-accent-2-rgb) / 0.5);
 }
 
 /* Button Styles */
@@ -263,8 +266,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-color: rgb(var(--pronun-accent-2-rgb) / 0.62);
-  background: rgb(var(--pronun-accent-1-rgb) / 0.16);
+  border-color: rgb(var(--pronun-accent-2-rgb) / 0.8);
+  background: rgb(var(--pronun-accent-1-rgb) / 0.2);
   color: var(--pronun-text, rgba(255, 255, 255, 0.96));
 }
 
@@ -272,25 +275,25 @@
   .alphabet-practice-country-play,
   .alphabet-section-toggle-icon-wrap
 ):hover {
-  border-color: rgb(var(--pronun-accent-2-rgb) / 0.9);
-  background: rgb(var(--pronun-accent-1-rgb) / 0.22);
+  border-color: rgb(var(--pronun-accent-2-rgb) / 1);
+  background: rgb(var(--pronun-accent-1-rgb) / 0.3);
 }
 
 /* Topic Ring & Visual Elements */
 .pronunciation-layout.pronunciation-theme .pronunciation-topic-ring {
-  border: 2px dotted rgb(var(--pronun-accent-2-rgb) / 0.78);
-  box-shadow: 0 0 22px rgb(var(--pronun-accent-2-rgb) / 0.32);
+  border: 2px dotted rgb(var(--pronun-accent-2-rgb) / 0.9);
+  box-shadow: 0 0 30px rgb(var(--pronun-accent-2-rgb) / 0.5);
 }
 
 .pronunciation-layout.pronunciation-theme .pronunciation-topic-card-desc {
-  color: rgb(var(--pronun-accent-2-rgb) / 0.9);
+  color: rgb(var(--pronun-accent-2-rgb) / 1);
 }
 
 .pronunciation-layout.pronunciation-theme .pronunciation-topic-dot {
-  background: rgb(var(--pronun-accent-2-rgb) / 0.92);
-  box-shadow: 0 0 10px rgb(var(--pronun-accent-2-rgb) / 0.58);
+  background: rgb(var(--pronun-accent-2-rgb) / 1);
+  box-shadow: 0 0 15px rgb(var(--pronun-accent-2-rgb) / 0.8);
 }
 
 .pronunciation-layout.pronunciation-theme .pronunciation-topic-line {
-  background: linear-gradient(to bottom, rgb(var(--pronun-accent-2-rgb) / 0.9), transparent);
+  background: linear-gradient(to bottom, rgb(var(--pronun-accent-2-rgb) / 1), transparent);
 }

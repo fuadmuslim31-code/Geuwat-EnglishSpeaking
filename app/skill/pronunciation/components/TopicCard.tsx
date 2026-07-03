@@ -38,7 +38,7 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic, isActive, onClick, style }
         pronunciation-topic-card-body
         w-full h-full rounded-xl overflow-hidden relative border border-white/10
         transition-all duration-500
-        ${isActive ? 'bg-white shadow-2xl shadow-purple-900/50 scale-105' : 'bg-white grayscale'}
+        ${isActive ? 'bg-white shadow-2xl shadow-cyan-300/50 scale-105' : 'bg-white grayscale'}
       `}>
         {/* Tech Grid Pattern Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-90 z-10"></div>

@@ -1,7 +1,7 @@
 .grammar-page {
   min-height: 100vh;
   padding: 1.5rem;
-  color: #e2e8f0;
+  color: #f0fdff;
   background: var(--page-bg);
 }
 
@@ -21,7 +21,7 @@
   margin-top: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #94a3b8;
+  color: #c4fdd1;
 }
 
 .grammar-page .grammar-triangle {
@@ -66,8 +66,8 @@
   position: absolute;
   border-radius: 999px;
   box-shadow:
-    0 0 8px rgba(34, 211, 238, 0.9),
-    0 0 20px rgba(34, 211, 238, 0.55);
+    0 0 10px rgba(103, 232, 249, 0.95),
+    0 0 25px rgba(103, 232, 249, 0.7);
   animation-duration: 2.2s;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -82,6 +82,7 @@
   transform: translateX(-50%);
   background-size: 100% 220%;
   background-image: linear-gradient(180deg, transparent 0%, #22d3ee 45%, #67e8f9 60%, transparent 100%);
+  box-shadow: 0 0 15px rgba(103, 232, 249, 0.8);
   animation-name: snake-flow-down;
   animation-direction: reverse;
 }
@@ -95,7 +96,10 @@
   border-radius: 999px;
   transform: translate(-50%, -50%);
   background: #67e8f9;
-  box-shadow: 0 0 10px rgba(103, 232, 249, 0.95), 0 0 20px rgba(34, 211, 238, 0.6);
+  box-shadow: 
+    0 0 12px rgba(103, 232, 249, 1),
+    0 0 25px rgba(103, 232, 249, 0.8),
+    0 0 35px rgba(34, 211, 238, 0.6);
 }
 
 .grammar-page .snake-left,
@@ -115,7 +119,8 @@
   width: 25%;
   height: 2px;
   transform: translateX(-100%);
-  background: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.5);
   animation: none;
 }
 
@@ -124,7 +129,8 @@
   left: 50%;
   width: 25%;
   height: 2px;
-  background: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.5);
   animation: none;
 }
 
@@ -138,7 +144,9 @@
   transform: translateY(-50%);
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(34, 211, 238, 0) 0%, #67e8f9 45%, rgba(34, 211, 238, 0) 100%);
-  box-shadow: 0 0 10px rgba(103, 232, 249, 0.95), 0 0 20px rgba(34, 211, 238, 0.6);
+  box-shadow: 
+    0 0 12px rgba(103, 232, 249, 1),
+    0 0 25px rgba(103, 232, 249, 0.7);
 }
 
 .grammar-page .snake-branch-right::after {
@@ -159,7 +167,8 @@
   width: 2px;
   height: 1.25rem;
   transform: translateX(-50%);
-  background: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.5);
   overflow: hidden;
 }
 
@@ -169,7 +178,8 @@
   width: 2px;
   height: 1.25rem;
   transform: translateX(-50%);
-  background: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.5);
   overflow: hidden;
 }
 
@@ -184,26 +194,32 @@
   transform: translateX(-50%);
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(34, 211, 238, 0) 0%, #67e8f9 55%, rgba(34, 211, 238, 0) 100%);
-  box-shadow: 0 0 10px rgba(103, 232, 249, 0.95), 0 0 20px rgba(34, 211, 238, 0.6);
+  box-shadow: 
+    0 0 12px rgba(103, 232, 249, 1),
+    0 0 25px rgba(103, 232, 249, 0.7);
   animation: snake-head-down 2.2s linear infinite;
 }
 
 .grammar-page .grammar-btn {
   display: block;
   border-radius: 0.75rem;
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  border: 1px solid rgba(103, 232, 249, 0.5);
   background: rgba(15, 23, 42, 0.7);
   padding: 1rem 1.25rem;
   text-align: center;
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 600;
-  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+  box-shadow: 0 0 15px rgba(103, 232, 249, 0.2);
+  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .grammar-page .grammar-btn:hover {
-  border-color: rgba(103, 232, 249, 0.95);
+  border-color: rgba(103, 232, 249, 1);
   background: rgba(15, 23, 42, 0.9);
+  box-shadow: 
+    0 0 0 1px rgba(103, 232, 249, 0.3),
+    0 0 25px rgba(103, 232, 249, 0.4);
   transform: translateY(-1px);
 }
 
@@ -258,8 +274,9 @@
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   color: #ffffff;
-  border: 1px solid rgba(103, 232, 249, 0.85);
+  border: 1px solid rgba(103, 232, 249, 0.9);
   background: rgba(165, 243, 252, 0.92);
+  box-shadow: 0 0 15px rgba(103, 232, 249, 0.4);
 }
 
 @media (min-width: 768px) {

@@ -95,15 +95,15 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
     <>
       <div className="w-full scroll-mt-24 mt-12 md:mt-14">
         <div data-no-audio className="word-examples-section w-full max-w-6xl mx-auto p-2 md:p-4 z-10 relative">
-        <div className="word-examples-header flex items-center justify-between mb-3 md:mb-5 border-b border-purple-500/30 pb-2">
+        <div className="word-examples-header flex items-center justify-between mb-3 md:mb-5 border-b border-cyan-300/30 pb-2">
           <div className="flex items-center gap-2">
-            <Database className="text-purple-400" size={16} />
-            <h3 className="text-xs md:text-lg font-display font-bold text-purple-400 tracking-widest uppercase">
+            <Database className="text-cyan-300" size={16} />
+            <h3 className="text-xs md:text-lg font-display font-bold text-cyan-300 tracking-widest uppercase">
               <button
                 type="button"
                 onClick={handleCopyWordExamples}
                 data-tour="symbol-word-examples-copy"
-                className="inline-flex items-center gap-2 hover:text-purple-300 transition-colors"
+                className="inline-flex items-center gap-2 hover:text-cyan-200 transition-colors"
                 title="Salin semua Word Examples (tanpa IPA)"
               >
                 <span>Word_Examples</span>
@@ -125,7 +125,7 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
               }
             }}
             data-tour="symbol-go-to-video"
-            className="px-2.5 py-1 bg-purple-900/10 border border-purple-500/30 rounded text-purple-400 font-mono text-[10px] hover:bg-purple-900/20 transition-colors flex items-center gap-1"
+            className="px-2.5 py-1 bg-cyan-900/10 border border-cyan-300/30 rounded text-cyan-300 font-mono text-[10px] hover:bg-cyan-900/20 transition-colors flex items-center gap-1"
           >
             <Play size={12} />
             <span>Go to Video</span>
@@ -163,8 +163,8 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
                 data-tour={`symbol-word-${toTourToken(example.word)}`}
                 className={`word-card relative group p-3 md:p-4 rounded-lg border transition-all duration-300 overflow-hidden w-full ${
                   isActive
-                    ? 'active is-speaking bg-purple-900/40 border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)] scale-105 z-10'
-                    : 'bg-white/40 border-purple-500/30 hover:bg-purple-900/30 hover:border-purple-400 hover:shadow-[0_0_15px_rgba(168,85,247,0.2)] hover:scale-102'
+                    ? 'active is-speaking bg-cyan-900/40 border-cyan-300 shadow-[0_0_20px_rgba(103,232,249,0.3)] scale-105 z-10'
+                    : 'bg-white/40 border-cyan-300/30 hover:bg-cyan-900/30 hover:border-cyan-200 hover:shadow-[0_0_15px_rgba(103,232,249,0.2)] hover:scale-102'
                 } backdrop-blur-sm`}
               >
                 <div className="absolute inset-0 opacity-10 pointer-events-none">
@@ -172,8 +172,8 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
                     className="w-full h-full"
                     style={{
                       backgroundImage: `
-                        linear-gradient(rgba(168, 85, 247, 0.3) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(168, 85, 247, 0.3) 1px, transparent 1px)
+                        linear-gradient(rgba(103, 232, 249, 0.3) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(103, 232, 249, 0.3) 1px, transparent 1px)
                       `,
                       backgroundSize: '8px 8px',
                     }}
@@ -181,13 +181,13 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
                 </div>
 
                 <div className={`absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 transition-all duration-300 z-10 ${
-                  isActive ? 'border-purple-400 opacity-100' : 'border-purple-400/50 opacity-0 group-hover:opacity-100'
+                  isActive ? 'border-cyan-300 opacity-100' : 'border-cyan-300/50 opacity-0 group-hover:opacity-100'
                 }`}></div>
                 <div className={`absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 transition-all duration-300 z-10 ${
-                  isActive ? 'border-purple-400 opacity-100' : 'border-purple-400/50 opacity-0 group-hover:opacity-100'
+                  isActive ? 'border-cyan-300 opacity-100' : 'border-cyan-300/50 opacity-0 group-hover:opacity-100'
                 }`}></div>
                 <div className={`absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 transition-all duration-300 z-10 ${
-                  isActive ? 'border-purple-400 opacity-100' : 'border-purple-400/50 opacity-0 group-hover:opacity-100'
+                  isActive ? 'border-cyan-300 opacity-100' : 'border-cyan-300/50 opacity-0 group-hover:opacity-100'
                 }`}></div>
 
                 <div className="flex flex-col items-center justify-center h-full z-10 relative px-1">
@@ -238,7 +238,7 @@ export const SymbolWordGrid: React.FC<SymbolWordGridProps> = ({
       </div>
       {uiNote && (
         <div className="w-full flex justify-center mt-6 px-2 md:px-4">
-          <div className="max-w-3xl w-full mx-auto rounded-md bg-white/70 border border-white/10 p-2 text-[12px] text-purple-200 text-center">
+          <div className="max-w-3xl w-full mx-auto rounded-md bg-white/70 border border-white/10 p-2 text-[12px] text-cyan-200 text-center">
             {uiNote}
           </div>
         </div>

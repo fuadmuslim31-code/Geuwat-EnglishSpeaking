@@ -19,7 +19,7 @@ export const SymbolHelpModal: React.FC<SymbolHelpModalProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative bg-white border border-cyber-cyan/40 rounded-2xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md max-h-[80vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(190,41,236,0.3)] mx-4 sm:mx-auto">
+      <div className="relative bg-white border border-cyan-300/40 rounded-2xl p-4 sm:p-6 max-w-[90vw] sm:max-w-md max-h-[80vh] overflow-y-auto w-full shadow-[0_0_50px_rgba(103,232,249,0.3)] mx-4 sm:mx-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-white hover:text-white hover:bg-red-500/20 p-2 rounded-lg transition-all duration-200"
@@ -31,14 +31,14 @@ export const SymbolHelpModal: React.FC<SymbolHelpModalProps> = ({
         </button>
 
         <div className="flex items-center mb-4">
-          <HelpCircle className="text-cyber-pink mr-3" size={24} />
+          <HelpCircle className="text-cyan-300 mr-3" size={24} />
           <h3 className="text-xl font-bold text-white">Instruksi Perekaman</h3>
         </div>
 
         <div className="space-y-3 text-white">
           <div className="flex items-start">
             <span className="text-cyber-cyan font-bold mr-3">1.</span>
-            <p>Klik tombol <span className="text-cyber-pink font-semibold">REC_ON</span> untuk memulai perekaman</p>
+            <p>Klik tombol <span className="text-cyan-300 font-semibold">REC_ON</span> untuk memulai perekaman</p>
           </div>
           <div className="flex items-start">
             <span className="text-cyber-cyan font-bold mr-3">2.</span>
@@ -54,7 +54,7 @@ export const SymbolHelpModal: React.FC<SymbolHelpModalProps> = ({
           </div>
           <div className="flex items-start">
             <span className="text-cyber-cyan font-bold mr-3">5.</span>
-            <p>Klik tombol <span className="text-cyber-pink font-semibold">DOWNLOAD</span> untuk menyimpan audio</p>
+            <p>Klik tombol <span className="text-cyan-300 font-semibold">DOWNLOAD</span> untuk menyimpan audio</p>
           </div>
           <div className="flex items-start">
             <span className="text-cyber-cyan font-bold mr-3">6.</span>
@@ -62,11 +62,11 @@ export const SymbolHelpModal: React.FC<SymbolHelpModalProps> = ({
           </div>
           <div className="flex items-start">
             <span className="text-cyber-cyan font-bold mr-3">7.</span>
-            <p>Isi <span className="text-cyber-pink font-semibold">saved progress</span> berdasarkan hasil penilaian dari AI assistant</p>
+            <p>Isi <span className="text-cyan-300 font-semibold">saved progress</span> berdasarkan hasil penilaian dari AI assistant</p>
           </div>
           <div className="mt-4 p-3 bg-cyber-cyan/10 border border-cyber-cyan/30 rounded-lg">
             <p className="text-sm text-cyber-cyan mb-2">
-              <strong>Langkah Selanjutnya:</strong> Buka halaman <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" className="text-cyber-pink hover:text-cyber-pink/80 underline transition-colors">Gemini</a> atau AI assistant lainnya
+              <strong>Langkah Selanjutnya:</strong> Buka halaman <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-200 underline transition-colors">Gemini</a> atau AI assistant lainnya
             </p>
             <p className="text-sm text-cyber-cyan mb-2">
               Upload rekaman audio Anda

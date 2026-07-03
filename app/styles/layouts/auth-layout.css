@@ -8,9 +8,3 @@
   background-color: var(--page-bg);
   color: var(--body-text);
 }
-
-@supports (height: 100dvh) {
-  .auth-layout {
-    min-height: 100dvh;
-  }
-}

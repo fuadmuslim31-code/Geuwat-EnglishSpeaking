@@ -27,10 +27,10 @@ export const SymbolVideoSection: React.FC<SymbolVideoSectionProps> = ({
   return (
     <div data-video-section className="w-full max-w-4xl mx-auto mt-6">
       <div
-        className="symbol-detail-collapsible-panel bg-white/90 border border-white/60 hover:border-purple-500 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]"
-        style={{ '--panel-glow-rgb': '168, 85, 247' } as React.CSSProperties}
+        className="symbol-detail-collapsible-panel bg-white/90 border border-white/60 hover:border-cyan-300 transition-colors rounded-lg overflow-hidden shadow-[0_0_30px_rgba(103,232,249,0.15)] hover:shadow-[0_0_30px_rgba(103,232,249,0.35)]"
+        style={{ '--panel-glow-rgb': '103, 232, 249' } as React.CSSProperties}
       >
-        <div className="bg-white/5 px-4 py-2 flex justify-between items-center border-b border-white/40 hover:border-purple-500 transition-colors">
+        <div className="bg-white/5 px-4 py-2 flex justify-between items-center border-b border-white/40 hover:border-cyan-300 transition-colors">
           <div className="flex items-center gap-2">
             <Play className="text-white" size={16} />
             <span className="ml-2 font-display text-[10px] md:text-xs text-white tracking-wider">VIDEO_TUTORIAL</span>
@@ -46,7 +46,7 @@ export const SymbolVideoSection: React.FC<SymbolVideoSectionProps> = ({
               })
             }
             data-tour="symbol-video-section-toggle"
-            className="symbol-detail-chevron-toggle text-white hover:text-purple-300 transition-colors"
+            className="symbol-detail-chevron-toggle text-white hover:text-cyan-200 transition-colors"
             aria-expanded={isVideoOpen}
             title={isVideoOpen ? 'Tutup Video Tutorial' : 'Buka Video Tutorial'}
           >
@@ -63,7 +63,7 @@ export const SymbolVideoSection: React.FC<SymbolVideoSectionProps> = ({
               <iframe
                 key={`${videoId || 'no-video'}-${isVideoOpen ? 'open' : 'closed'}-${shouldAutoplayVideo ? 'autoplay' : 'manual'}`}
                 data-tour="symbol-video-embed-frame"
-                className="absolute top-0 left-0 w-full h-full rounded-lg border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
+                className="absolute top-0 left-0 w-full h-full rounded-lg border border-cyan-300/30 shadow-[0_0_20px_rgba(103,232,249,0.2)]"
                 src={videoEmbedSrc}
                 title={`Pronunciation tutorial for /${decodedSymbol}/`}
                 frameBorder="0"
@@ -76,7 +76,7 @@ export const SymbolVideoSection: React.FC<SymbolVideoSectionProps> = ({
               <button
                 onClick={scrollToWordExamples}
                 data-tour="symbol-go-to-word-examples"
-                className="px-3 py-2 bg-purple-900/10 border border-purple-500/30 rounded text-purple-400 font-mono text-[11px] hover:bg-purple-900/20 transition-colors flex items-center gap-2"
+                className="px-3 py-2 bg-cyan-900/10 border border-cyan-300/30 rounded text-cyan-300 font-mono text-[11px] hover:bg-cyan-900/20 transition-colors flex items-center gap-2"
               >
                 <Database size={14} />
                 <span>Go to Word Examples</span>

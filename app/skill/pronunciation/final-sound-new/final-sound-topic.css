@@ -289,7 +289,7 @@ body.is-camera-full-page .fs-topic-page {
 }
 
 .fs-topic-table-example-ipa {
-  color: var(--color-ipa);
+  color: #06b6d4 !important;
   font-family: var(--font-ipa);
   font-size: 0.82rem;
 }

@@ -8,7 +8,7 @@ export const TOPICS: Topic[] = [
     description:
       'Kuasai 26 huruf English alphabet, nama tiap huruf, dan bunyi dasarnya. Ini adalah fondasi utama semua komunikasi.',
     icon: 'A',
-    color: 'from-blue-700 to-blue-500',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/10/1920/1080',
   },
   {
@@ -18,7 +18,7 @@ export const TOPICS: Topic[] = [
     description:
       'Pelajari International Phonetic Alphabet (IPA). Latih membaca pronunciation key dan menghasilkan bunyi dengan lebih tepat.',
     icon: 'IPA',
-    color: 'from-purple-600 to-fuchsia-500',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/20/1920/1080',
     cssClass: 'font-extended-linguistic',
   },
@@ -29,7 +29,7 @@ export const TOPICS: Topic[] = [
     description:
       'English adalah stress-timed language. Pelajari suku kata mana yang perlu ditekan agar terdengar natural dan percaya diri.',
     icon: 'STR',
-    color: 'from-yellow-400 to-orange-500',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/30/1920/1080',
   },
   {
@@ -39,7 +39,7 @@ export const TOPICS: Topic[] = [
     description:
       'Pelajari pola pitch rising, falling, dan fall-rise untuk menyampaikan makna, emosi, dan intent dengan lebih jelas.',
     icon: '~',
-    color: 'from-pink-500 to-rose-600',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/35/1920/1080',
   },
   {
@@ -49,7 +49,7 @@ export const TOPICS: Topic[] = [
     description:
       'Bunyi akhir yang jelas sangat penting untuk grammar (past tense -ed, plural -s). Jangan menelan bunyi akhir kata.',
     icon: 'END',
-    color: 'from-lime-400 to-green-500',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/40/1920/1080',
   },
   {
@@ -59,7 +59,7 @@ export const TOPICS: Topic[] = [
     description:
       "Kuasai pola American /t/: Flap T ditulis /\u027E/ dan terdengar seperti 'd' lembut (butter), bukan /r/. Glottal stop ditulis /\u0294/ saat aliran udara dihentikan sejenak, sering muncul di speech casual (button).",
     icon: '/t/',
-    color: 'from-white to-white',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/50/1920/1080',
   },
   {
@@ -69,7 +69,7 @@ export const TOPICS: Topic[] = [
     description:
       'Latih linking sound antar kata agar spoken English terdengar lebih natural: liaison, reduction, dan perubahan bunyi saat kata disambung.',
     icon: 'LW',
-    color: 'from-cyan-500 to-cyan-400',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/55/1920/1080',
   },
   {
@@ -79,7 +79,7 @@ export const TOPICS: Topic[] = [
     description:
       "Pelajari contraction dalam spoken English: I'm, you're, I'll, can't, gonna, dan bentuk pendek lain yang membuat ucapan terdengar lebih natural.",
     icon: "'",
-    color: 'from-cyan-400 to-cyan-500',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/60/1920/1080',
   },
   {
@@ -89,7 +89,7 @@ export const TOPICS: Topic[] = [
     description:
       'Latih pronunciation lewat membaca teks pendek dengan fokus pada rhythm, stress, dan clarity.',
     icon: 'TXT',
-    color: 'from-white to-white',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/70/1920/1080',
   },
   {
@@ -99,7 +99,7 @@ export const TOPICS: Topic[] = [
     description:
       'Bacaan pendek untuk melatih flow, clarity, dan konsistensi bunyi saat membaca paragraf utuh.',
     icon: 'READ',
-    color: 'from-white to-white',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/80/1920/1080',
   },
   {
@@ -109,7 +109,7 @@ export const TOPICS: Topic[] = [
     description:
       'Latih kecepatan dan ketepatan artikulasi dengan tongue twisters. Tingkatkan muscle memory untuk bunyi-bunyi sulit dan kombinasi konsonan yang challenging.',
     icon: 'TT',
-    color: 'from-fuchsia-500 to-pink-500',
+    color: 'from-cyan-300 to-cyan-300',
     bgImage: 'https://picsum.photos/id/90/1920/1080',
   },
 ];
