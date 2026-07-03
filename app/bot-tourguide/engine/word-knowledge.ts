@@ -1,12 +1,8 @@
-import { VOCABULARY_TOPIC_MAP } from '../../skill/vocabulary/topic/data/topics';
-import { VOCABULARY_WORDS } from '../../skill/vocabulary/topic/data/words';
+// Simplified - vocabulary, pronunciation, and grammar features removed
 import { PRONUNCIATION_TERM_SEEDS } from '../data/pronunciation-terms';
 import { GUIDE_QA_MAP, GUIDE_ROUTE_MAP } from '../routeMap';
 import { normalizeGuideText, normalizeGuideTokenForLookup, toGuideTokens } from './nlu';
 import type { WordKnowledgeEntry } from '../types';
-
-const TOPIC_ROUTE_BASE = '/skill/vocabulary/topic/pages';
-const GRAMMAR_RESOURCE_ROUTE_PREFIX = '/skill/grammar/grammar-resource';
 
 const phraseIndex = new Map<string, WordKnowledgeEntry[]>();
 const tokenIndex = new Map<string, WordKnowledgeEntry[]>();
@@ -70,30 +66,9 @@ const addEntryToIndexes = (entry: WordKnowledgeEntry) => {
   }
 };
 
+// All features removed - keeping only basic structure
 const buildVocabularyEntries = () => {
-  for (const item of VOCABULARY_WORDS) {
-    const topic = VOCABULARY_TOPIC_MAP[item.topicId];
-    const entry: WordKnowledgeEntry = {
-      id: `vocabulary:${item.id}`,
-      sourceType: 'vocabulary',
-      term: item.word,
-      normalizedTerm: normalizeGuideText(item.word),
-      aliases: [
-        item.word,
-        item.meaningId,
-        topic?.title ?? item.topicId,
-        topic?.subtitle ?? '',
-      ].filter(Boolean),
-      topicId: item.topicId,
-      topicTitle: topic?.title ?? item.topicId,
-      meaningId: item.meaningId,
-      ipa: item.ipa,
-      exampleEn: item.exampleEn,
-      exampleTranslation: item.translation ?? '',
-      route: `${TOPIC_ROUTE_BASE}/${item.topicId}`,
-    };
-    addEntryToIndexes(entry);
-  }
+  // No-op - vocabulary feature removed
 };
 
 const buildPronunciationTermEntries = () => {
@@ -114,68 +89,8 @@ const buildPronunciationTermEntries = () => {
   }
 };
 
-const inferGrammarCoachingTip = (entry: { topicId: string; title: string }): string => {
-  const normalized = normalizeGuideText(`${entry.topicId} ${entry.title}`);
-
-  if (normalized.includes('tense') || normalized.includes('aspect')) {
-    return 'Tentukan time marker dulu, lalu pilih tense yang pas sebelum membuat kalimat penuh.';
-  }
-  if (normalized.includes('conditionals') || normalized.includes('if')) {
-    return 'Latih per pola: tulis 3 contoh kalimat if-clause untuk tiap tipe sebelum naik level.';
-  }
-  if (normalized.includes('modal')) {
-    return 'Fokus beda fungsi modal (ability, advice, possibility) dengan contoh situasi harian.';
-  }
-  if (normalized.includes('passive')) {
-    return 'Mulai dari pola dasar be + V3, lalu cek siapa fokus utama dalam kalimat.';
-  }
-  if (normalized.includes('article') || normalized.includes('determiner')) {
-    return 'Cek noun dulu (countable/uncountable, singular/plural), baru pilih determiner yang tepat.';
-  }
-  if (normalized.includes('noun') || normalized.includes('pronoun')) {
-    return 'Cari fungsi kata di kalimat dulu (subjek, objek, pelengkap), baru tentukan bentuknya.';
-  }
-  if (normalized.includes('verb')) {
-    return 'Pastikan verb utama jelas, lalu sesuaikan auxiliary dengan tense dan subject.';
-  }
-  if (normalized.includes('adjective') || normalized.includes('adverb')) {
-    return 'Latih posisi kata dalam kalimat supaya makna tidak berubah dan kalimat tetap natural.';
-  }
-  if (normalized.includes('preposition')) {
-    return 'Hafalkan dalam chunk pendek (misal: interested in, depend on), jangan kata per kata.';
-  }
-  if (normalized.includes('clause')) {
-    return 'Pisahkan main clause dan subordinate clause dulu, lalu gabungkan perlahan.';
-  }
-  if (normalized.includes('question')) {
-    return 'Latih urutan kata pertanyaan secara pelan dulu, lalu ulangi sampai otomatis.';
-  }
-  if (normalized.includes('punctuation') || normalized.includes('capitalization')) {
-    return 'Edit satu kalimat per langkah: cek kapital, tanda baca, lalu cek kejelasan makna.';
-  }
-
-  return 'Mulai dari satu pola inti, buat tiga kalimat sendiri, lalu cek akurasi bentuk dan fungsi kata.';
-};
-
 const buildGrammarTermEntries = () => {
-  for (const entry of GUIDE_QA_MAP) {
-    if (!entry.route.startsWith(GRAMMAR_RESOURCE_ROUTE_PREFIX)) continue;
-
-    const routeTail = entry.route.split('/').filter(Boolean).pop() ?? '';
-    const routeAlias = routeTail.replace(/-/g, ' ').trim();
-
-    addEntryToIndexes({
-      id: `grammar-term:${entry.topicId}`,
-      sourceType: 'grammar-term',
-      term: entry.title,
-      normalizedTerm: normalizeGuideText(entry.title),
-      aliases: [entry.title, routeAlias, entry.topicId, ...entry.keywords].filter(Boolean),
-      definitionId: entry.shortAnswer,
-      coachingTipId: inferGrammarCoachingTip(entry),
-      shortAnswer: entry.shortAnswer,
-      route: entry.route,
-    });
-  }
+  // No-op - grammar feature removed
 };
 
 const buildQaEntries = () => {

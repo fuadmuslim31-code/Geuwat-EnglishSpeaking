@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BookOpen, Mic, Volume2, MessageCircle, BarChart3, Lock, Download, Upload, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { VOCABULARY_TOPICS } from '../../../skill/vocabulary/topic/data/topics';
 import { SPEAKING_GOALS } from '../../../skill/speaking/data/goals';
 import { SPEAKING_PHASES } from '../../../skill/speaking/data/phases';
 import { AUTHORED_SPEAKING_GOAL_IDS } from '../../../skill/speaking/data/details/authored-goals';
@@ -810,30 +809,8 @@ const ProgressContent: React.FC = () => {
   };
 
   const getVocabularyTopicProgress = (): DashboardTopicProgress[] => {
-    const vocabularyProgress = readLocalStorageObject<Record<string, number>>(VOCABULARY_PROGRESS_KEY, {});
-    const vocabularyRoadmapChecklist = readLocalStorageObject<Record<string, boolean>>(
-      VOCABULARY_ROADMAP_CHECKLIST_KEY,
-      {}
-    );
-
-    return VOCABULARY_TOPICS.map((topic) => {
-      const practicePercentage = vocabularyProgress[topic.topicId];
-      const learningPercentage = vocabularyRoadmapChecklist[topic.topicId] ? 100 : 0;
-      const safePracticePercentage =
-        typeof practicePercentage === 'number' && Number.isFinite(practicePercentage)
-          ? practicePercentage
-          : 0;
-      const combinedPercentage = Math.round((safePracticePercentage + learningPercentage) / 2);
-
-      return {
-        id: topic.topicId,
-        name: topic.title,
-        percentage: combinedPercentage,
-        practicePercentage: safePracticePercentage,
-        lessonPercentage: learningPercentage,
-        practiceHref: `/skill/vocabulary/topic/pages/${topic.topicId}`,
-      };
-    });
+    // Vocabulary feature removed - return empty array
+    return [];
   };
 
   const getSpeakingTopicProgress = (): DashboardTopicProgress[] => {
@@ -1000,17 +977,9 @@ const ProgressContent: React.FC = () => {
     const pronunciationAverage = roadmapValues.length
       ? Math.round(roadmapValues.reduce((acc, curr) => acc + (typeof curr === 'number' && Number.isFinite(curr) ? curr : 0), 0) / roadmapValues.length)
       : 0;
-    const vocabularyTopicProgress = VOCABULARY_TOPICS.map((topic) => {
-      const value = vocabularyProgress[topic.topicId];
-      if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
-      return Math.min(100, Math.max(0, value));
-    });
-    const vocabularyAverage =
-      vocabularyTopicProgress.length > 0
-        ? Math.round(
-            vocabularyTopicProgress.reduce((acc, curr) => acc + curr, 0) / vocabularyTopicProgress.length,
-          )
-        : 0;
+    
+    // Vocabulary feature removed
+    const vocabularyAverage = 0;
 
     const speakingPhaseProgress = SPEAKING_PHASES.map((phase) => {
       const phaseGoals = SPEAKING_GOALS.filter((goal) => goal.phaseId === phase.id);

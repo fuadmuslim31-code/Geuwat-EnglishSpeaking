@@ -9,7 +9,6 @@ import { composeUnknownWordReply, composeWordExplanationReply } from '../engine/
 import { resolveWordExplanation } from '../engine/word-query';
 import { SPEAKING_GOALS } from '../../skill/speaking/data/goals';
 import { SPEAKING_PHASES } from '../../skill/speaking/data/phases';
-import { VOCABULARY_TOPICS } from '../../skill/vocabulary/topic/data/topics';
 import type {
   GuideAction,
   GuideDashboardViewId,
@@ -105,45 +104,18 @@ const speakingGoalEntries: GuideQaEntry[] = SPEAKING_GOALS.map((goal) => {
   };
 });
 
+// Vocabulary feature removed - keeping empty entry for compatibility
 const vocabularyHubEntry: GuideQaEntry = {
-  topicId: 'vocabulary-topics-main',
-  title: 'Vocabulary',
-  route: '/skill/vocabulary',
-  keywords: [
-    'vocabulary',
-    'vocab',
-    'kosakata',
-    'topic vocabulary',
-    'vocabulary topics',
-    'roadmap vocabulary',
-    'vocabulary roadmap',
-  ],
-  shortAnswer:
-    'Vocabulary berisi topik kosakata bertahap dari fondasi harian sampai konteks sosial, akademik, dan digital.',
-  sourceSections: [{ label: 'Buka Vocabulary', route: '/skill/vocabulary' }],
+  topicId: 'vocabulary-removed',
+  title: 'Vocabulary (Feature Removed)',
+  route: '/skill/speaking',
+  keywords: ['vocabulary', 'vocab', 'kosakata'],
+  shortAnswer: 'Fitur Vocabulary sudah tidak tersedia. Silakan gunakan fitur Speaking untuk latihan.',
+  sourceSections: [{ label: 'Buka Speaking Roadmap', route: '/skill/speaking' }],
 };
 
-const vocabularyTopicEntries: GuideQaEntry[] = VOCABULARY_TOPICS.map((topic) => {
-  const topicIdSpaced = topic.topicId.replace(/-/g, ' ');
-  return {
-    topicId: `vocabulary-topic-${topic.topicId}`,
-    title: `Vocabulary: ${topic.title}`,
-    route: `/skill/vocabulary/topic/pages/${topic.topicId}`,
-    keywords: [
-      topic.title,
-      topic.topicId,
-      topicIdSpaced,
-      `vocabulary ${topic.title}`,
-      `vocabulary ${topicIdSpaced}`,
-      `kosakata ${topic.title}`,
-      `kosakata ${topicIdSpaced}`,
-      `topik ${topic.title}`,
-      topic.subtitle,
-    ],
-    shortAnswer: `${topic.subtitle} Fokus materi: ${topic.description}`,
-    sourceSections: [{ label: `Buka topic ${topic.title}`, route: `/skill/vocabulary/topic/pages/${topic.topicId}` }],
-  };
-});
+// Vocabulary feature removed
+const vocabularyTopicEntries: GuideQaEntry[] = [];
 
 const dashboardViewEntries: GuideQaEntry[] = [
   {

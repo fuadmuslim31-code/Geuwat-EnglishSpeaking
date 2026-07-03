@@ -10,9 +10,6 @@ import BackButton from './components/BackButton';
 import Sidebar from './components/skillSidebar/SkillSidebar';
 
 const SkillType = {
-  PRONUNCIATION: 'P',
-  VOCABULARY: 'V',
-  GRAMMAR: 'G',
   SPEAKING: 'S',
 } as const;
 
@@ -28,16 +25,10 @@ interface SkillConfig {
 
 const ACTIVE_SKILL_STORAGE_KEY = 'skill_active_selection_v1';
 const SKILL_ROUTE_BY_TYPE: Record<SkillType, string> = {
-  [SkillType.PRONUNCIATION]: '/skill/pronunciation',
-  [SkillType.VOCABULARY]: '/skill/vocabulary',
-  [SkillType.GRAMMAR]: '/skill/grammar',
   [SkillType.SPEAKING]: '/skill/speaking',
 };
 
 const SKILLS: SkillConfig[] = [
-  { type: SkillType.PRONUNCIATION, label: 'PRONUNCIATION', color: 'purple', description: 'Master your accent', available: true },
-  { type: SkillType.VOCABULARY, label: 'VOCABULARY', color: 'green', description: 'Expand your word bank', available: true },
-  { type: SkillType.GRAMMAR, label: 'GRAMMAR', color: 'cyan', description: 'Perfect your structure', available: true },
   { type: SkillType.SPEAKING, label: 'SPEAKING', color: 'pink', description: 'Converse with confidence', available: true },
 ];
 
@@ -103,7 +94,7 @@ const getColorConfig = (color: 'cyan' | 'pink' | 'purple' | 'green') => {
 
 function SkillMenuContent() {
   const router = useRouter();
-  const [activeSkill, setActiveSkill] = useState<SkillType>(SkillType.PRONUNCIATION);
+  const [activeSkill, setActiveSkill] = useState<SkillType>(SkillType.SPEAKING);
   const [loading, setLoading] = useState(false);
   const [accessDenied, setAccessDenied] = useState(false);
   const [accessGranted, setAccessGranted] = useState(false);
@@ -171,7 +162,7 @@ function SkillMenuContent() {
     if (hasRestoredSkillRef.current) return;
     hasRestoredSkillRef.current = true;
     const savedSkill = readActiveSkillFromStorage();
-    if (!savedSkill || savedSkill === SkillType.PRONUNCIATION) return;
+    if (!savedSkill || savedSkill === SkillType.SPEAKING) return;
     restoreSkillTimerRef.current = window.setTimeout(() => {
       setActiveSkill(savedSkill);
     }, 0);
@@ -267,15 +258,7 @@ function SkillMenuContent() {
 
                 <button
                   onClick={() => handleSkillClick(skill)}
-                  data-tour={`skill-node-${
-                    skill.type === SkillType.PRONUNCIATION
-                      ? 'pronunciation'
-                      : skill.type === SkillType.VOCABULARY
-                        ? 'vocabulary'
-                        : skill.type === SkillType.GRAMMAR
-                          ? 'grammar'
-                          : 'speaking'
-                  }`}
+                  data-tour={`skill-node-speaking`}
                   className={`
                     relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24
                     flex items-center justify-center

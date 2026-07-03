@@ -13,8 +13,9 @@ export { BaseCard } from './BaseCard';
 export type { BaseCardProps } from './BaseCard';
 
 // Specific card variants
-export { TopicCard } from './TopicCard';
-export type { TopicCardProps } from './TopicCard';
+// TopicCard removed - pronunciation feature removed
+// export { TopicCard } from './TopicCard';
+// export type { TopicCardProps } from './TopicCard';
 
 export { LetterCard } from './LetterCard';
 export type { LetterCardProps } from './LetterCard';

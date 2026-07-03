@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/MemberAuthContext';
-import { VOCABULARY_TOPICS } from '@/app/skill/vocabulary/topic/data/topics';
 import {
   BOT_AI_STYLE_V1,
   DEFAULT_SUGGESTION_PROMPTS,
@@ -136,25 +135,13 @@ const NAVIGATION_BAND_CHIP_LABEL: Record<'strong' | 'ambiguous' | 'weak', string
 
 const renderSimulationLoading = () => (
   <div className="tg-sim-empty">
-    <p>Memuat simulasi...</p>
+    <p>Simulasi tidak tersedia (fitur pronunciation dihapus)</p>
   </div>
 );
 
-const LazySEsSimulationOverlayPlayer = dynamic(
-  () => import('./simulation/SEsSimulationOverlayPlayer'),
-  {
-    ssr: false,
-    loading: renderSimulationLoading,
-  },
-);
-
-const LazyDEdSimulationOverlayPlayer = dynamic(
-  () => import('./simulation/DEdSimulationOverlayPlayer'),
-  {
-    ssr: false,
-    loading: renderSimulationLoading,
-  },
-);
+// Simulation players removed - pronunciation feature removed
+const LazySEsSimulationOverlayPlayer = () => renderSimulationLoading();
+const LazyDEdSimulationOverlayPlayer = () => renderSimulationLoading();
 
 const getSimulationTitle = (topic: GuideSimulationTopic | null): string => {
   if (!topic) return 'Simulasi';
@@ -196,14 +183,9 @@ type FlashcardQuickOption = {
   path: string;
 };
 
+// Vocabulary feature removed - simplified flashcard options
 const FLASHCARD_QUICK_OPTIONS: FlashcardQuickOption[] = [
-  { label: 'Vocabulary Flashcard (Topik Terakhir)', path: FLASHCARD_DEFAULT_ROUTE },
-  { label: 'Flashcard Alphabet', path: FLASHCARD_ALPHABET_ROUTE },
-  { label: 'Flashcard Phonetic Symbols', path: FLASHCARD_PHONETIC_SYMBOLS_ROUTE },
-  ...VOCABULARY_TOPICS.map((topic) => ({
-    label: `Vocabulary: ${topic.title}`,
-    path: `${FLASHCARD_DEFAULT_ROUTE}/${topic.topicId}`,
-  })),
+  { label: 'Speaking Roadmap', path: '/skill/speaking' },
 ];
 
 const SIMULATION_DEFAULT_TOPIC: GuideSimulationTopic =

@@ -7,12 +7,12 @@ import {
   SPEAKING_ROADMAP_TOTAL_DAYS,
   SPEAKING_ROADMAP_TOTAL_GOALS,
 } from '../../dashboard/components/TutorialContent/roadmap-data/speaking-roadmap';
-import {
-  VOCABULARY_ROADMAP_ITEMS,
-  VOCABULARY_ROADMAP_TOTAL_DAYS,
-  VOCABULARY_ROADMAP_TOTAL_WORDS,
-} from '../../dashboard/components/TutorialContent/roadmap-data/vocabulary-roadmap';
 import type { GuideAction, GuideModeResult } from '../types';
+
+// Vocabulary feature removed
+const VOCABULARY_ROADMAP_ITEMS: any[] = [];
+const VOCABULARY_ROADMAP_TOTAL_DAYS = 0;
+const VOCABULARY_ROADMAP_TOTAL_WORDS = 0;
 
 type LearningPathRoadmapType = 'overview' | 'pronunciation' | 'speaking' | 'vocabulary';
 
